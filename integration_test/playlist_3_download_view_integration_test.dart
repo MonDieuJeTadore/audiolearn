@@ -11263,7 +11263,8 @@ void main() {
     });
   });
   group('Modify audio title test and verify comment display change', () {
-    testWidgets('Downl audio change audio title', (WidgetTester tester) async {
+    testWidgets('''Downl audio change audio title. The modified title is verified in the playlist download view, in the
+                   audio player view and in the audio info dialog''', (WidgetTester tester) async {
       const String youtubePlaylistTitle =
           'audio_player_view_2_shorts_test'; // Youtube playlist
       const String originalAudioTitle = "morning _ cinematic video";
@@ -11348,6 +11349,25 @@ void main() {
 
       // Now tap on the Modify button
       await tester.tap(audioModificationButtonFinder);
+      await tester.pumpAndSettle();
+
+      // Verify the modified audio title
+      expect(find.text(newTitle), findsOneWidget);
+
+      // Go to the audio player view to verify the modified audio title
+      Finder appScreenNavigationButton =
+          find.byKey(const ValueKey('audioPlayerViewIconButton'));
+      await tester.tap(appScreenNavigationButton);
+      await tester.pumpAndSettle();
+
+      // Verify the modified audio title in the audio player view
+      expect(find.text('$newTitle\n0:47'), findsOneWidget);
+
+      // Go back to the playlist download view to verify the modified
+      // in the audio info dialog
+      appScreenNavigationButton =
+          find.byKey(const ValueKey('playlistDownloadViewIconButton'));
+      await tester.tap(appScreenNavigationButton);
       await tester.pumpAndSettle();
 
       // Check the modified audio title in the audio info dialog

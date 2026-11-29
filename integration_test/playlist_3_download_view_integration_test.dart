@@ -35063,8 +35063,8 @@ void main() {
       () {
     testWidgets(
         '''Obtain the audio menu items list of an audio on the playlist download view. Then go on the
-             audio player view and obtain the left app bar menu item list. Ensure those two lists are
-             identical.''', (WidgetTester tester) async {
+           audio player view and obtain the left app bar menu item list. Ensure those two lists are
+           identical.''', (WidgetTester tester) async {
       // Replace the platform instance with your mock
       MockFilePicker mockFilePicker = MockFilePicker();
       FilePicker.platform = mockFilePicker;
@@ -35105,6 +35105,38 @@ void main() {
       // Tap the leading menu icon button to open the popup menu
       await tester.tap(audioListTileLeadingMenuIconButton);
       await tester.pumpAndSettle();
+
+      // Extract the displayed audio menu items into a list of strings
+      List<String> audioMenuItemsLst =
+          IntegrationTestUtil.getDisplayedPopupMenuItemTexts(
+        tester: tester,
+      );
+
+      // Go to the audio player view, but first tap the navigation button to
+      // close the displayed audio menu
+      Finder appScreenNavigationButton =
+          find.byKey(const ValueKey('audioPlayerViewIconButton'));
+
+      // Close the displayed audio menu
+      await tester.tap(appScreenNavigationButton);
+      await tester.pumpAndSettle();
+
+      // Tap the navigation button again to go to the audio player view
+      await tester.tap(appScreenNavigationButton);
+      await tester.pumpAndSettle();
+
+      // Tap the app bar leading popup menu button to display the menu items
+      await tester.tap(find.byKey(const Key('appBarLeadingPopupMenuWidget')));
+      await tester.pumpAndSettle();
+
+      // Extract the displayed app bar menu items into a list of strings
+      List<String> appBarMenuItemsLst =
+          IntegrationTestUtil.getDisplayedPopupMenuItemTexts(
+        tester: tester,
+      );
+
+      // Verify the egality of the audio menu items and the app bar menu items
+      expect(audioMenuItemsLst, equals(appBarMenuItemsLst));
 
       // Purge the test playlist directory so that the created test
       // files are not uploaded to GitHub

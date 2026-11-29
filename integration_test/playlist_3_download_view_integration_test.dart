@@ -11262,9 +11262,13 @@ void main() {
       });
     });
   });
-  group('Modify audio title test and verify comment display change', () {
-    testWidgets('''Downl audio change audio title. The modified title is verified in the playlist download view, in the
-                   audio player view and in the audio info dialog''', (WidgetTester tester) async {
+  group(
+      'Modify audio title on playlist download view test and verify comment display change',
+      () {
+    testWidgets(
+        '''Downl audio change audio title. The modified title is verified in the playlist download view, in the
+                   audio player view and in the audio info dialog''',
+        (WidgetTester tester) async {
       const String youtubePlaylistTitle =
           'audio_player_view_2_shorts_test'; // Youtube playlist
       const String originalAudioTitle = "morning _ cinematic video";
@@ -11890,6 +11894,129 @@ void main() {
       DirUtil.deleteFilesInDirAndSubDirs(
         rootPath: kApplicationPathWindowsTest,
       );
+    });
+    group('Modify audio title on audio player view test.', () {
+      testWidgets(
+          '''Downl audio change audio title. The modified title is verified in the audio player view, in the
+             playlist download view and in the audio info dialog accessed in the audio player view.''',
+          (WidgetTester tester) async {
+        const String youtubePlaylistTitle =
+            'audio_player_view_2_shorts_test'; // Youtube playlist
+
+        await IntegrationTestUtil.initializeApplicationAndSelectPlaylist(
+          tester: tester,
+          savedTestDataDirName: '2_youtube_2_local_playlists_integr_test_data',
+          selectedPlaylistTitle: youtubePlaylistTitle,
+        );
+
+        // Go to the audio player view to modify the audio title
+        Finder appScreenNavigationButton =
+            find.byKey(const ValueKey('audioPlayerViewIconButton'));
+        await tester.tap(appScreenNavigationButton);
+        await tester.pumpAndSettle();
+
+        // Tap on the app bar menu to open it and to tap on the modify audio
+        // title item menu
+        await IntegrationTestUtil.typeOnAppbarMenuItem(
+          tester: tester,
+          appbarMenuKeyStr: 'popup_menu_modify_audio_title',
+        );
+
+        // Verify that the rename audio file dialog is displayed
+        expect(find.byType(AudioModificationDialog), findsOneWidget);
+
+        // Verify the dialog title
+        expect(find.text('Modify Audio Title'), findsOneWidget);
+
+        // Verify the dialog comment
+        expect(
+            find.text(
+                'Modify the audio title to allow adjusting its playback order.'),
+            findsOneWidget);
+
+        // Verify the button text
+
+        final Finder audioModificationButtonFinder =
+            find.byKey(const Key('audioModificationButton'));
+        TextButton audioModificationTextButton =
+            tester.widget<TextButton>(audioModificationButtonFinder);
+        expect((audioModificationTextButton.child! as Text).data, 'Modify');
+
+        // Now enter the new title
+
+        // Find the TextField using the Key
+        final Finder textFieldFinder =
+            find.byKey(const Key('audioModificationTextField'));
+
+        // Retrieve the TextField widget
+        final TextField textField = tester.widget<TextField>(textFieldFinder);
+
+        // Verify the initial value of the TextField
+        expect(textField.controller!.text, 'morning _ cinematic video');
+
+        const String newTitle = 'Morning cinematic video';
+        await tester.enterText(
+          textFieldFinder,
+          newTitle,
+        );
+
+        await tester.pumpAndSettle();
+
+        // Now tap on the Modify button
+        await tester.tap(audioModificationButtonFinder);
+        await tester.pumpAndSettle();
+
+        // Verify the modified audio title displayed in the audio player view
+        expect(find.text('$newTitle\n0:47'), findsOneWidget);
+
+        // Go to the playlist download view to verify the modified audio title
+        appScreenNavigationButton =
+            find.byKey(const ValueKey('playlistDownloadViewIconButton'));
+        await tester.tap(appScreenNavigationButton);
+        await tester.pumpAndSettle();
+
+        // Verify the modified audio title in the playlist download view
+        expect(find.text(newTitle), findsOneWidget);
+
+        // Go back to the audio player view to verify the modified title
+        // in the audio info dialog
+        appScreenNavigationButton =
+            find.byKey(const ValueKey('audioPlayerViewIconButton'));
+        await tester.tap(appScreenNavigationButton);
+        await tester.pumpAndSettle();
+
+        // Check the modified audio title in the audio info dialog
+
+        // Tap on the app bar menu to open it and to tap on the audio
+        // info item menu
+        await IntegrationTestUtil.typeOnAppbarMenuItem(
+          tester: tester,
+          appbarMenuKeyStr: 'popup_menu_display_audio_info',
+        );
+
+        // Verify the audio new title
+
+        final Text audioTitleTextWidget =
+            tester.widget<Text>(find.byKey(const Key('validVideoTitleKey')));
+
+        expect(audioTitleTextWidget.data, newTitle);
+
+        // Verify the presence of Original video title label
+        expect(find.text('Original video title'), findsOneWidget);
+
+        // Verify the absence of Audio title label
+        expect(find.text('Audio title'), findsNothing);
+
+        // Tap the Ok button to close the audio info dialog
+        await tester.tap(find.byKey(const Key('audio_info_close_button_key')));
+        await tester.pumpAndSettle();
+
+        // Purge the test playlist directory so that the created test
+        // files are not uploaded to GitHub
+        DirUtil.deleteFilesInDirAndSubDirs(
+          rootPath: kApplicationPathWindowsTest,
+        );
+      });
     });
   });
   group('PlaylistCommentListDialog test', () {

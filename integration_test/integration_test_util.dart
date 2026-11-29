@@ -263,6 +263,37 @@ class IntegrationTestUtil {
     await tester.pumpAndSettle();
   }
 
+  /// Returns the texts of the popup menu items currently displayed,
+  /// in their on-screen order (top to bottom). Call it after the menu
+  /// was opened and pumpAndSettle() was executed.
+  static List<String> getDisplayedPopupMenuItemTexts({
+    required WidgetTester tester,
+  }) {
+    final Finder popupMenuItemsFinder = find.byWidgetPredicate(
+      (Widget widget) => widget is PopupMenuItem,
+    );
+
+    final List<String> menuItemTextLst = [];
+
+    for (int i = 0; i < popupMenuItemsFinder.evaluate().length; i++) {
+      final Finder menuItemTextsFinder = find.descendant(
+        of: popupMenuItemsFinder.at(i),
+        matching: find.byType(Text),
+      );
+
+      // An item can contain several Text widgets (e.g. a Row with an
+      // icon and a label), so they are joined.
+      final String menuItemText = tester
+          .widgetList<Text>(menuItemTextsFinder)
+          .map((Text text) => text.data ?? text.textSpan?.toPlainText() ?? '')
+          .join(' ');
+
+      menuItemTextLst.add(menuItemText);
+    }
+
+    return menuItemTextLst;
+  }
+
   static Future<void> typeOnPlaylistSubMenuItem({
     required WidgetTester tester,
     required String playlistTitle,
@@ -4614,7 +4645,7 @@ class IntegrationTestUtil {
             .toList()),
       );
     }
-    
+
     if (closeDialogWithConfirmButton) {
       // Tap on the confirm button of the confirm action dialog
       await tester.tap(find.byKey(const Key('confirmButton')));

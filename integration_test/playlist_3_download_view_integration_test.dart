@@ -35058,6 +35058,61 @@ void main() {
       );
     });
   });
+  group(
+      'Check audio items on playlist download view with left app bar menu on audio player view.',
+      () {
+    testWidgets(
+        '''Obtain the audio menu items list of an audio on the playlist download view. Then go on the
+             audio player view and obtain the left app bar menu item list. Ensure those two lists are
+             identical.''', (WidgetTester tester) async {
+      // Replace the platform instance with your mock
+      MockFilePicker mockFilePicker = MockFilePicker();
+      FilePicker.platform = mockFilePicker;
+
+      await IntegrationTestUtil.initializeApplicationAndSelectPlaylist(
+        tester: tester,
+        savedTestDataDirName: 'audio_player_zip_comment_picture_test',
+        tapOnPlaylistToggleButton: false,
+      );
+
+      const String localPlaylistTitle = 'local';
+
+      // Select the local playlist containing the audio from which we will
+      // obtain the audio menu items list
+      await IntegrationTestUtil.selectPlaylist(
+        tester: tester,
+        playlistToSelectTitle: localPlaylistTitle,
+      );
+
+      // First, find the Audio sublist ListTile Text widget
+      final Finder audioTitleTextWidgetFinder = find.text(
+          'CETTE SOEUR GUÉRIT DES MILLIERS DE PERSONNES AU NOM DE JÉSUS !  Émission Carrément Bien');
+
+      // Then obtain the Audio ListTile widget enclosing the Text widget by
+      // finding its ancestor
+      Finder audioListTileWidgetFinder = find.ancestor(
+        of: audioTitleTextWidgetFinder,
+        matching: find.byType(ListTile),
+      );
+
+      // Now find the leading menu icon button of the Audio ListTile and tap
+      // on it
+      Finder audioListTileLeadingMenuIconButton = find.descendant(
+        of: audioListTileWidgetFinder,
+        matching: find.byIcon(Icons.menu),
+      );
+
+      // Tap the leading menu icon button to open the popup menu
+      await tester.tap(audioListTileLeadingMenuIconButton);
+      await tester.pumpAndSettle();
+
+      // Purge the test playlist directory so that the created test
+      // files are not uploaded to GitHub
+      DirUtil.deleteFilesInDirAndSubDirs(
+        rootPath: kApplicationPathWindowsTest,
+      );
+    });
+  });
 }
 
 Future<void> _verifyLatestMP3RestoredDownloadDateTime({

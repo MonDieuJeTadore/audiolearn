@@ -58,7 +58,7 @@ class _AudioPlayerViewState extends State<AudioPlayerView>
     with WidgetsBindingObserver, ScreenMixin {
   final double _audioIconSizeSmall = 35;
   final double _audioIconSizeMedium = 40;
-  final double _audioIconSizeMediumGreater = 60;
+  final double _audioIconSizeMediumGreater = 50;
   final double _audioIconSizeLarge = 80;
   late double _audioPlaySpeed;
 

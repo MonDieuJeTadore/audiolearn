@@ -312,7 +312,7 @@ class AppBarLeftPopupMenuWidget extends StatelessWidget with ScreenMixin {
                   await audioPlayerVMlistenFalse
                       .setCurrentAudioFromSelectedPlaylist(
                         wasAudioTitleModified: true, // If wasAudioTitleModified
-                        // is true, the audioi duration will be displayed in the
+                        // is true, the audio duration will be displayed in the
                         // audio player view.
                       );
                 });

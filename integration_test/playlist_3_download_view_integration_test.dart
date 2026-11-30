@@ -12017,6 +12017,427 @@ void main() {
           rootPath: kApplicationPathWindowsTest,
         );
       });
+      testWidgets(
+          '''After changing the audio title in the audio player view, delete its playlist and restore it. Go to
+             the audio player view by tapping on the audio player view icon button and verify that the modified
+             title is no longer present in the audio player view. This was not the case due to a bad definition
+             of the == operator in the Audio class.''',
+          (WidgetTester tester) async {
+        const String youtubePlaylistTitle =
+            'audio_player_view_2_shorts_test'; // Youtube playlist
+        const String initialAudioTitle = 'morning _ cinematic video';
+        const String modifiedAudioTitle = 'Morning cinematic video';
+
+        await IntegrationTestUtil.initializeApplicationAndSelectPlaylist(
+          tester: tester,
+          savedTestDataDirName: '2_youtube_2_local_playlists_integr_test_data',
+          selectedPlaylistTitle: youtubePlaylistTitle,
+        );
+
+        // Now save the youtubePlaylist 'audio_player_view_2_shorts_test'
+
+        await IntegrationTestUtil.typeOnPlaylistMenuItem(
+          tester: tester,
+          playlistTitle: youtubePlaylistTitle,
+          playlistMenuKeyStr:
+              'popup_menu_save_playlist_comments_pictures_to_zip',
+        );
+
+        // Tap the warning confirmation dialog Ok button to close it
+        await tester.tap(find.byKey(const Key('warningDialogOkButton')).last);
+        await tester.pumpAndSettle();
+
+        // And save the playlist mp3 files ...
+
+        await IntegrationTestUtil.typeOnPlaylistMenuItem(
+          tester: tester,
+          playlistTitle: youtubePlaylistTitle,
+          playlistMenuKeyStr: 'popup_menu_save_playlist_audio_mp3_files_to_zip',
+          dragToBottom: true,
+        );
+
+        // Tap on the Ok button to set download date time.
+        await tester.tap(find.byKey(const Key('setValueToTargetOkButton')));
+        await tester.pumpAndSettle();
+
+        // Now tap on the confirm dialog which indicates the estimated
+        // save audio mp3 to zip duration ok buton to accept the save
+        // execution. Since the 'aaa' text-to-speech audio comment was
+        // modified today after 00:00 time, this audio will be the unique
+        // audio added to the created mp3 zip.
+        await tester.tap(find.byKey(const Key('confirmButton')));
+        await tester.pumpAndSettle();
+
+        // Tap the warning confirmation dialog Ok button to close it
+        await tester.tap(find.byKey(const Key('warningDialogOkButton')).last);
+        await tester.pumpAndSettle();
+
+        // Go to the audio player view to modify the audio title
+        Finder appScreenNavigationButton =
+            find.byKey(const ValueKey('audioPlayerViewIconButton'));
+        await tester.tap(appScreenNavigationButton);
+        await tester.pumpAndSettle();
+
+        // Tap on the app bar menu to open it and to tap on the modify audio
+        // title item menu
+        await IntegrationTestUtil.typeOnAppbarMenuItem(
+          tester: tester,
+          appbarMenuKeyStr: 'popup_menu_modify_audio_title',
+        );
+
+        final Finder audioModificationButtonFinder =
+            find.byKey(const Key('audioModificationButton'));
+
+        // Now enter the new title
+
+        // Find the TextField using the Key
+        final Finder textFieldFinder =
+            find.byKey(const Key('audioModificationTextField'));
+
+        // Retrieve the TextField widget
+        final TextField textField = tester.widget<TextField>(textFieldFinder);
+
+        // Verify the initial value of the TextField
+        expect(textField.controller!.text, initialAudioTitle);
+
+        await tester.enterText(
+          textFieldFinder,
+          modifiedAudioTitle,
+        );
+
+        await tester.pumpAndSettle();
+
+        // Now tap on the Modify button
+        await tester.tap(audioModificationButtonFinder);
+        await tester.pumpAndSettle();
+
+        // Verify the modified audio title displayed in the audio player view
+        expect(find.text('$modifiedAudioTitle\n0:47'), findsOneWidget);
+
+        // Go to the playlist download view to verify the modified audio title
+        appScreenNavigationButton =
+            find.byKey(const ValueKey('playlistDownloadViewIconButton'));
+        await tester.tap(appScreenNavigationButton);
+        await tester.pumpAndSettle();
+
+        // Verify the modified audio title in the playlist download view
+        expect(find.text(modifiedAudioTitle), findsOneWidget);
+
+        // Now delete the youtubePlaylist 'audio_player_view_2_shorts_test'
+        await IntegrationTestUtil.typeOnPlaylistMenuItem(
+          tester: tester,
+          playlistTitle: youtubePlaylistTitle,
+          playlistMenuKeyStr: 'popup_menu_delete_playlist',
+        );
+
+        // Now find the confirm button of the delete playlist confirm
+        // dialog and tap on it
+        await tester.tap(find.byKey(const Key('confirmButton')));
+        await tester.pumpAndSettle();
+
+        // Then restore the youtubePlaylist 'audio_player_view_2_shorts_test'
+        // which was saved in the start of this integration test
+
+        String restorableZipFilePathName =
+            '$kApplicationPathWindowsTest${path.separator}saved${path.separator}$youtubePlaylistTitle.zip';
+
+        // Replace the platform instance with your mock
+        MockFilePicker mockFilePicker = MockFilePicker();
+        FilePicker.platform = mockFilePicker;
+
+        mockFilePicker.setSelectedFiles([
+          PlatformFile(
+              name: restorableZipFilePathName,
+              path: restorableZipFilePathName,
+              size: 2632),
+        ]);
+
+        // Execute the 'Restore Playlists, Comments and Settings from ZIP
+        // File ...' appbar menu
+        await IntegrationTestUtil.executeRestorePlaylists(
+          tester: tester,
+          doReplaceExistingPlaylists: false,
+          doDeleteExistingPlaylistsNotContainedInZip: false,
+          closeRestoreConfirmDialog: false,
+        );
+
+        // Verify the displayed warning confirmation dialog
+        await IntegrationTestUtil.verifyAndCloseWarningDialog(
+          tester: tester,
+          warningDialogMessage:
+              'Restored 1 playlist saved individually, 2 comment and 0 picture JSON files as well as 0 picture JPG file(s) in the application pictures directory and 2 audio reference(s) and 0 added plus 0 deleted plus 0 modified comment(s) in existing audio comment file(s) from "C:\\development\\flutter\\audiolearn\\test\\data\\audio\\saved\\$youtubePlaylistTitle.zip".\n\nSince the playlist\n  "$youtubePlaylistTitle"\nwas created, it is positioned at the end of the playlist list at position 4.',
+          isWarningConfirming: true,
+          warningTitle: 'CONFIRMATION',
+        );
+
+        // Now restore the playlist audio MP3 files from one ZIP contained in
+        // the selected directory
+        String mp3RestorableZipDirectory =
+            '$kApplicationPathWindowsTest${path.separator}saved${path.separator}MP3';
+
+        // Setting the directory to select in the mock file
+        // picker. This directory contains multiple playlists
+        // MP3 zip files
+        mockFilePicker.setPathToSelect(
+          pathToSelectStr: mp3RestorableZipDirectory,
+        );
+
+        await IntegrationTestUtil.typeOnAppbarMenuItem(
+          tester: tester,
+          appbarMenuKeyStr: 'appBarMenuRestorePlaylistsAudioMp3FilesFromZip',
+        );
+
+        // Verify the displayed confirmation dialog
+        await IntegrationTestUtil.verifySetValueToTargetDialog(
+          tester: tester,
+          dialogTitle: 'MP3 Restoration',
+          dialogMessage:
+              "Only the MP3 relative to the audios listed in the playlists which are not already present in the playlists are restorable.",
+          closeDialog: true,
+        );
+
+        // Now tap on the 'A Directory with ZIPs' button
+        await tester.tap(find.byKey(const Key('selectDirectoryButton')));
+        await tester.pumpAndSettle();
+
+        // Tap on the confirm button of the confirm action dialog
+        await tester.tap(find.byKey(const Key('confirmButton')));
+        await tester.pumpAndSettle();
+
+        // Verify the displayed warning confirmation dialog
+        await IntegrationTestUtil.verifyAndCloseWarningDialog(
+          tester: tester,
+          warningDialogMessage:
+              "Restored 2 audio(s) MP3 in 1 playlist(s) from the multiple MP3 zip files contained in dir \"$mp3RestorableZipDirectory\".",
+          isWarningConfirming: true,
+        );
+
+        // Go to the audio player view to verify the audio title
+        appScreenNavigationButton =
+            find.byKey(const ValueKey('audioPlayerViewIconButton'));
+        await tester.tap(appScreenNavigationButton);
+        await tester.pumpAndSettle();
+
+        // Verify that the audio title is NOT the modified one displayed in the
+        // audio player view
+        expect(find.text('$initialAudioTitle\n0:47'), findsOneWidget);
+
+        // Purge the test playlist directory so that the created test
+        // files are not uploaded to GitHub
+        DirUtil.deleteFilesInDirAndSubDirs(
+          rootPath: kApplicationPathWindowsTest,
+        );
+      });
+      testWidgets(
+          '''After changing the audio title in the audio player view, delete its playlist and restore it. Go to
+             the audio player view by tapping on the audio title and verify that the modified title is no longer
+             present in the audio player view. This was not the case due to a bad definition of the == operator
+             in the Audio class.''',
+          (WidgetTester tester) async {
+        const String youtubePlaylistTitle =
+            'audio_player_view_2_shorts_test'; // Youtube playlist
+        const String initialAudioTitle = 'morning _ cinematic video';
+        const String modifiedAudioTitle = 'Morning cinematic video';
+
+        await IntegrationTestUtil.initializeApplicationAndSelectPlaylist(
+          tester: tester,
+          savedTestDataDirName: '2_youtube_2_local_playlists_integr_test_data',
+          selectedPlaylistTitle: youtubePlaylistTitle,
+        );
+
+        // Now save the youtubePlaylist 'audio_player_view_2_shorts_test'
+
+        await IntegrationTestUtil.typeOnPlaylistMenuItem(
+          tester: tester,
+          playlistTitle: youtubePlaylistTitle,
+          playlistMenuKeyStr:
+              'popup_menu_save_playlist_comments_pictures_to_zip',
+        );
+
+        // Tap the warning confirmation dialog Ok button to close it
+        await tester.tap(find.byKey(const Key('warningDialogOkButton')).last);
+        await tester.pumpAndSettle();
+
+        // And save the playlist mp3 files ...
+
+        await IntegrationTestUtil.typeOnPlaylistMenuItem(
+          tester: tester,
+          playlistTitle: youtubePlaylistTitle,
+          playlistMenuKeyStr: 'popup_menu_save_playlist_audio_mp3_files_to_zip',
+          dragToBottom: true,
+        );
+
+        // Tap on the Ok button to set download date time.
+        await tester.tap(find.byKey(const Key('setValueToTargetOkButton')));
+        await tester.pumpAndSettle();
+
+        // Now tap on the confirm dialog which indicates the estimated
+        // save audio mp3 to zip duration ok buton to accept the save
+        // execution. Since the 'aaa' text-to-speech audio comment was
+        // modified today after 00:00 time, this audio will be the unique
+        // audio added to the created mp3 zip.
+        await tester.tap(find.byKey(const Key('confirmButton')));
+        await tester.pumpAndSettle();
+
+        // Tap the warning confirmation dialog Ok button to close it
+        await tester.tap(find.byKey(const Key('warningDialogOkButton')).last);
+        await tester.pumpAndSettle();
+
+        // Go to the audio player view to modify the audio title
+        Finder appScreenNavigationButton =
+            find.byKey(const ValueKey('audioPlayerViewIconButton'));
+        await tester.tap(appScreenNavigationButton);
+        await tester.pumpAndSettle();
+
+        // Tap on the app bar menu to open it and to tap on the modify audio
+        // title item menu
+        await IntegrationTestUtil.typeOnAppbarMenuItem(
+          tester: tester,
+          appbarMenuKeyStr: 'popup_menu_modify_audio_title',
+        );
+
+        final Finder audioModificationButtonFinder =
+            find.byKey(const Key('audioModificationButton'));
+
+        // Now enter the new title
+
+        // Find the TextField using the Key
+        final Finder textFieldFinder =
+            find.byKey(const Key('audioModificationTextField'));
+
+        // Retrieve the TextField widget
+        final TextField textField = tester.widget<TextField>(textFieldFinder);
+
+        // Verify the initial value of the TextField
+        expect(textField.controller!.text, initialAudioTitle);
+
+        await tester.enterText(
+          textFieldFinder,
+          modifiedAudioTitle,
+        );
+
+        await tester.pumpAndSettle();
+
+        // Now tap on the Modify button
+        await tester.tap(audioModificationButtonFinder);
+        await tester.pumpAndSettle();
+
+        // Verify the modified audio title displayed in the audio player view
+        expect(find.text('$modifiedAudioTitle\n0:47'), findsOneWidget);
+
+        // Go to the playlist download view to verify the modified audio title
+        appScreenNavigationButton =
+            find.byKey(const ValueKey('playlistDownloadViewIconButton'));
+        await tester.tap(appScreenNavigationButton);
+        await tester.pumpAndSettle();
+
+        // Verify the modified audio title in the playlist download view
+        expect(find.text(modifiedAudioTitle), findsOneWidget);
+
+        // Now delete the youtubePlaylist 'audio_player_view_2_shorts_test'
+        await IntegrationTestUtil.typeOnPlaylistMenuItem(
+          tester: tester,
+          playlistTitle: youtubePlaylistTitle,
+          playlistMenuKeyStr: 'popup_menu_delete_playlist',
+        );
+
+        // Now find the confirm button of the delete playlist confirm
+        // dialog and tap on it
+        await tester.tap(find.byKey(const Key('confirmButton')));
+        await tester.pumpAndSettle();
+
+        // Then restore the youtubePlaylist 'audio_player_view_2_shorts_test'
+        // which was saved in the start of this integration test
+
+        String restorableZipFilePathName =
+            '$kApplicationPathWindowsTest${path.separator}saved${path.separator}$youtubePlaylistTitle.zip';
+
+        // Replace the platform instance with your mock
+        MockFilePicker mockFilePicker = MockFilePicker();
+        FilePicker.platform = mockFilePicker;
+
+        mockFilePicker.setSelectedFiles([
+          PlatformFile(
+              name: restorableZipFilePathName,
+              path: restorableZipFilePathName,
+              size: 2632),
+        ]);
+
+        // Execute the 'Restore Playlists, Comments and Settings from ZIP
+        // File ...' appbar menu
+        await IntegrationTestUtil.executeRestorePlaylists(
+          tester: tester,
+          doReplaceExistingPlaylists: false,
+          doDeleteExistingPlaylistsNotContainedInZip: false,
+          closeRestoreConfirmDialog: false,
+        );
+
+        // Verify the displayed warning confirmation dialog
+        await IntegrationTestUtil.verifyAndCloseWarningDialog(
+          tester: tester,
+          warningDialogMessage:
+              'Restored 1 playlist saved individually, 2 comment and 0 picture JSON files as well as 0 picture JPG file(s) in the application pictures directory and 2 audio reference(s) and 0 added plus 0 deleted plus 0 modified comment(s) in existing audio comment file(s) from "C:\\development\\flutter\\audiolearn\\test\\data\\audio\\saved\\$youtubePlaylistTitle.zip".\n\nSince the playlist\n  "$youtubePlaylistTitle"\nwas created, it is positioned at the end of the playlist list at position 4.',
+          isWarningConfirming: true,
+          warningTitle: 'CONFIRMATION',
+        );
+
+        // Now restore the playlist audio MP3 files from one ZIP contained in
+        // the selected directory
+        String mp3RestorableZipDirectory =
+            '$kApplicationPathWindowsTest${path.separator}saved${path.separator}MP3';
+
+        // Setting the directory to select in the mock file
+        // picker. This directory contains multiple playlists
+        // MP3 zip files
+        mockFilePicker.setPathToSelect(
+          pathToSelectStr: mp3RestorableZipDirectory,
+        );
+
+        await IntegrationTestUtil.typeOnAppbarMenuItem(
+          tester: tester,
+          appbarMenuKeyStr: 'appBarMenuRestorePlaylistsAudioMp3FilesFromZip',
+        );
+
+        // Verify the displayed confirmation dialog
+        await IntegrationTestUtil.verifySetValueToTargetDialog(
+          tester: tester,
+          dialogTitle: 'MP3 Restoration',
+          dialogMessage:
+              "Only the MP3 relative to the audios listed in the playlists which are not already present in the playlists are restorable.",
+          closeDialog: true,
+        );
+
+        // Now tap on the 'A Directory with ZIPs' button
+        await tester.tap(find.byKey(const Key('selectDirectoryButton')));
+        await tester.pumpAndSettle();
+
+        // Tap on the confirm button of the confirm action dialog
+        await tester.tap(find.byKey(const Key('confirmButton')));
+        await tester.pumpAndSettle();
+
+        // Verify the displayed warning confirmation dialog
+        await IntegrationTestUtil.verifyAndCloseWarningDialog(
+          tester: tester,
+          warningDialogMessage:
+              "Restored 2 audio(s) MP3 in 1 playlist(s) from the multiple MP3 zip files contained in dir \"$mp3RestorableZipDirectory\".",
+          isWarningConfirming: true,
+        );
+
+        // Go to the audio player view by tapping on the audio title in order
+        // to verify the audio title
+        await tester.tap(find.text(initialAudioTitle));
+        await tester.pumpAndSettle();
+
+        // Verify that the audio title is NOT the modified one displayed in the
+        // audio player view
+        expect(find.text('$initialAudioTitle\n0:47'), findsOneWidget);
+
+        // Purge the test playlist directory so that the created test
+        // files are not uploaded to GitHub
+        DirUtil.deleteFilesInDirAndSubDirs(
+          rootPath: kApplicationPathWindowsTest,
+        );
+      });
     });
   });
   group('PlaylistCommentListDialog test', () {

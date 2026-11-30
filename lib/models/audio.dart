@@ -297,23 +297,6 @@ class Audio {
   }
 
   @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) {
-      return true;
-    }
-
-    // Adding other.validVideoTitle == validVideoTitle fixed the bug after audio
-    // title modification in audio player view. When playlist deletion and
-    // restauration, the old title before playlist deletion was displayed by the
-    // audio_player_vm since the equality was not including the validVideoTitle
-    // which was modified before the playlist deletion and restoration.
-    return other is Audio &&
-        other.enclosingPlaylist == enclosingPlaylist &&
-        other.audioFileName == audioFileName &&
-        other.validVideoTitle == validVideoTitle;
-  }
-
-  @override
   int get hashCode => audioFileName.hashCode;
 
   String get filePathName {

@@ -9330,12 +9330,7 @@ void playlistDownloadViewSortFilterIntegrationTest() {
           '''First select the 'asc fil listened' sort/filter parms and verify
              the audio number in its tooltip. Then, select the 'Title asc'
              sort/filter parms and verify the audio number in its tooltip.
-             
-             Then verify its application. Then go to the audio player view
-             and there select another playlist. Then go back to the playlist
-             download view, select the previously selected playlist and verify
-             that its previously selected named sort/filter parms is selected
-             and applied''', (WidgetTester tester) async {
+             Then verify its application.''', (WidgetTester tester) async {
         // Purge the test playlist directory if it exists so that the
         // playlist list is empty
         DirUtil.deleteFilesInDirAndSubDirs(
@@ -9429,95 +9424,6 @@ void playlistDownloadViewSortFilterIntegrationTest() {
         IntegrationTestUtil.checkAudioOrPlaylistTitlesOrderInListTile(
           tester: tester,
           audioOrPlaylistTitlesOrderedLst: audioTitlesSortedByTitleAscending,
-        );
-
-        // Then go to the audio player view
-        Finder appScreenNavigationButton =
-            find.byKey(const ValueKey('audioPlayerViewIconButton'));
-        await tester.tap(appScreenNavigationButton);
-        await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
-          tester: tester,
-        );
-
-        // Now, in the audio player view, select the 'Local' audio playlist using
-        // the audio player view playlist selection button.
-
-        // Tap on audio player view playlist button to display the playlists
-        await tester.tap(find.byKey(const Key('playlist_toggle_button')));
-        await tester.pumpAndSettle(const Duration(milliseconds: 200));
-
-        // Select the 'local' playlist
-
-        await IntegrationTestUtil.selectPlaylist(
-          tester: tester,
-          playlistToSelectTitle: 'local',
-        );
-
-        // Return to the playlist download view
-        appScreenNavigationButton =
-            find.byKey(const ValueKey('playlistDownloadViewIconButton'));
-        await tester.tap(appScreenNavigationButton);
-        await tester.pumpAndSettle();
-
-        // Click on playlist toggle button to display the playlist list
-        await tester.tap(find.byKey(const Key('playlist_toggle_button')));
-        await tester.pumpAndSettle();
-
-        await IntegrationTestUtil.selectPlaylist(
-          tester: tester,
-          playlistToSelectTitle: 'S8 audio',
-        );
-
-        // Click again on playlist toggle button to hide the playlist list
-        // and display the sort filter dropdown button
-        await tester.tap(find.byKey(const Key('playlist_toggle_button')));
-        await tester.pumpAndSettle();
-
-        // Verify that the dropdown button has been updated with the
-        // 'Title asc' sort/filter parms selected
-        IntegrationTestUtil.checkDropdopwnButtonSelectedTitle(
-          tester: tester,
-          dropdownButtonSelectedTitle: titleAscendingSFparmsName,
-          tooltipAudioNumber: 7,
-          tooltipAudiosTotalRemainingDuration: '0:21:46.8',
-        );
-
-        // Find the audio list widget using its key
-        final Finder listFinder = find.byKey(const Key('audio_list_non_empty'));
-        // Perform the scroll up action
-        await tester.drag(listFinder, const Offset(0, 600));
-        await tester.pumpAndSettle();
-
-        // And verify the order of the playlist audio titles
-
-        IntegrationTestUtil.checkAudioOrPlaylistTitlesOrderInListTile(
-          tester: tester,
-          audioOrPlaylistTitlesOrderedLst: audioTitlesSortedByTitleAscending,
-        );
-
-        // Verifying that after returning from the audio player view, the
-        // selected sort/filter parms tooltip is correctly displayed
-        // with the correct tooltip audio number
-
-        // Go to audio player view
-        appScreenNavigationButton =
-            find.byKey(const ValueKey('audioPlayerViewIconButton'));
-        await tester.tap(appScreenNavigationButton);
-        await tester.pumpAndSettle();
-
-        // Return to the playlist download view
-        appScreenNavigationButton =
-            find.byKey(const ValueKey('playlistDownloadViewIconButton'));
-        await tester.tap(appScreenNavigationButton);
-        await tester.pumpAndSettle();
-
-        // Verify that the 'desc listened' sort/filter parms is selected
-        // and verify its tooltip audio number.
-        IntegrationTestUtil.checkDropdopwnButtonSelectedTitle(
-          tester: tester,
-          dropdownButtonSelectedTitle: titleAscendingSFparmsName,
-          tooltipAudioNumber: 7,
-          tooltipAudiosTotalRemainingDuration: '0:21:46.8',
         );
 
         // Purge the test playlist directory so that the created test

@@ -4738,7 +4738,7 @@ void main() {
       // Find the audio list widget using its key
       listFinder = find.byKey(const Key('audio_list_non_empty'));
       // Perform the scroll up action
-      await tester.drag(listFinder, const Offset(0, 50));
+      await tester.drag(listFinder, const Offset(0, 5000));
       await tester.pumpAndSettle();
 
       // Find the audio list widget using its key
@@ -4747,8 +4747,8 @@ void main() {
       // Tap on "41_Dédier une ou deux heures par jour à une vraie
       // vie spirituelle" to open the audio player view
       String audioTitleToSelect =
-          "3_Seigneur, je T'en prie, mets-moi dans le feu de Ton Amour!";
-
+          "41_Dédier une ou deux heures par jour à une vraie vie spirituelle";
+     
       // First, find the Audio sublist ListTile Text widget
       audioTitleFinder = find.text(audioTitleToSelect);
 

@@ -4429,7 +4429,9 @@ void main() {
       // new command: change the current audios play position to audio end
 
       await tester.tap(find.byKey(const Key('audioPlayerViewSkipToEndButton')));
-      await tester.pumpAndSettle();
+      await tester.pumpAndSettle(const Duration(seconds: 1));
+      await tester.pumpAndSettle(); // Ensure the UI has fully updated after
+      //                               skipping to the end
 
       expect(find.text('16:26'), findsOneWidget);
 
@@ -4681,7 +4683,7 @@ void main() {
       // Avoids integration test failure due to the fact that the
       // position is 660 or 680 and not 0 !
       // Ensure that the audio position is updated
-      for (int i = 0; i < 6; i++) {
+      for (int i = 0; i < 10; i++) {
         await Future.delayed(const Duration(milliseconds: 500));
         await tester.pumpAndSettle();
       }
@@ -8284,6 +8286,14 @@ void main() {
             'Expected comment end position not found. Real value: $actualCommentStartPositionWithTenthOfSecondsStr',
       );
 
+      // Avoids integration test failure due to the fact that the
+      // position is 3700 or 3710 and not 3000 !
+      // Ensure that the audio position is updated
+      for (int i = 0; i < 6; i++) {
+        await Future.delayed(const Duration(milliseconds: 500));
+        await tester.pumpAndSettle();
+      }
+
       // Verify the current audio position in the audio player view.
       // The audio position correspond to the comment start position
       // in seconds.
@@ -8603,7 +8613,7 @@ void main() {
       // Avoids integration test failure due to the fact that the
       // position is 3700 or 3710 and not 3000 !
       // Ensure that the audio position is updated
-      for (int i = 0; i < 5; i++) {
+      for (int i = 0; i < 7; i++) {
         await Future.delayed(const Duration(milliseconds: 500));
         await tester.pumpAndSettle();
       }

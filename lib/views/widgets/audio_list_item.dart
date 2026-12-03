@@ -369,14 +369,7 @@ class AudioListItem extends StatelessWidget with ScreenMixin {
                   audioModificationType: AudioModificationType.modifyAudioUrl,
                 );
               },
-            ).then((String? modifiedAudioUrl) async {
-              // Required so that the audio title displayed in the
-              // audio player view is updated with the modified title
-              if (modifiedAudioUrl != null) {
-                audioPlayerVMlistenFalse.currentAudioUrlNotifier.value =
-                    modifiedAudioUrl;
-              }
-            });
+            );
             break;
           case AudioPopupMenuAction.moveAudioToPosition:
             List<HelpItem> audioTitleModificationHelpItemsLst = [

@@ -6602,7 +6602,7 @@ void main() {
       });
     });
     group('''Rename playlist test.''', () {
-      testWidgets('''Rename playlist with only case changed.''',
+      testWidgets('''Rename playlist with only case changed. A bug was fixed.''',
           (WidgetTester tester) async {
         await IntegrationTestUtil.initializeAndroidApplicationAndSelectPlaylist(
           tester: tester,

@@ -12232,8 +12232,7 @@ void main() {
           '''After changing the audio title in the audio player view, delete its playlist and restore it. Go to
              the audio player view by tapping on the audio title and verify that the modified title is no longer
              present in the audio player view. This was not the case due to a bad definition of the == operator
-             in the Audio class.''',
-          (WidgetTester tester) async {
+             in the Audio class.''', (WidgetTester tester) async {
         const String youtubePlaylistTitle =
             'audio_player_view_2_shorts_test'; // Youtube playlist
         const String initialAudioTitle = 'morning _ cinematic video';
@@ -34027,7 +34026,8 @@ void main() {
     });
   });
   group('Audio item menu Modify Audio URL test', () {
-    testWidgets('''Apply adding URL to a imported audio.''',
+    testWidgets(
+        '''Using audio item menu to apply adding URL to an imported audio.''',
         (WidgetTester tester) async {
       const String playlistTitle = "Prières 1";
 
@@ -34158,7 +34158,8 @@ void main() {
       await tester.tapAt(const Offset(10, 10));
       await tester.pumpAndSettle();
 
-      // Now, open the AudioPlayerView
+      // Now, open the AudioPlayerView by typing on the audio list tile text
+      // widget
 
       final Finder lastDownloadedAudioListTileTextWidgetFinder = find.text(
         audioToSetURLTitle,
@@ -34167,6 +34168,121 @@ void main() {
       await tester.tap(lastDownloadedAudioListTileTextWidgetFinder);
       await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
         tester: tester,
+      );
+
+      // Tap the appbar leading popup menu button
+      await tester.tap(find.byKey(const Key('appBarLeadingPopupMenuWidget')));
+      await tester.pumpAndSettle();
+
+      // Now ensure that the 'Open Youtube Video' audio popup menu
+      // item is present
+      expect(
+        find.byKey(const Key("popup_menu_open_youtube_video")),
+        findsOneWidget,
+      );
+
+      // And ensure that the 'Copy Youtube Video' audio popup menu
+      // item is present
+      expect(
+        find.byKey(const Key("popup_copy_youtube_video_url")),
+        findsOneWidget,
+      );
+
+      // Purge the test playlist directory so that the created test
+      // files are not uploaded to GitHub
+      DirUtil.deleteFilesInDirAndSubDirs(
+        rootPath: kApplicationPathWindowsTest,
+      );
+    });
+    testWidgets(
+        '''Using left appbar item menu in audio player view to apply adding URL to an imported audio.''',
+        (WidgetTester tester) async {
+      const String playlistTitle = "Prières 1";
+
+      await IntegrationTestUtil.initializeApplicationAndSelectPlaylist(
+        tester: tester,
+        savedTestDataDirName: 'Modify_Audio_URL_test',
+        tapOnPlaylistToggleButton: false,
+      );
+
+      // Now we want to tap the popup menu of the Audio ListTile
+      // "4_Omraam Mikhaël Aïvanhov - Prière - MonDieu je Te donne
+      // mon coeur!"
+
+      const String audioToSetURLTitle =
+          "4_Omraam Mikhaël Aïvanhov - Prière - MonDieu je Te donne mon coeur!";
+
+      // Now we want to tap on the audio to set URL title of the
+      // playlist in order to open the AudioPlayerView displaying
+      // the currently not played audio
+
+      // First, get the lastly downloaded Audio ListTile Text
+      // widget finder and tap on it
+      final Finder audioToSetURLTitleTextWidgetFinder =
+          find.text(audioToSetURLTitle);
+
+      await tester.tap(audioToSetURLTitleTextWidgetFinder);
+      await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+        tester: tester,
+      );
+
+      await IntegrationTestUtil.typeOnAppbarMenuItem(
+        tester: tester,
+        appbarMenuKeyStr: "popup_menu_modify_audio_url",
+      );
+
+      // Verify the dialog title
+      expect(find.text('Modify Audio URL'), findsOneWidget);
+
+      // Find the TextField using the Key
+      final Finder textFieldFinder =
+          find.byKey(const Key('audioModificationTextField'));
+
+      // Retrieve the TextField widget
+      final TextField textField = tester.widget<TextField>(textFieldFinder);
+
+      // Verify the initial value of the TextField
+
+      expect(textField.controller!.text, "");
+
+      // Enter the Audio URL
+
+      const String audioUrl =
+          "https://youtu.be/NeMwbCQ3mE0?is=QoFSlHzeK5m4lBfW";
+
+      await tester.enterText(
+        textFieldFinder,
+        audioUrl,
+      );
+      await tester.pumpAndSettle();
+
+      // Now tap the 'Modify'' button
+      await tester.tap(find.byKey(const Key('audioModificationButton')));
+      await tester.pumpAndSettle();
+
+      // Verifying audio info dialog fields related of the modified audio
+      await IntegrationTestUtil.verifyAudioInfoDialog(
+        tester: tester,
+        audioType: AudioType.imported,
+        inAudioPlayerView: true,
+        videoUrl: audioUrl,
+        validVideoTitleOrAudioTitle: audioToSetURLTitle,
+        audioDownloadDateTimeOne: '20/06/2025 11:19',
+        isAudioPlayable: false, // the audio is not playable because
+        // in the test data, the audio file is not present in the
+        // playlist directory
+        audioEnclosingPlaylistTitle: playlistTitle,
+        audioDuration: '0:01:41.1',
+        audioPosition: '0:00:00.0',
+        audioState: 'not listened',
+        lastListenDateTime: '10/12/2025 08:04',
+        audioFileName:
+            'Omraam Mikhaël Aïvanhov - Prière - MonDieu je Te donne mon coeur!.mp3',
+        audioFileSize: '2.43 MB',
+        isMusicQuality: false, // Is spoken quality
+        audioPlaySpeed: '1.0',
+        audioVolume: '100.0 %',
+        audioCommentNumber: 0,
       );
 
       // Tap the appbar leading popup menu button

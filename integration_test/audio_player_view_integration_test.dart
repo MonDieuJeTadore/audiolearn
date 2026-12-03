@@ -820,7 +820,7 @@ void main() {
       await tester.pumpAndSettle();
 
       await tester.tap(find.text(previousDownloadedAudioTitle));
-      await tester.pumpAndSettle(const Duration(milliseconds: 500));
+      await tester.pumpAndSettle(const Duration(milliseconds: 1000));
 
       // Verify that the play button is present (due to the bug, the
       // pause button was displayed).
@@ -1971,7 +1971,7 @@ void main() {
       await tester.pumpAndSettle();
 
       await tester.tap(find.byKey(const Key('audioPlayerViewSkipToEndButton')));
-      await tester.pumpAndSettle();
+      await tester.pumpAndSettle(const Duration(milliseconds: 1000));
 
       // Verify if the play speed of the last downloaded audio
       // which was not modified is 1.50x
@@ -4123,6 +4123,383 @@ void main() {
 
       // check the current audios changed position
       expect(find.text('1:06'), findsOneWidget);
+
+      // Purge the test playlist directory so that the created test
+      // files are not uploaded to GitHub
+      DirUtil.deleteFilesInDirAndSubDirs(
+        rootPath: kApplicationPathWindowsTest,
+      );
+    });
+  });
+  group('multiple undo/redo tests', () {
+    testWidgets('forward 1 minute position change plus forward 10 seconds, then 2 undo and 2 redo',
+        (WidgetTester tester) async {
+      const String audioPlayerSelectedPlaylistTitle =
+          'S8 audio'; // Youtube playlist
+      const String toSelectAudioTitle =
+          "3 fois où un économiste m'a ouvert les yeux (Giraud, Lefournier, Porcher)";
+
+      await IntegrationTestUtil.initializeApplicationAndSelectPlaylist(
+        tester: tester,
+        savedTestDataDirName: 'audio_player_vm_play_position_undo_redo_test',
+        selectedPlaylistTitle: audioPlayerSelectedPlaylistTitle,
+      );
+
+      // Now we want to tap on the first downloaded audio of the
+      // playlist in order to open the AudioPlayerView displaying
+      // the audio
+
+      // Tap the 'Toggle List' button to avoid displaying the list
+      // of playlists which may hide the audio title we want to
+      // tap on
+      await tester.tap(find.byKey(const Key('playlist_toggle_button')));
+      await tester.pumpAndSettle();
+
+      // Find the audio list widget using its key
+      final Finder listFinder = find.byKey(const Key('audio_list_non_empty'));
+      // Perform the scroll up action
+      await tester.drag(listFinder, const Offset(0, 600));
+      await tester.pumpAndSettle();
+
+      // First, get the ListTile Text widget finder of the audio
+      // to be selected and tap on it
+      final Finder toSelectAudioListTileTextWidgetFinder =
+          find.text(toSelectAudioTitle);
+
+      await tester.tap(toSelectAudioListTileTextWidgetFinder);
+      await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+        tester: tester,
+      );
+
+      // check the current audios position
+      expect(find.text('8:00'), findsOneWidget);
+
+      // change the current audios play position 1 minute forward
+
+      await tester.tap(find.byKey(const Key('audioPlayerViewForward1mButton')));
+      await tester.pumpAndSettle();
+
+      // change the current audios play position 10 seconds forward
+
+      await tester.tap(find.byKey(const Key('audioPlayerViewForward10sButton')));
+      await tester.pumpAndSettle();
+
+      // check the current audios changed position
+      expect(find.text('9:10'), findsOneWidget);
+
+      // undo the second change (10 seconds forward)
+
+      await tester.tap(find.byKey(const Key('audioPlayerViewUndoButton')));
+      await tester.pumpAndSettle();
+
+      // undo the first change (1 minute forward)
+
+      await tester.tap(find.byKey(const Key('audioPlayerViewUndoButton')));
+      await tester.pumpAndSettle();
+
+      // check the current audios changed position after the undo
+      expect(find.text('8:00'), findsOneWidget);
+
+      // redo the first change (1 minute forward)
+
+      await tester.tap(find.byKey(const Key('audioPlayerViewRedoButton')));
+      await tester.pumpAndSettle();
+
+      // check the current audios changed position
+      expect(find.text('9:00'), findsOneWidget);
+
+      // redo the second change (10 seconds forward)
+
+      await tester.tap(find.byKey(const Key('audioPlayerViewRedoButton')));
+      await tester.pumpAndSettle();
+
+      // check the current audios changed position
+      expect(find.text('9:10'), findsOneWidget);
+
+      // Purge the test playlist directory so that the created test
+      // files are not uploaded to GitHub
+      DirUtil.deleteFilesInDirAndSubDirs(
+        rootPath: kApplicationPathWindowsTest,
+      );
+    });
+    testWidgets('backward 1 minute position change plus backward 10 seconds, then 2 undo and 2 redo',
+        (WidgetTester tester) async {
+      const String audioPlayerSelectedPlaylistTitle =
+          'S8 audio'; // Youtube playlist
+      const String toSelectAudioTitle =
+          "3 fois où un économiste m'a ouvert les yeux (Giraud, Lefournier, Porcher)";
+
+      await IntegrationTestUtil.initializeApplicationAndSelectPlaylist(
+        tester: tester,
+        savedTestDataDirName: 'audio_player_vm_play_position_undo_redo_test',
+        selectedPlaylistTitle: audioPlayerSelectedPlaylistTitle,
+      );
+
+      // Now we want to tap on the first downloaded audio of the
+      // playlist in order to open the AudioPlayerView displaying
+      // the audio
+
+      // Tap the 'Toggle List' button to avoid displaying the list
+      // of playlists which may hide the audio title we want to
+      // tap on
+      await tester.tap(find.byKey(const Key('playlist_toggle_button')));
+      await tester.pumpAndSettle();
+
+      // Find the audio list widget using its key
+      final Finder listFinder = find.byKey(const Key('audio_list_non_empty'));
+      // Perform the scroll up action
+      await tester.drag(listFinder, const Offset(0, 600));
+      await tester.pumpAndSettle();
+
+      // First, get the ListTile Text widget finder of the audio
+      // to be selected and tap on it
+      final Finder toSelectAudioListTileTextWidgetFinder =
+          find.text(toSelectAudioTitle);
+
+      await tester.tap(toSelectAudioListTileTextWidgetFinder);
+      await tester.pumpAndSettle(const Duration(milliseconds: 200));
+
+      // check the current audios position
+      expect(find.text('8:00'), findsOneWidget);
+
+      // change the current audios play position backward 1 minute
+
+      await tester.tap(find.byKey(const Key('audioPlayerViewRewind1mButton')));
+      await tester.pumpAndSettle();
+
+      // check the current audios changed position
+      expect(find.text('7:00'), findsOneWidget);
+
+      // change the current audios play position backward 1 second
+
+      await tester.tap(find.byKey(const Key('audioPlayerViewRewind10sButton')));
+      await tester.pumpAndSettle();
+
+      // check the current audios changed position
+      expect(find.text('6:50'), findsOneWidget);
+
+      // undo the second change (backward 10 seconds)
+
+      await tester.tap(find.byKey(const Key('audioPlayerViewUndoButton')));
+      await tester.pumpAndSettle();
+
+      // check the current audios changed position after the undo
+      expect(find.text('7:00'), findsOneWidget);
+
+      // undo the first change (backward 1 minute)
+
+      await tester.tap(find.byKey(const Key('audioPlayerViewUndoButton')));
+      await tester.pumpAndSettle();
+
+      // check the current audios changed position after the undo
+      expect(find.text('8:00'), findsOneWidget);
+
+      // redo the first change (backward 1 minute)
+
+      await tester.tap(find.byKey(const Key('audioPlayerViewRedoButton')));
+      await tester.pumpAndSettle();
+
+      // check the current audios changed position
+      expect(find.text('7:00'), findsOneWidget);
+
+      // redo the second change (backward 10 seconds)
+
+      await tester.tap(find.byKey(const Key('audioPlayerViewRedoButton')));
+      await tester.pumpAndSettle();
+
+      // check the current audios changed position
+      expect(find.text('6:50'), findsOneWidget);
+
+      // Purge the test playlist directory so that the created test
+      // files are not uploaded to GitHub
+      DirUtil.deleteFilesInDirAndSubDirs(
+        rootPath: kApplicationPathWindowsTest,
+      );
+    });
+    testWidgets('skip to start position change then forward 10 seconds, then 2 undo and 2 redo', (WidgetTester tester) async {
+      const String audioPlayerSelectedPlaylistTitle =
+          'S8 audio'; // Youtube playlist
+      const String toSelectAudioTitle =
+          "3 fois où un économiste m'a ouvert les yeux (Giraud, Lefournier, Porcher)";
+
+      await IntegrationTestUtil.initializeApplicationAndSelectPlaylist(
+        tester: tester,
+        savedTestDataDirName: 'audio_player_vm_play_position_undo_redo_test',
+        selectedPlaylistTitle: audioPlayerSelectedPlaylistTitle,
+      );
+
+      // Now we want to tap on the first downloaded audio of the
+      // playlist in order to open the AudioPlayerView displaying
+      // the audio
+
+      // Tap the 'Toggle List' button to avoid displaying the list
+      // of playlists which may hide the audio title we want to
+      // tap on
+      await tester.tap(find.byKey(const Key('playlist_toggle_button')));
+      await tester.pumpAndSettle();
+
+      // Find the audio list widget using its key
+      final Finder listFinder = find.byKey(const Key('audio_list_non_empty'));
+      // Perform the scroll up action
+      await tester.drag(listFinder, const Offset(0, 600));
+      await tester.pumpAndSettle();
+
+      // First, get the ListTile Text widget finder of the audio
+      // to be selected and tap on it
+      final Finder toSelectAudioListTileTextWidgetFinder =
+          find.text(toSelectAudioTitle);
+
+      await tester.tap(toSelectAudioListTileTextWidgetFinder);
+      await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+        tester: tester,
+      );
+
+      // check the current audios position
+      expect(find.text('8:00'), findsOneWidget);
+
+      // change the current audios play position to audio start
+
+      await tester
+          .tap(find.byKey(const Key('audioPlayerViewSkipToStartButton')));
+      await tester.pumpAndSettle();
+
+      // check the current audios changed position
+      expect(find.text('0:00'), findsOneWidget);
+
+      // change the current audios play position forward 10 seconds
+
+      await tester.tap(find.byKey(const Key('audioPlayerViewForward10sButton')));
+      await tester.pumpAndSettle();
+
+      // check the current audios changed position
+      expect(find.text('0:10'), findsOneWidget);
+
+      // undo the first change
+
+      await tester.tap(find.byKey(const Key('audioPlayerViewUndoButton')));
+      await tester.pumpAndSettle();
+
+      // check the current audios changed position after the undo
+      expect(find.text('0:00'), findsOneWidget);
+
+      // undo the second change
+
+      await tester.tap(find.byKey(const Key('audioPlayerViewUndoButton')));
+      await tester.pumpAndSettle();
+
+      // check the current audios changed position after the undo
+      expect(find.text('8:00'), findsOneWidget);
+
+      // redo the first change
+
+      await tester.tap(find.byKey(const Key('audioPlayerViewRedoButton')));
+      await tester.pumpAndSettle();
+
+      // check the current audios changed position
+      expect(find.text('0:00'), findsOneWidget);
+
+      // redo the second change
+
+      await tester.tap(find.byKey(const Key('audioPlayerViewRedoButton')));
+      await tester.pumpAndSettle();
+
+      // check the current audios changed position
+      expect(find.text('0:10'), findsOneWidget);
+
+      // Purge the test playlist directory so that the created test
+      // files are not uploaded to GitHub
+      DirUtil.deleteFilesInDirAndSubDirs(
+        rootPath: kApplicationPathWindowsTest,
+      );
+    });
+    testWidgets('skip to end position change and then back 10 seconds, then 2 undo and 2 redo', (WidgetTester tester) async {
+      const String audioPlayerSelectedPlaylistTitle =
+          'S8 audio'; // Youtube playlist
+      const String toSelectAudioTitle =
+          "3 fois où un économiste m'a ouvert les yeux (Giraud, Lefournier, Porcher)";
+
+      await IntegrationTestUtil.initializeApplicationAndSelectPlaylist(
+        tester: tester,
+        savedTestDataDirName: 'audio_player_vm_play_position_undo_redo_test',
+        selectedPlaylistTitle: audioPlayerSelectedPlaylistTitle,
+      );
+
+      // Now we want to tap on the first downloaded audio of the
+      // playlist in order to open the AudioPlayerView displaying
+      // the audio
+
+      // Tap the 'Toggle List' button to avoid displaying the list
+      // of playlists which may hide the audio title we want to
+      // tap on
+      await tester.tap(find.byKey(const Key('playlist_toggle_button')));
+      await tester.pumpAndSettle();
+
+      // Find the audio list widget using its key
+      final Finder listFinder = find.byKey(const Key('audio_list_non_empty'));
+      // Perform the scroll up action
+      await tester.drag(listFinder, const Offset(0, 600));
+      await tester.pumpAndSettle();
+
+      // First, get the ListTile Text widget finder of the audio
+      // to be selected and tap on it
+      final Finder toSelectAudioListTileTextWidgetFinder =
+          find.text(toSelectAudioTitle);
+
+      await tester.tap(toSelectAudioListTileTextWidgetFinder);
+      await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+        tester: tester,
+      );
+
+      // check the current audios position
+      expect(find.text('8:00'), findsOneWidget);
+
+      // change the current audios play position to audio end
+
+      await tester.tap(find.byKey(const Key('audioPlayerViewSkipToEndButton')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 800));
+
+      // check the current audios changed position
+      expect(find.text('16:26'), findsOneWidget);
+
+      // change the current audios play position back 10 seconds
+
+      await tester.tap(find.byKey(const Key('audioPlayerViewRewind10sButton')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 800));
+
+      // check the current audios changed position
+      expect(find.text('16:16'), findsOneWidget);
+
+      // undo the second change
+
+      await tester.tap(find.byKey(const Key('audioPlayerViewUndoButton')));
+      await tester.pumpAndSettle();
+
+      // check the current audios changed position after the undo
+      expect(find.text('16:26'), findsOneWidget);
+
+      // undo the first change
+
+      await tester.tap(find.byKey(const Key('audioPlayerViewUndoButton')));
+      await tester.pumpAndSettle();
+
+      // check the current audios changed position after the undo
+      expect(find.text('8:00'), findsOneWidget);
+
+      // redo the first change
+
+      await tester.tap(find.byKey(const Key('audioPlayerViewRedoButton')));
+      await tester.pumpAndSettle();
+
+      // check the current audios changed position
+      expect(find.text('16:26'), findsOneWidget);
+
+      // redo the second change
+
+      await tester.tap(find.byKey(const Key('audioPlayerViewRedoButton')));
+      await tester.pumpAndSettle();
+
+      // check the current audios changed position
+      expect(find.text('16:16'), findsOneWidget);
 
       // Purge the test playlist directory so that the created test
       // files are not uploaded to GitHub

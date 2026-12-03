@@ -330,14 +330,7 @@ class AppBarLeftPopupMenuWidget extends StatelessWidget with ScreenMixin {
                           AudioModificationType.modifyAudioUrl,
                     );
                   },
-                ).then((String? modifiedAudioUrl) async {
-                  // Required so that the audio title displayed in the
-                  // audio player view is updated with the modified title
-                  if (modifiedAudioUrl != null) {
-                    audioPlayerVMlistenFalse.currentAudioUrlNotifier.value =
-                        modifiedAudioUrl;
-                  }
-                });
+                );
                 break;
               case AudioPopupMenuAction.moveAudioToPosition:
                 List<HelpItem> audioTitleModificationHelpItemsLst = [
@@ -656,8 +649,6 @@ class AppBarLeftPopupMenuWidget extends StatelessWidget with ScreenMixin {
                   //   downloadAudioYoutubeError warning thrown by
                   //   AudioDownloadVM.notifyDownloadError() can be displayed.
                 });
-                break;
-              default:
                 break;
             }
           },

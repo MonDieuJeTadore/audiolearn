@@ -2212,6 +2212,28 @@ void playlistDownloadViewSortFilterIntegrationTest() {
                 find.byKey(const Key('endUploadDateTextField')), '19/09/2023');
             await tester.pumpAndSettle(Duration(milliseconds: 200));
 
+            // Set last listened date
+
+            await tester.enterText(
+                find.byKey(const Key('lastListenedDateTextField')), '19/09/2026');
+            await tester.pumpAndSettle(Duration(milliseconds: 200));
+
+            // Set playable on date
+
+            await tester.enterText(
+                find.byKey(const Key('playableOnDateTextField')), '19/10/2026');
+            await tester.pumpAndSettle(Duration(milliseconds: 200));
+
+            // Set playable every n days range
+
+            await tester.enterText(
+                find.byKey(const Key('startPlayableEveryNDaysTextField')), '2');
+            await tester.pumpAndSettle(Duration(milliseconds: 200));
+
+            await tester.enterText(
+                find.byKey(const Key('endPlayableEveryNDaysTextField')), '3');
+            await tester.pumpAndSettle(Duration(milliseconds: 200));
+
             // Set start and end audio file size MB range
 
             await tester.enterText(
@@ -2329,9 +2351,32 @@ void playlistDownloadViewSortFilterIntegrationTest() {
               confirmDialogTitleOne:
                   'WARNING: the sort/filter parameters "$saveAsTitle" were modified. Do you want to update the existing sort/filter parms by clicking on "Confirm", or to save it with a different name or cancel the Save operation, this by clicking on "Cancel" ?',
               confirmDialogMessage:
-                  "Sort by:\n Present only in initial version:\n   Audio title desc\n Present only in modified version:\n   Audio title asc,\n   Audio chapter asc,\n   Video upload date desc,\n   Audio duration asc,\n   Audio listenable remaining\n   duration asc,\n   Audio downl speed desc,\n   Audio downl duration desc\nFilter words:\n Present only in modified version:\n   'Marine Le Pen',\n   'Emmanuel Macron'\nFilter options:\n In initial version:\n   Audios: unchecked\n In modified version:\n   Audios: checked\n In initial version:\n   Comments: checked\n In modified version:\n   Comments: unchecked\n In initial version:\n   Include Youtube\n   channel: unchecked\n In modified version:\n   Include Youtube channel: checked\n In initial version:\n   Include description: unchecked\n In modified version:\n   Include description: checked\n In initial version:\n   Spoken q.: checked\n In modified version:\n   Spoken q.: unchecked\n In initial version:\n   Uncom.: checked\n In modified version:\n   Uncom.: unchecked\n In initial version:\n   Unpictured: checked\n In modified version:\n   Unpictured: unchecked\n In initial version:\n   Not playable: checked\n In modified version:\n   Not playable: unchecked\n In initial version:\n   Downloaded: checked\n In modified version:\n   Downloaded: unchecked\n In initial version:\n   Import.: checked\n In modified version:\n   Import.: unchecked\n In initial version:\n   Extracted: unchecked\n In modified version:\n   Extracted: checked\n In modified version:\n   Start downl date: 26/12/2023\n In modified version:\n   End downl date: 06/01/2024\n In modified version:\n   Start upl date: 12/06/2022\n In modified version:\n   End upl date: 19/09/2023\n In modified version:\n   File size range (MB) Start: 2.37\n In modified version:\n   File size range (MB) End: 2.8\n In modified version:\n   Audio duration range (hh:mm:ss)\n   Start: 00:06:00\n In modified version:\n   Audio duration range (hh:mm:ss)\n   End: 00:08:00",
+                  "Sort by:\n Present only in initial version:\n   Audio title desc\n Present only in modified version:\n   Audio title asc,\n   Audio chapter asc,\n   Video upload date desc,\n   Audio duration asc,\n   Audio listenable remaining\n   duration asc,\n   Audio downl speed desc,\n   Audio downl duration desc\nFilter words:\n Present only in modified version:\n   'Marine Le Pen',\n   'Emmanuel Macron'\nFilter options:\n In initial version:\n   Audios: unchecked\n In modified version:\n   Audios: checked\n In initial version:\n   Comments: checked\n In modified version:\n   Comments: unchecked\n In initial version:\n   Include Youtube\n   channel: unchecked\n In modified version:\n   Include Youtube channel: checked\n In initial version:\n   Include description: unchecked\n In modified version:\n   Include description: checked\n In initial version:\n   Spoken q.: checked\n In modified version:\n   Spoken q.: unchecked\n In initial version:\n   Uncom.: checked\n In modified version:\n   Uncom.: unchecked\n In initial version:\n   Unpictured: checked\n In modified version:\n   Unpictured: unchecked\n In initial version:\n   Not playable: checked\n In modified version:\n   Not playable: unchecked\n In initial version:\n   Downloaded: checked\n In modified version:\n   Downloaded: unchecked\n In initial version:\n   Import.: checked\n In modified version:\n   Import.: unchecked\n In initial version:\n   Extracted: unchecked\n In modified version:\n   Extracted: checked\n In modified version:\n   Start downl date: 26/12/2023\n In modified version:\n   End downl date: 06/01/2024\n In modified version:\n   Start upl date: 12/06/2022\n In modified version:\n   End upl date: 19/09/2023\n In modified version:\n   Last listened date: 19/09/2026\n In modified version:\n   Playable on date: 19/10/2026\n In modified version:\n   Playable every n days Start: 2\n In modified version:\n   Playable every n days End: 3\n In modified version:\n   File size range (MB) Start: 2.37\n In modified version:\n   File size range (MB) End: 2.8\n In modified version:\n   Audio duration range (hh:mm:ss)\n   Start: 00:06:00\n In modified version:\n   Audio duration range (hh:mm:ss)\n   End: 00:08:00",
               confirmOrCancelAction: true, // Confirm button is tapped
             );
+
+
+            // Now reedit the 'Title asc' sort/filter parms and modify
+            // every sort/filter parm
+
+            dropdownItemEditIconButtonFinder = find.byKey(
+                const Key('sort_filter_parms_dropdown_item_edit_icon_button'));
+            await tester.tap(dropdownItemEditIconButtonFinder);
+            await tester.pumpAndSettle();
+
+            // Scrolling down the sort filter dialog so that the checkboxes
+            // are visible and so accessible by the integration test.
+            // WARNING: Scrolling down must be done before setting sort
+            // options, otherwise, it does not work.
+            await tester.drag(
+              find.byType(AudioSortFilterDialog),
+              const Offset(
+                  0, -2000), // Negative value for vertical drag to scroll down
+            );
+            await tester.pumpAndSettle();
+
+
+
 
             // Purge the test playlist directory so that the created test
             // files are not uploaded to GitHub

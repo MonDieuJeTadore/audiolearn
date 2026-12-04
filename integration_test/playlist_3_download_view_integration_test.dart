@@ -18467,14 +18467,15 @@ void main() {
   });
   group('Change application language', () {
     testWidgets(
-        '''In playlist download view, change to french and verify translated texts,
-        in DatePicker dialog used in audio sort filter dialog as well. Then, switch
-        to audio player view verify translated texts. Then, change to english, verify
-        translation and go back to playlist download view and verify translation.''',
+        '''In playlist download view, change to french and verify translated texts, in
+           DatePicker dialog used in audio sort filter dialog as well. Then, switch to
+           audio player view to verify translated texts. Then, change to english, verify
+           translation and go back to playlist download view and verify translation.''',
         (WidgetTester tester) async {
       await IntegrationTestUtil.initializeApplicationAndSelectPlaylist(
         tester: tester,
-        savedTestDataDirName: 'sort_and_filter_audio_dialog_widget_test',
+        savedTestDataDirName:
+            'sort_and_filter_with_applied_audio_dialog_widget_test',
         tapOnPlaylistToggleButton: false,
       );
 
@@ -18494,7 +18495,26 @@ void main() {
         datePickerCancelButtonTranslatedStr: 'Annuler',
       );
 
-      // Click on playlist toggle button to display the playlist list
+      Finder dropDownButtonFinder =
+          find.byKey(const Key('sort_filter_parms_dropdown_button'));
+
+      Finder dropDownButtonTextFinder = find.descendant(
+        of: dropDownButtonFinder,
+        matching: find.byType(Text),
+      );
+
+      // Open the dropdown button list item in order to verify the
+      // translated texts
+      await tester.tap(dropDownButtonTextFinder);
+      await tester.pumpAndSettle();
+
+      expect(find.text('défaut'), findsNWidgets(2));
+      expect(find.text('appliqué'), findsOneWidget);
+
+      // Click on playlist toggle button to display the playlist list.
+      // The first click closes the dropdown list since it is open.
+      await tester.tap(find.byKey(const Key('playlist_toggle_button')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('playlist_toggle_button')));
       await tester.pumpAndSettle();
 
@@ -18559,6 +18579,22 @@ void main() {
 
       expect(find.text('default'), findsOneWidget);
 
+      dropDownButtonFinder =
+          find.byKey(const Key('sort_filter_parms_dropdown_button'));
+
+      dropDownButtonTextFinder = find.descendant(
+        of: dropDownButtonFinder,
+        matching: find.byType(Text),
+      );
+
+      // Open the dropdown button list item in order to verify the
+      // translated texts
+      await tester.tap(dropDownButtonTextFinder);
+      await tester.pumpAndSettle();
+
+      expect(find.text('default'), findsNWidgets(2));
+      expect(find.text('applied'), findsOneWidget);
+
       // Purge the test playlist directory so that the created test
       // files are not uploaded to GitHub
       DirUtil.deleteFilesInDirAndSubDirs(
@@ -18566,13 +18602,14 @@ void main() {
       );
     });
     testWidgets(
-        '''Go to audio player view, change to french and verify translated
-        texts. Then, switch to playlist download view and verify translated texts.
-        Then, change to english, verify translation and go back to audio player view
-        and verify translation.''', (WidgetTester tester) async {
+        '''Go to audio player view, change to french and verify translated texts.
+           Then, switch to playlist download view and verify translated texts.
+           Then, change to english, verify translation and go back to audio player view
+           and verify translation.''', (WidgetTester tester) async {
       await IntegrationTestUtil.initializeApplicationAndSelectPlaylist(
         tester: tester,
-        savedTestDataDirName: 'sort_and_filter_audio_dialog_widget_test',
+        savedTestDataDirName:
+            'sort_and_filter_audio_dialog_widget_test',
         tapOnPlaylistToggleButton: false,
       );
 

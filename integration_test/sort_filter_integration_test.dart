@@ -2355,7 +2355,6 @@ void playlistDownloadViewSortFilterIntegrationTest() {
               confirmOrCancelAction: true, // Confirm button is tapped
             );
 
-
             // Now reedit the 'Title asc' sort/filter parms and modify
             // every sort/filter parm
 
@@ -2364,19 +2363,53 @@ void playlistDownloadViewSortFilterIntegrationTest() {
             await tester.tap(dropdownItemEditIconButtonFinder);
             await tester.pumpAndSettle();
 
-            // Scrolling down the sort filter dialog so that the checkboxes
+            // Scrolling down the sort filter dialog so that the date fields
             // are visible and so accessible by the integration test.
             // WARNING: Scrolling down must be done before setting sort
             // options, otherwise, it does not work.
             await tester.drag(
               find.byType(AudioSortFilterDialog),
               const Offset(
-                  0, -2000), // Negative value for vertical drag to scroll down
+                  0, -1000), // Negative value for vertical drag to scroll down
             );
             await tester.pumpAndSettle();
 
+            // Set last listened date
 
+            await tester.enterText(
+                find.byKey(const Key('lastListenedDateTextField')), '19/10/2026');
+            await tester.pumpAndSettle(Duration(milliseconds: 200));
 
+            // Set playable on date
+
+            await tester.enterText(
+                find.byKey(const Key('playableOnDateTextField')), '19/11/2026');
+            await tester.pumpAndSettle(Duration(milliseconds: 200));
+
+            // Set playable every n days range
+
+            await tester.enterText(
+                find.byKey(const Key('startPlayableEveryNDaysTextField')), '6');
+            await tester.pumpAndSettle(Duration(milliseconds: 200));
+
+            await tester.enterText(
+                find.byKey(const Key('endPlayableEveryNDaysTextField')), '9');
+            await tester.pumpAndSettle(Duration(milliseconds: 200));
+
+            // Click on the "Save" button.
+            await tester
+                .tap(find.byKey(const Key('saveSortFilterOptionsTextButton')));
+            await tester.pumpAndSettle();
+
+            // Verifying and closing the confirm dialog
+            await IntegrationTestUtil.verifyAndCloseConfirmActionDialog(
+              tester: tester,
+              confirmDialogTitleOne:
+                  'WARNING: the sort/filter parameters "$saveAsTitle" were modified. Do you want to update the existing sort/filter parms by clicking on "Confirm", or to save it with a different name or cancel the Save operation, this by clicking on "Cancel" ?',
+              confirmDialogMessage:
+                  "Filter options:\n In initial version:\n   Last listened date: 19/09/2026\n In modified version:\n   Last listened date: 19/10/2026\n In initial version:\n   Playable on date: 19/10/2026\n In modified version:\n   Playable on date: 19/11/2026\n In initial version:\n   Playable every n days Start: 2\n In modified version:\n   Playable every n days Start: 6\n In initial version:\n   Playable every n days End: 3\n In modified version:\n   Playable every n days End: 9",
+              confirmOrCancelAction: true, // Confirm button is tapped
+            );
 
             // Purge the test playlist directory so that the created test
             // files are not uploaded to GitHub

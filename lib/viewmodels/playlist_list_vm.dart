@@ -4108,7 +4108,7 @@ class PlaylistListVM extends ChangeNotifier {
     required String zipFilePathName,
     required bool doReplaceExistingPlaylists,
     required bool doDeleteExistingPlaylists,
-    required bool doUpdateSortFilterParms,
+    required bool doUpdateSortFilterParms, // if restoring a unique playlist, this parameter is not used
   }) async {
     String selectedPlaylistBeforeRestoreTitle = '';
 

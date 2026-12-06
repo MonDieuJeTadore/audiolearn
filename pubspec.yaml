@@ -106,6 +106,8 @@ flutter:
     - assets\icons\audiolearn_multi.ico
     - assets/images/
     - assets/audio/
+    - assets/help/french/audio_comment_addition/help_content.json
+    - assets/help/french/audio_comment_addition/images/
     - assets/help/french/playlist_usage/help_content.json
     - assets/help/french/playlist_usage/images/
     - assets/help/french/playlist_local_usage/help_content.json

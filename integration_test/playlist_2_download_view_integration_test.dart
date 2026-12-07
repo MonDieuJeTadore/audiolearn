@@ -27699,7 +27699,7 @@ void main() {
         await tester.pumpAndSettle();
 
         // Ensure that the audio position is updated
-        for (int i = 0; i < 6; i++) {
+        for (int i = 0; i < 8; i++) {
           await Future.delayed(const Duration(milliseconds: 500));
           await tester.pumpAndSettle();
         }

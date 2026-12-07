@@ -361,7 +361,7 @@ class AudioPlayerVM extends ChangeNotifier {
   /// Read below the usefullness of the [audioWasRedownloaded] parameter.
   /// [audioWasRedownloaded] indicates whether the audio was redownloaded.
   /// [doClearUndoRedoLists] indicates whether the undo and redo lists should be cleared.
-  /// 
+  ///
   /// [wasAudioTitleModified] indicates whether the audio title was modified.
   /// If [wasAudioTitleModified] is true, the audioi duration will be displayed
   /// in the audio player view.
@@ -740,7 +740,7 @@ class AudioPlayerVM extends ChangeNotifier {
   /// This switches to the AudioPlayerView screen without playing
   /// the selected playlist current or last played audio which
   /// is displayed correctly in the AudioPlayerView screen.
-  /// 
+  ///
   /// [wasAudioTitleModified] indicates whether the audio title was modified.
   /// If [wasAudioTitleModified] is true, the audioi duration will be displayed
   /// in the audio player view.
@@ -1011,7 +1011,17 @@ class AudioPlayerVM extends ChangeNotifier {
 
     if (timeUntilEndInTenthsOfSeconds > 0) {
       _commentEndTimer = Timer(timeUntilEnd, () {
-        pause();
+        // If the comment ends at the audio end, pause() does not stop the
+        // audio player (see _cancelCommentEndTimer()), so the audio keeps
+        // playing till its end. In that case,
+        // _commentEndPositionInTenthOfSeconds must not be reset to -1,
+        // otherwise the onPlayerComplete listener starts the next audio.
+        final bool isCommentEndingAtAudioEnd = _currentAudioPosition >=
+            _currentAudioTotalDuration - const Duration(seconds: 2);
+
+        pause(
+          resetCommentEndPositionInTenthOfSeconds: !isCommentEndingAtAudioEnd,
+        );
       });
     }
   }
@@ -1031,7 +1041,7 @@ class AudioPlayerVM extends ChangeNotifier {
       // The next line solves the bug which caused a comment whose end position
       // was equal to the audio duration to not play till its end but was
       // stopped 2 seconds before its end.
-      _commentEndPositionInTenthOfSeconds = -1;
+      _wasAudioPlayersStopped = true;
 
       _setCurrentAudioToEndPosition();
     }
@@ -1437,7 +1447,7 @@ class AudioPlayerVM extends ChangeNotifier {
     if (_commentEndPositionInTenthOfSeconds == -1) {
       _wasAudioPlayersStopped = true;
     }
-    
+
     // since the current audio is no longer playing, the isPaused
     // attribute is set to true
     _currentAudio!.isPaused = true;

@@ -8990,7 +8990,7 @@ void main() {
       // Avoids integration test failure due to the fact that the
       // position is 3700 or 3710 and not 3000 !
       // Ensure that the audio position is updated
-      for (int i = 0; i < 7; i++) {
+      for (int i = 0; i < 8; i++) {
         await Future.delayed(const Duration(milliseconds: 500));
         await tester.pumpAndSettle();
       }
@@ -11846,14 +11846,6 @@ void main() {
           '''Verify that after typing once on the decrease end position comment button in very short
            comment (0:00 to 0:04) the comment plays till 0:03 seconds and not later.''',
           (WidgetTester tester) async {
-        final String audioplayersVersion =
-            await IntegrationTestUtil.getAudioplayersVersion();
-
-        if (audioplayersVersion == '^5.2.1') {
-          // This test is not executable with audioplayers 5.2.1
-          return;
-        }
-
         const String youtubePlaylistTitle = 'S8 audio'; // Youtube playlist
         const String alreadyCommentedAudioTitle =
             "Interview de Chat GPT  - IA, intelligence, philosophie, géopolitique, post-vérité...";
@@ -12125,14 +12117,6 @@ void main() {
             that the comment stops at 1:17:15. Verify that after typing once on the decrease
             end position button, the comment plays till 1:17:14 seconds and not later.''',
           (WidgetTester tester) async {
-        final String audioplayersVersion =
-            await IntegrationTestUtil.getAudioplayersVersion();
-
-        if (audioplayersVersion == '^5.2.1') {
-          // This test is not executable with audioplayers 5.2.1
-          return;
-        }
-
         const String youtubePlaylistTitle = 'S8 audio'; // Youtube playlist
         const String alreadyCommentedAudioTitle =
             "Interview de Chat GPT  - IA, intelligence, philosophie, géopolitique, post-vérité...";
@@ -12460,14 +12444,6 @@ void main() {
             that the comment stops at 1:17:20.8. Verify that after typing twice on the decrease
             end position button, the comment plays till 1:17:18.8 seconds and not later.''',
           (WidgetTester tester) async {
-        final String audioplayersVersion =
-            await IntegrationTestUtil.getAudioplayersVersion();
-
-        if (audioplayersVersion == '^5.2.1') {
-          // This test is not executable with audioplayers 5.2.1
-          return;
-        }
-
         const String youtubePlaylistTitle = 'S8 audio'; // Youtube playlist
         const String alreadyCommentedAudioTitle =
             "Interview de Chat GPT  - IA, intelligence, philosophie, géopolitique, post-vérité...";

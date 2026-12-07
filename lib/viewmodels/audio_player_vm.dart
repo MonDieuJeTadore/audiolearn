@@ -349,7 +349,7 @@ class AudioPlayerVM extends ChangeNotifier {
   /// Read below the usefullness of the [audioWasRedownloaded] parameter.
   /// [audioWasRedownloaded] indicates whether the audio was redownloaded.
   /// [doClearUndoRedoLists] indicates whether the undo and redo lists should be cleared.
-  /// 
+  ///
   /// [wasAudioTitleModified] indicates whether the audio title was modified.
   /// If [wasAudioTitleModified] is true, the audioi duration will be displayed
   /// in the audio player view.
@@ -705,7 +705,7 @@ class AudioPlayerVM extends ChangeNotifier {
   /// This switches to the AudioPlayerView screen without playing
   /// the selected playlist current or last played audio which
   /// is displayed correctly in the AudioPlayerView screen.
-  /// 
+  ///
   /// [wasAudioTitleModified] indicates whether the audio title was modified.
   /// If [wasAudioTitleModified] is true, the audioi duration will be displayed
   /// in the audio player view.
@@ -990,6 +990,11 @@ class AudioPlayerVM extends ChangeNotifier {
     if (_currentAudio != null &&
         _currentAudioPosition >=
             _currentAudioTotalDuration - Duration(seconds: 2)) {
+      // The next line solves the bug which caused a comment whose end position
+      // was equal to the audio duration to not play till its end but was
+      // stopped 2 seconds before its end.
+      _commentEndPositionInTenthOfSeconds = -1;
+
       _setCurrentAudioToEndPosition();
     }
   }

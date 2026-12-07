@@ -1028,6 +1028,11 @@ class AudioPlayerVM extends ChangeNotifier {
     if (_currentAudio != null &&
         _currentAudioPosition >=
             _currentAudioTotalDuration - Duration(seconds: 2)) {
+      // The next line solves the bug which caused a comment whose end position
+      // was equal to the audio duration to not play till its end but was
+      // stopped 2 seconds before its end.
+      _commentEndPositionInTenthOfSeconds = -1;
+
       _setCurrentAudioToEndPosition();
     }
   }

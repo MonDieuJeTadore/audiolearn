@@ -973,7 +973,17 @@ class AudioPlayerVM extends ChangeNotifier {
 
     if (timeUntilEndInTenthsOfSeconds > 0) {
       _commentEndTimer = Timer(timeUntilEnd, () {
-        pause();
+        // If the comment ends at the audio end, pause() does not stop the
+        // audio player (see _cancelCommentEndTimer()), so the audio keeps
+        // playing till its end. In that case,
+        // _commentEndPositionInTenthOfSeconds must not be reset to -1,
+        // otherwise the onPlayerComplete listener starts the next audio.
+        final bool isCommentEndingAtAudioEnd = _currentAudioPosition >=
+            _currentAudioTotalDuration - const Duration(seconds: 2);
+
+        pause(
+          resetCommentEndPositionInTenthOfSeconds: !isCommentEndingAtAudioEnd,
+        );
       });
     }
   }
@@ -993,7 +1003,7 @@ class AudioPlayerVM extends ChangeNotifier {
       // The next line solves the bug which caused a comment whose end position
       // was equal to the audio duration to not play till its end but was
       // stopped 2 seconds before its end.
-      _commentEndPositionInTenthOfSeconds = -1;
+      _wasAudioPlayersStopped = true;
 
       _setCurrentAudioToEndPosition();
     }

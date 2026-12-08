@@ -4748,7 +4748,7 @@ void main() {
       // vie spirituelle" to open the audio player view
       String audioTitleToSelect =
           "41_Dédier une ou deux heures par jour à une vraie vie spirituelle";
-     
+
       // First, find the Audio sublist ListTile Text widget
       audioTitleFinder = find.text(audioTitleToSelect);
 
@@ -27605,7 +27605,11 @@ void main() {
              open.
              
              Then, play the comment and minimize the comment add list dialog. Do that also with a comment whose end
-             position corresponds to the audio end position.''',
+             position corresponds to the audio end position.
+             
+             Finally, go back to the playlist download view and open the playlist audio comments dialog and play the
+             comment whose end position corresponds to the audio end position. Then, do the same with using the audio
+             comments dialog''',
           (WidgetTester tester) async {
         const String youtubePlaylistTitle = 'Jésus-Christ';
         const String audioAlreadyUsingPictureTitle =
@@ -27684,7 +27688,7 @@ void main() {
 
         // Now play the comment and minimize the comment add list dialog.
 
-        await IntegrationTestUtil.playCommentFromListAddDialog(
+        await IntegrationTestUtil.playCommentFromAudioListAddDialog(
           tester: tester,
           commentPosition: 1,
           isCommentListAddDialogAlreadyOpen: true,
@@ -27736,7 +27740,7 @@ void main() {
 
         // Now play the comment whose end position corresponds to the
         // audio end.
-        await IntegrationTestUtil.playCommentFromListAddDialog(
+        await IntegrationTestUtil.playCommentFromAudioListAddDialog(
           tester: tester,
           commentPosition: 2,
           isCommentListAddDialogAlreadyOpen: true,
@@ -27782,6 +27786,107 @@ void main() {
           const Key('maximizeCommentListAddDialogKey'),
         );
         await tester.tap(maximizeButtonFinder);
+        await tester.pumpAndSettle();
+
+        // Now close the comment list dialog
+        await tester.tap(find.byKey(const Key('closeDialogTextButton')));
+        await tester.pumpAndSettle();
+
+        // Then return to playlist download view in order to play the comment
+        // whose end position corresponds to the audio end.
+        Finder applicationViewNavButton =
+            find.byKey(const ValueKey('playlistDownloadViewIconButton'));
+        await tester.tap(applicationViewNavButton);
+        await tester.pumpAndSettle();
+
+        // First, find the Youtube playlist ListTile Text widget
+        Finder playlistTitleTileTextWidgetFinder = find.text(youtubePlaylistTitle);
+
+        // Then obtain the playlist ListTile widget enclosing the Text widget
+        // by finding its ancestor
+        Finder playlistTitleTileWidgetFinder = find.ancestor(
+          of: playlistTitleTileTextWidgetFinder,
+          matching: find.byType(ListTile),
+        );
+
+        // Now we want to tap the popup menu of the playlistTitle ListTile
+
+        // Find the leading menu icon button of the playlistTitle ListTile
+        // and tap on it
+        Finder playlistTitleTileLeadingMenuIconButton = find.descendant(
+          of: playlistTitleTileWidgetFinder,
+          matching: find.byIcon(Icons.menu),
+        );
+
+        // Tap the leading menu icon button to open the popup menu
+        await tester.tap(playlistTitleTileLeadingMenuIconButton);
+        await tester.pumpAndSettle();
+
+        // Now find the 'Audio Comments ...' popup menu item and
+        // tap on it
+        Finder audioCommentsPopupMenuItem =
+            find.byKey(const Key("popup_menu_display_playlist_audio_comments"));
+
+        await tester.tap(audioCommentsPopupMenuItem);
+        await tester.pumpAndSettle();
+
+        // Now play the comment whose end position corresponds to the
+        // audio end.
+        await IntegrationTestUtil.playCommentFromPlaylistListAddDialog(
+          tester: tester,
+          commentPosition: 3,
+          isCommentListAddDialogAlreadyOpen: true,
+        );
+
+        // Wait for the comment to finish playing
+        await Future.delayed(const Duration(milliseconds: 4500));
+        await tester.pumpAndSettle();
+
+        // Now close the comment list dialog
+        await tester.tap(find.byKey(const Key('playlistCommentListCloseDialogTextButton')));
+        await tester.pumpAndSettle();
+
+        // First, find the audio ListTile Text widget
+        Finder audioTitleTileTextWidgetFinder = find.text(audioAlreadyUsingPictureTitle);
+
+        // Then obtain the audio ListTile widget enclosing the Text widget
+        // by finding its ancestor
+        Finder audioTitleTileWidgetFinder = find.ancestor(
+          of: audioTitleTileTextWidgetFinder,
+          matching: find.byType(ListTile),
+        );
+
+        // Now we want to tap the popup menu of the audioTitle ListTile
+
+        // Find the leading menu icon button of the audioTitle ListTile
+        // and tap on it
+        Finder audioTitleTileLeadingMenuIconButton = find.descendant(
+          of: audioTitleTileWidgetFinder,
+          matching: find.byIcon(Icons.menu),
+        );
+
+        // Tap the leading menu icon button to open the popup menu
+        await tester.tap(audioTitleTileLeadingMenuIconButton);
+        await tester.pumpAndSettle();
+
+        // Now find the 'Audio Comments ...' popup menu item and
+        // tap on it
+        audioCommentsPopupMenuItem =
+            find.byKey(const Key("popup_menu_audio_comment"));
+
+        await tester.tap(audioCommentsPopupMenuItem);
+        await tester.pumpAndSettle();
+
+        // Now play the comment whose end position corresponds to the
+        // audio end.
+        await IntegrationTestUtil.playCommentFromAudioListAddDialog(
+          tester: tester,
+          commentPosition: 2,
+          isCommentListAddDialogAlreadyOpen: true,
+        );
+
+        // Wait for the comment to finish playing
+        await Future.delayed(const Duration(milliseconds: 4500));
         await tester.pumpAndSettle();
 
         // Now close the comment list dialog
@@ -27882,7 +27987,7 @@ void main() {
 
         // Now play the comment whose end position corresponds to the
         // audio end.
-        await IntegrationTestUtil.playCommentFromListAddDialog(
+        await IntegrationTestUtil.playCommentFromAudioListAddDialog(
           tester: tester,
           commentPosition: 2,
           isCommentListAddDialogAlreadyOpen: true,

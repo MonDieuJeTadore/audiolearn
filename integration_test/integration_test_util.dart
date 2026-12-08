@@ -2095,7 +2095,7 @@ class IntegrationTestUtil {
 
   /// [commentPosition] is the position of the comment in the list set to 1 if you want
   /// to play the first comment.
-  static Future<void> playCommentFromListAddDialog({
+  static Future<void> playCommentFromAudioListAddDialog({
     required WidgetTester tester,
     required int commentPosition, // first = 1, second = 2, ...
     bool mustAudioBePaused = false,
@@ -2114,6 +2114,62 @@ class IntegrationTestUtil {
     // **UPDATED**: Find the dialog using the ListBody key directly
     // This approach works regardless of the dialog wrapper structure
     final Finder listFinder = find.byKey(const Key('audioCommentsListKey'));
+
+    // Verify the list exists
+    if (listFinder.evaluate().isEmpty) {
+      throw Exception('Comment list not found. Make sure the dialog is open.');
+    }
+
+    // **UPDATED**: Find all play/pause buttons directly using their key
+    final Finder playPauseButtonsFinder =
+        find.byKey(const Key('playPauseIconButton'));
+
+    // Verify we have enough comments
+    final int totalPlayPauseButtons = playPauseButtonsFinder.evaluate().length;
+    if (totalPlayPauseButtons < commentPosition) {
+      throw Exception(
+        'Comment position $commentPosition requested but only $totalPlayPauseButtons comments found',
+      );
+    }
+
+    // Get the specific play/pause button for the requested comment position
+    final Finder targetPlayIconButtonFinder =
+        playPauseButtonsFinder.at(commentPosition - 1);
+
+    // Tap on the play/pause icon button to play the audio from the comment
+    await tester.tap(targetPlayIconButtonFinder);
+    await tester.pumpAndSettle();
+    await Future.delayed(const Duration(milliseconds: 500));
+    await tester.pumpAndSettle();
+
+    if (mustAudioBePaused) {
+      // Tap on the play/pause icon button to pause the audio
+      await tester.tap(targetPlayIconButtonFinder);
+      await tester.pumpAndSettle();
+    }
+  }
+
+  /// [commentPosition] is the position of the comment in the list set to 1 if you want
+  /// to play the first comment.
+  static Future<void> playCommentFromPlaylistListAddDialog({
+    required WidgetTester tester,
+    required int commentPosition, // first = 1, second = 2, ...
+    bool mustAudioBePaused = false,
+    bool isCommentListAddDialogAlreadyOpen = false,
+  }) async {
+    if (!isCommentListAddDialogAlreadyOpen) {
+      // Tap on the comment icon button to open the comment add list
+      // dialog
+      final Finder commentInkWellButtonFinder = find.byKey(
+        const Key('commentsInkWellButton'),
+      );
+      await tester.tap(commentInkWellButtonFinder);
+      await tester.pumpAndSettle();
+    }
+
+    // **UPDATED**: Find the dialog using the ListBody key directly
+    // This approach works regardless of the dialog wrapper structure
+    final Finder listFinder = find.byKey(const Key('playlistCommentsListKey'));
 
     // Verify the list exists
     if (listFinder.evaluate().isEmpty) {

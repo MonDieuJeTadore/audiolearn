@@ -896,7 +896,7 @@ void main() {
       );
 
       // Play unique comment till end audio is reached
-      await IntegrationTestUtil.playCommentFromListAddDialog(
+      await IntegrationTestUtil.playCommentFromAudioListAddDialog(
         tester: tester,
         commentPosition: 1,
       );
@@ -986,7 +986,7 @@ void main() {
       );
 
       // Play unique comment till end audio is reached
-      await IntegrationTestUtil.playCommentFromListAddDialog(
+      await IntegrationTestUtil.playCommentFromAudioListAddDialog(
         tester: tester,
         commentPosition: 1,
       );
@@ -6232,7 +6232,7 @@ void main() {
         );
 
         // Play then pause third comment
-        await IntegrationTestUtil.playCommentFromListAddDialog(
+        await IntegrationTestUtil.playCommentFromAudioListAddDialog(
           tester: tester,
           commentPosition: 3,
           mustAudioBePaused: true,

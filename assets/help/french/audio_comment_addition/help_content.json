@@ -1,0 +1,142 @@
+[
+  {
+    "stepNumber": 1,
+    "sectionId": "audio_comment_creation",
+    "imagePath": "assets/help/french/audio_comment_addition/images/step_01.jpg",
+    "title": "Allez dans l'écran Lire Audio",
+    "description": "Et cliquez sur le bouton indiqué ci-dessous afin d'ouvrir la liste de commentaires (actuellement vide) de l'audio."
+  },
+  {
+    "stepNumber": 2,
+    "sectionId": "audio_comment_creation",
+    "imagePath": "assets/help/french/audio_comment_addition/images/step_02.jpg",
+    "title": "Cliquez sur le bouton + pour ajouter un commentaire",
+    "description": "Cela ouvre l'écran pour ajouter le commentaire."
+  },
+  {
+    "stepNumber": 3,
+    "sectionId": "audio_comment_creation",
+    "imagePath": "assets/help/french/audio_comment_addition/images/step_03.jpg",
+    "title": "Dans le premier champ texte, saisissez le titre du commentaire",
+    "description": "Le second champ peut contenir le contenu du commentaire, sa description ou des détails supplémentaires. Les 2 champs de position contiennent la position actuelle de l'audio. Cliquez sur Ajouter pour ensuite pouvoir vous positionner dans l'audio à la fin du commentaire."
+  },
+  {
+    "stepNumber": 4,
+    "sectionId": "audio_comment_creation",
+    "imagePath": "assets/help/french/audio_comment_addition/images/step_04.jpg",
+    "title": "Cliquez sur le bouton Fermer pour revenir à l'écran précédent pour pouvoir écouter l'audio.",
+    "description": "Le but est de pouvoir atteindre la position souhaitée dans l'audio pour définir la fin du commentaire."
+  },
+  {
+    "stepNumber": 5,
+    "sectionId": "audio_comment_creation",
+    "imagePath": "assets/help/french/audio_comment_addition/images/step_05.jpg",
+    "title": "Après avoir atteint la position souhaitée dans l'audio, cliquez sur le bouton qui affiche la liste des commentaires",
+    "description": "Ensuite cliquez sur votre nouveau commentaire afin l'éditer pour pouvoir définir sa position de fin dans l'audio."
+  },
+  {
+    "stepNumber": 6,
+    "sectionId": "audio_comment_creation",
+    "imagePath": "assets/help/french/audio_comment_addition/images/step_06.jpg",
+    "title": "Le bouton mis en évidence contient la position actuelle de l'audio",
+    "description": "Cliquez sur lui pour utiliser cette position."
+  },
+  {
+    "stepNumber": 7,
+    "sectionId": "audio_comment_creation",
+    "imagePath": "assets/help/french/audio_comment_addition/images/step_07.jpg",
+    "title": "La position actuelle de l'audio est utilisée pour définir la fin du commentaire",
+    "description": "Alors cliquez sur la case à cocher Fin puis sur le bouton Ok."
+  },
+  {
+    "stepNumber": 8,
+    "sectionId": "audio_comment_creation",
+    "imagePath": "assets/help/french/audio_comment_addition/images/step_08.jpg",
+    "title": "Il est possible de modifier les positions de commentaire en cliquant sur les doubles flèches",
+    "description": "Si la case à cocher est activée, la position est augmentée ou diminuée en dizièmes de seconde. Sinon, elle est modifiée en secondes entières. Enfin, en cliquant sur la flèche unique plus grande, le commentaire est joué."
+  },
+  {
+    "stepNumber": 9,
+    "sectionId": "audio_comment_creation",
+    "imagePath": "assets/help/french/audio_comment_addition/images/step_09.jpg",
+    "title": "Ici, la position de début et de fin du commentaire ont été améliorées en dizièmes de seconde",
+    "description": "La description du commentaire a également été mise à jour. Ensuite, cliquez sur Mettre à jour."
+  },
+  {
+    "stepNumber": 10,
+    "sectionId": "audio_comment_creation",
+    "imagePath": "assets/help/french/audio_comment_addition/images/step_11.jpg",
+    "title": "Dans la liste de commentaires, le commentaire peut être écouté en cliquant sur la flèche correspondante",
+    "description": "En cliquant sur la croix, le commentaire est supprimé."
+  },
+  {
+    "stepNumber": 1,
+    "sectionId": "audio_comment_full_audio_creation",
+    "imagePath": "assets/help/french/audio_comment_addition/images/step_13.jpg",
+    "title": "Création d'un nouveau commentaire",
+    "description": "Le titre est votre choix. Cliquez ensuite sur le bouton indiqué ci-dessous pour ouvrir le dialogue permettant de définir facilement les positions de début et de fin du commentaire."
+  },
+  {
+    "stepNumber": 2,
+    "sectionId": "audio_comment_full_audio_creation",
+    "imagePath": "assets/help/french/audio_comment_addition/images/step_14.jpg",
+    "title": "Videz le champ qui contient la position",
+    "description": "Ceci permettra après avoir activer les deux cases à cocher Début et Fin de définir précisément les positions de début et de fin du commentaire."
+  },
+  {
+    "stepNumber": 3,
+    "sectionId": "audio_comment_full_audio_creation",
+    "imagePath": "assets/help/french/audio_comment_addition/images/step_15.jpg",
+    "title": "Avec la position vide et Début et Fin activés, cliquez sur le bouton Ok",
+    "description": "Cela définira la position de début avec la valeur 0:00.0 et la position de fin avec la valeur correspondant à la fin de l’audio, à savoir sa durée totale."
+  },
+  {
+    "stepNumber": 4,
+    "sectionId": "audio_comment_full_audio_creation",
+    "imagePath": "assets/help/french/audio_comment_addition/images/step_16.jpg",
+    "title": "Les positions correspondent désormais au début et à la fin de l’audio",
+    "description": "1:21.9 dans le bouton au bas du dialogue contient toujours la position courante de l'audio. Cliquez sur Ajouter pour enregistrer le commentaire avec les positions définies."
+  },
+  {
+    "stepNumber": 1,
+    "sectionId": "in_playlist_download_view_display_audio_comments",
+    "imagePath": "assets/help/french/audio_comment_addition/images/step_17.jpg",
+    "title": "Retournez à l’écran de téléchargement des playlists",
+    "description": "Puis cliquez sur le menu de l'audio auquel vous avez ajouté des commentaires."
+  },
+  {
+    "stepNumber": 2,
+    "sectionId": "in_playlist_download_view_display_audio_comments",
+    "imagePath": "assets/help/french/audio_comment_addition/images/step_18.jpg",
+    "title": "Choisissez le menu Commentaires de l'audio ... et cliquez dessus",
+    "description": ""
+  },
+  {
+    "stepNumber": 3,
+    "sectionId": "in_playlist_download_view_display_audio_comments",
+    "imagePath": "assets/help/french/audio_comment_addition/images/step_19.jpg",
+    "title": "Vous pouvez écouter un commentaire en cliquant sur son premier bouton ou le supprimer en cliquant sur son second bouton",
+    "description": "Cette liste de commentaires est identique à la liste des commentaires de l'audio affichable dans l'écran de lecture. Si vous cliquez sur le titre d'un commentaire, vous pouvez l'éditer."
+  },
+  {
+    "stepNumber": 4,
+    "sectionId": "in_playlist_download_view_display_audio_comments",
+    "imagePath": "assets/help/french/audio_comment_addition/images/step_20.jpg",
+    "title": "Cliquez sur le bouton de la playlist afin d'afficher son menu",
+    "description": "Le but est de pouvoir accéder aux commentaires de tous les audios de la playlist."
+  },
+  {
+    "stepNumber": 5,
+    "sectionId": "in_playlist_download_view_display_audio_comments",
+    "imagePath": "assets/help/french/audio_comment_addition/images/step_21.jpg",
+    "title": "Choisissez le menu Commentaires des audios ... et cliquez dessus",
+    "description": ""
+  },
+  {
+    "stepNumber": 6,
+    "sectionId": "in_playlist_download_view_display_audio_comments",
+    "imagePath": "assets/help/french/audio_comment_addition/images/step_22.jpg",
+    "title": "Vous pouvez écouter un commentaire en cliquant sur son premier bouton ou le supprimer en cliquant sur son second bouton",
+    "description": "Si vous cliquez sur le titre d'un commentaire, vous pouvez l'éditer pour autant qu'il s'agisse de l'audio courant de la playlist."
+  }
+]

@@ -81,6 +81,38 @@ class HelpGuideViewModel extends ChangeNotifier {
         ),
       ];
     }
+    // Sections pour menu "Ajout de commentaire"
+    else if (jsonFilePath.contains("audio_comment_addition")) {
+      _sections = [
+        HelpSection(
+          id: "audio_comment_creation",
+          title: "Ajout d'un nouveau commentaire",
+          description:
+              "Apprenez à définir le titre, le contenu et la position d'un nouveau commentaire de l'audio.",
+          icon: Icons.play_circle_outline,
+          startStep: 1,
+          endStep: 10,
+        ),
+        HelpSection(
+          id: "audio_comment_full_audio_creation",
+          title: "Création d'un commentaire qui correspond à l'audio complet",
+          description:
+              "Ce commentaire couvre l'intégralité de l'audio. Par exemple, il explique que l'audio doit être réécouté.",
+          icon: Icons.play_circle,
+          startStep: 1,
+          endStep: 4,
+        ),
+        HelpSection(
+          id: "in_playlist_download_view_display_audio_comments",
+          title: "A l’écran de téléchargement des playlists",
+          description:
+              "Possibilité d'afficher et d'écouter les commentaires d'un audio ou ceux de tous les audios d'une playlist.",
+          icon: Icons.play_lesson,
+          startStep: 1,
+          endStep: 6,
+        ),
+      ];
+    }
     // Sections pour menu "Convertir un texte en audio"
     else if (jsonFilePath.contains("text_to_speech_conversion")) {
       _sections = [

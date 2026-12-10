@@ -29,6 +29,13 @@ class HelpCategoriesViewModel extends ChangeNotifier {
         jsonFilePath: "assets/help/french/playlist_local_usage/help_content.json",
       ),
       HelpCategory(
+        id: "audio_comment_addition",
+        title: "Ajout de commentaire",
+        description: "Ajouter un commentaire positionné à un audio.",
+        icon: Icons.comment,
+        jsonFilePath: "assets/help/french/audio_comment_addition/help_content.json",
+      ),
+      HelpCategory(
         id: "text_to_speech_conversion",
         title: "Conversion de texte en audio",
         description: "Convertir un texte en audio. Par exemple, transformer une prière écrite en prière écoutable.",

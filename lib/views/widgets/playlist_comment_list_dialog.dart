@@ -739,15 +739,11 @@ class _PlaylistCommentListDialogState extends State<PlaylistCommentListDialog>
   }) async {
     Navigator.of(context).pop(); // closes the current dialog
 
-    await audioPlayerVMlistenFalse.setCurrentAudio(
-      audio: currentAudio,
-    );
-
     showDialog<void>(
       context: context,
       barrierDismissible:
           false, // This line prevents the dialog from closing when
-      //        tapping outside the dialog
+      //            tapping outside the dialog
       // instanciating CommentAddEditDialog without
       // passing a comment opens it in 'add' mode
       builder: (context) => CommentAddEditDialog(
@@ -756,6 +752,12 @@ class _PlaylistCommentListDialogState extends State<PlaylistCommentListDialog>
         commentableAudio: currentAudio,
         comment: comment,
       ),
+    );
+
+    // Must be called after opening the CommentAddEditDialog
+    // otherwise the will not be opened.
+    await audioPlayerVMlistenFalse.setCurrentAudio(
+      audio: currentAudio,
     );
   }
 

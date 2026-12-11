@@ -137,6 +137,6 @@
     "sectionId": "in_playlist_download_view_display_audio_comments",
     "imagePath": "assets/help/french/audio_comment_addition/images/step_22.jpg",
     "title": "Vous pouvez écouter un commentaire en cliquant sur son premier bouton ou le supprimer en cliquant sur son second bouton",
-    "description": "Si vous cliquez sur le titre d'un commentaire, vous pouvez l'éditer pour autant qu'il s'agisse de l'audio courant de la playlist."
+    "description": "Cette liste de commentaires est semblable à la liste des commentaires de l'audio affichable dans l'écran de lecture. Toutefois, elle affiche les commentaires de tous les audios de la playlist. Si vous cliquez sur le titre d'un commentaire, vous pouvez l'éditer."
   }
 ]

@@ -12598,6 +12598,42 @@ void main() {
       );
     });
     testWidgets(
+        '''Playlist comments edition verification. In the playlist comment dialog, verify
+           that the audio comments contained in the current audio aswell in the not current
+           audio are editable.''', (WidgetTester tester) async {
+      const String youtubePlaylistTitle = 'S8 audio'; // Youtube playlist
+
+      await IntegrationTestUtil.initializeApplicationAndSelectPlaylist(
+        tester: tester,
+        savedTestDataDirName: 'audio_comment_color_test',
+        selectedPlaylistTitle: youtubePlaylistTitle,
+      );
+
+      await _verifyCommentEdition(
+        tester: tester,
+        youtubePlaylistTitle: youtubePlaylistTitle,
+        commentTitle: 'Barrau one',
+      );
+
+      await _verifyCommentEdition(
+        tester: tester,
+        youtubePlaylistTitle: youtubePlaylistTitle,
+        commentTitle: 'One',
+      );
+
+      await _verifyCommentEdition(
+        tester: tester,
+        youtubePlaylistTitle: youtubePlaylistTitle,
+        commentTitle: 'Comment Jancovici',
+      );
+
+      // Purge the test playlist directory so that the created test
+      // files are not uploaded to GitHub
+      DirUtil.deleteFilesInDirAndSubDirs(
+        rootPath: kApplicationPathWindowsTest,
+      );
+    });
+    testWidgets(
         '''With playlist comment menu, manage comments in initially empty playlist. Copy audio
            to the empty playlist, add a comment and then delete it in the audio player view using
            the left appbar 'Audio Comments ...' menu comment delete icon.''',
@@ -18608,8 +18644,7 @@ void main() {
            and verify translation.''', (WidgetTester tester) async {
       await IntegrationTestUtil.initializeApplicationAndSelectPlaylist(
         tester: tester,
-        savedTestDataDirName:
-            'sort_and_filter_audio_dialog_widget_test',
+        savedTestDataDirName: 'sort_and_filter_audio_dialog_widget_test',
         tapOnPlaylistToggleButton: false,
       );
 
@@ -35866,6 +35901,39 @@ void main() {
       );
     });
   });
+}
+
+Future<void> _verifyCommentEdition({
+  required WidgetTester tester,
+  required String youtubePlaylistTitle,
+  required String commentTitle,
+}) async {
+  // First, open the playlist comment dialog
+  await IntegrationTestUtil.openPlaylistCommentDialog(
+    tester: tester,
+    playlistTitle: youtubePlaylistTitle,
+  );
+
+  // On the current audio, tap on its comment title text to edit
+  // the comment
+  await tester.tap(
+    find.descendant(
+      of: find.byKey(const Key('playlistCommentsListKey')),
+      matching: find.text(commentTitle),
+    ),
+  );
+  await tester.pumpAndSettle();
+
+  // Play the comment during 1.5 seconds only
+
+  // Tap on the cancel comment button to close the comment edition
+  // dialog
+  await tester.tap(find.byKey(const Key('cancelTextButton')));
+  await tester.pumpAndSettle();
+
+  // Now close the selected audio comment list dialog
+  await tester.tap(find.byKey(const Key('closeDialogTextButton')));
+  await tester.pumpAndSettle();
 }
 
 Future<void> _verifyLatestMP3RestoredDownloadDateTime({

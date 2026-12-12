@@ -45,16 +45,16 @@ class HelpGuideViewModel extends ChangeNotifier {
           description:
               "Téléchargez les audios de votre playlist dans l'application.",
           icon: Icons.download,
-          startStep: 14,
-          endStep: 19,
+          startStep: 1,
+          endStep: 6,
         ),
         HelpSection(
           id: "download_single",
           title: "Télécharger une vidéo unique",
           description: "Téléchargez l'audio d'une seule vidéo YouTube.",
           icon: Icons.download_for_offline,
-          startStep: 20,
-          endStep: 26,
+          startStep: 1,
+          endStep: 7,
         ),
       ];
     }
@@ -76,8 +76,8 @@ class HelpGuideViewModel extends ChangeNotifier {
           description:
               "Description de l'usage des playlists locales.",
           icon: Icons.playlist_play_rounded,
-          startStep: 5,
-          endStep: 7,
+          startStep: 1,
+          endStep: 3,
         ),
       ];
     }

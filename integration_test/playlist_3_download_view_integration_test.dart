@@ -12600,7 +12600,7 @@ void main() {
     testWidgets(
         '''Playlist comments edition verification. In the playlist comment dialog, verify
            that the audio comments contained in the current audio aswell in the not current
-           audio are editable.''', (WidgetTester tester) async {
+           audio are editable and playable.''', (WidgetTester tester) async {
       const String youtubePlaylistTitle = 'S8 audio'; // Youtube playlist
 
       await IntegrationTestUtil.initializeApplicationAndSelectPlaylist(
@@ -12609,19 +12609,19 @@ void main() {
         selectedPlaylistTitle: youtubePlaylistTitle,
       );
 
-      await _verifyCommentEdition(
+      await _verifyCommentEditionAndPlayPossibility(
         tester: tester,
         youtubePlaylistTitle: youtubePlaylistTitle,
         commentTitle: 'Barrau one',
       );
 
-      await _verifyCommentEdition(
+      await _verifyCommentEditionAndPlayPossibility(
         tester: tester,
         youtubePlaylistTitle: youtubePlaylistTitle,
         commentTitle: 'One',
       );
 
-      await _verifyCommentEdition(
+      await _verifyCommentEditionAndPlayPossibility(
         tester: tester,
         youtubePlaylistTitle: youtubePlaylistTitle,
         commentTitle: 'Comment Jancovici',
@@ -35903,7 +35903,7 @@ void main() {
   });
 }
 
-Future<void> _verifyCommentEdition({
+Future<void> _verifyCommentEditionAndPlayPossibility({
   required WidgetTester tester,
   required String youtubePlaylistTitle,
   required String commentTitle,
@@ -35924,7 +35924,30 @@ Future<void> _verifyCommentEdition({
   );
   await tester.pumpAndSettle();
 
-  // Play the comment during 1.5 seconds only
+  // Play the comment during 0.5 seconds only
+
+  // Tap on the play button of the comment edition dialog
+  await tester.tap(
+    find.descendant(
+      of: find.byType(CommentAddEditDialog),
+      matching: find.byIcon(Icons.play_arrow),
+    ),
+  );
+  await tester.pump(); // not pumpAndSettle(): the audio position
+  //                      updates keep scheduling frames while playing
+
+  // Let the audio play during 0.5 seconds in real time
+  await Future.delayed(const Duration(milliseconds: 500));
+  await tester.pump();
+
+  // Tap on the pause button to stop playing the comment
+  await tester.tap(
+    find.descendant(
+      of: find.byType(CommentAddEditDialog),
+      matching: find.byIcon(Icons.pause),
+    ),
+  );
+  await tester.pumpAndSettle();
 
   // Tap on the cancel comment button to close the comment edition
   // dialog

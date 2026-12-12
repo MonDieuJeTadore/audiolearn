@@ -18,7 +18,7 @@
     "sectionId": "create_playlist",
     "imagePath": "assets/help/french/playlist_usage/images/step_03.jpg",
     "title": "Définir le nom et la visibilité",
-    "description": "Définissez le nom de la nouvelle playlist, ici 'Prières chrétiennes'. Ce qui est très important, c'est de remplacer 'Privée' par 'Non répertoriée' ou 'Publique' faute de quoi la playlist ne sera pas téléchargeable par AudioLearn."
+    "description": "Définissez le nom de la nouvelle playlist, ici, par exemple, 'Prières chrétiennes'. Ce qui est très important, c'est de remplacer 'Privée' par 'Non répertoriée' ou 'Publique' faute de quoi la playlist ne sera pas téléchargeable par AudioLearn."
   },
   {
     "stepNumber": 4,
@@ -91,91 +91,91 @@
     "description": "Maintenant, il est possible de vider le champ lien Youtube en cliquant sur le bouton mis en évidence ci-dessous."
   },
   {
-    "stepNumber": 14,
+    "stepNumber": 1,
     "sectionId": "download_playlist",
     "imagePath": "assets/help/french/playlist_usage/images/step_14.jpg",
     "title": "Télécharger la playlist",
     "description": "Maintenant que la playlist ajoutée 'Prières chrétiennes' est sélectionnée, en cliquant sur le bouton 'flèche vers le bas Playlist', les audios de la ou des vidéos contenues dans la playlist Youtube vont être téléchargés dans l'application AudioLearn."
   },
   {
-    "stepNumber": 15,
+    "stepNumber": 2,
     "sectionId": "download_playlist",
     "imagePath": "assets/help/french/playlist_usage/images/step_15.jpg",
     "title": "Téléchargement en cours",
     "description": "L'image ci-dessous montre le téléchargement d'un audio et sa conversion en mp3."
   },
   {
-    "stepNumber": 16,
+    "stepNumber": 3,
     "sectionId": "download_playlist",
     "imagePath": "assets/help/french/playlist_usage/images/step_16.jpg",
     "title": "Ajout d'une nouvelle vidéo",
     "description": "La prochaine image démontre comment ajouter une nouvelle vidéo Youtube dans la playlist Youtube (ajoutée auparavant dans l’application). Cliquez sur le menu de points verticaux de la vidéo à ajouter."
   },
   {
-    "stepNumber": 17,
+    "stepNumber": 4,
     "sectionId": "download_playlist",
     "imagePath": "assets/help/french/playlist_usage/images/step_17.jpg",
     "title": "Sélectionnez Enregistrer dans une playlist",
     "description": ""
   },
   {
-    "stepNumber": 18,
+    "stepNumber": 5,
     "sectionId": "download_playlist",
     "imagePath": "assets/help/french/playlist_usage/images/step_18.jpg",
     "title": "Sélectionnez Prières chrétiennes",
     "description": ""
   },
   {
-    "stepNumber": 19,
+    "stepNumber": 6,
     "sectionId": "download_playlist",
     "imagePath": "assets/help/french/playlist_usage/images/step_19.jpg",
     "title": "Retournez dans AudioLearn",
-    "description": "Ensuite, allez dans AudioLearn et cliquez sur le bouton de téléchargement de playlist."
+    "description": "Ensuite, allez dans AudioLearn et cliquez sur le bouton de téléchargement de playlist afin de télécharger l'audio de la vidéo ajoutée."
   },
   {
-    "stepNumber": 20,
+    "stepNumber": 1,
     "sectionId": "download_single",
     "imagePath": "assets/help/french/playlist_usage/images/step_20.jpg",
     "title": "Partager une vidéo unique",
     "description": "L’exemple suivant démontre comment télécharger l’audio d’une vidéo unique non présente dans une de nos playlist. Cliquez sur la flèche de partage de la vidéo ci-dessous."
   },
   {
-    "stepNumber": 21,
+    "stepNumber": 2,
     "sectionId": "download_single",
     "imagePath": "assets/help/french/playlist_usage/images/step_21.jpg",
     "title": "Choisissez le menu Copier le lien",
     "description": ""
   },
   {
-    "stepNumber": 22,
+    "stepNumber": 3,
     "sectionId": "download_single",
     "imagePath": "assets/help/french/playlist_usage/images/step_22.jpg",
     "title": "Collez le lien dans le champ Lien Youtube",
     "description": ""
   },
   {
-    "stepNumber": 23,
+    "stepNumber": 4,
     "sectionId": "download_single",
     "imagePath": "assets/help/french/playlist_usage/images/step_23.jpg",
     "title": "Télécharger l'unique vidéo",
     "description": "Une fois le lien présent dans le champ LLien Youtube, cliquez sur le bouton 'flèche vers le bas Un' utilisé pour télécharger un unique audio."
   },
   {
-    "stepNumber": 24,
+    "stepNumber": 5,
     "sectionId": "download_single",
     "imagePath": "assets/help/french/playlist_usage/images/step_24.jpg",
     "title": "Choix de la playlist de destination",
     "description": "Et choisissez la playlist AudioLearn dans laquelle l’audio de l’unique vidéo sera téléchargé. En fonction de la playlist sélectionnée, la case à cocher qualité musicale est activée ou non. Si la case à cocher n’est pas active mais que l’on désire télécharger l’audio en qualité musicale dans une playlist en qualité orale, il suffit de cliquer sur la case à cocher Télécharger l'audio de la vidéo en qualité musicale. Ensuite, cliquez sur le bouton Confirmer."
   },
   {
-    "stepNumber": 25,
+    "stepNumber": 6,
     "sectionId": "download_single",
     "imagePath": "assets/help/french/playlist_usage/images/step_25.jpg",
     "title": "Cliquez ensuite sur Ok",
     "description": ""
   },
   {
-    "stepNumber": 26,
+    "stepNumber": 7,
     "sectionId": "download_single",
     "imagePath": "assets/help/french/playlist_usage/images/step_26.jpg",
     "title": "Audio téléchargé",

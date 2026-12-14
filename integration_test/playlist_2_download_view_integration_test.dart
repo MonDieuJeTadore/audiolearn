@@ -27609,8 +27609,7 @@ void main() {
              
              Finally, go back to the playlist download view and open the playlist audio comments dialog and play the
              comment whose end position corresponds to the audio end position. Then, do the same with using the audio
-             comments dialog''',
-          (WidgetTester tester) async {
+             comments dialog''', (WidgetTester tester) async {
         const String youtubePlaylistTitle = 'Jésus-Christ';
         const String audioAlreadyUsingPictureTitle =
             'NE VOUS METTEZ PLUS JAMAIS EN COLÈRE _ SAGESSE CHRÉTIENNE';
@@ -27800,7 +27799,8 @@ void main() {
         await tester.pumpAndSettle();
 
         // First, find the Youtube playlist ListTile Text widget
-        Finder playlistTitleTileTextWidgetFinder = find.text(youtubePlaylistTitle);
+        Finder playlistTitleTileTextWidgetFinder =
+            find.text(youtubePlaylistTitle);
 
         // Then obtain the playlist ListTile widget enclosing the Text widget
         // by finding its ancestor
@@ -27843,11 +27843,13 @@ void main() {
         await tester.pumpAndSettle();
 
         // Now close the comment list dialog
-        await tester.tap(find.byKey(const Key('playlistCommentListCloseDialogTextButton')));
+        await tester.tap(
+            find.byKey(const Key('playlistCommentListCloseDialogTextButton')));
         await tester.pumpAndSettle();
 
         // First, find the audio ListTile Text widget
-        Finder audioTitleTileTextWidgetFinder = find.text(audioAlreadyUsingPictureTitle);
+        Finder audioTitleTileTextWidgetFinder =
+            find.text(audioAlreadyUsingPictureTitle);
 
         // Then obtain the audio ListTile widget enclosing the Text widget
         // by finding its ancestor
@@ -32991,6 +32993,271 @@ void main() {
           tester: tester,
           audioOrPlaylistTitlesOrderedLst: audioPositionedTitles,
           firstAudioListTileIndex: 3,
+        );
+
+        // Purge the test playlist directory so that the created test
+        // files are not uploaded to GitHub
+        DirUtil.deleteFilesInDirAndSubDirs(
+          rootPath: kApplicationPathWindowsTest,
+        );
+      });
+      testWidgets(
+          '''To correct several identically positioned audio titles executing the playlist item menu
+             "Add or correct Position to Audio's Title" test. The applied sort filter parameter sorts
+             the audios on descending audio title.''',
+          (WidgetTester tester) async {
+        // Purge the test playlist directory if it exists so that the
+        // playlist list is empty
+        DirUtil.deleteFilesInDirAndSubDirs(
+          rootPath: kApplicationPathWindowsTest,
+        );
+
+        // Copy the test initial audio data to the app dir
+        DirUtil.copyFilesFromDirAndSubDirsToDirectory(
+          sourceRootPath:
+              "$kDownloadAppTestSavedDataDir${path.separator}correct_position_to_audio_title_test",
+          destinationRootPath: kApplicationPathWindowsTest,
+        );
+
+        _loadSettingsMap();
+
+        final SettingsDataService settingsDataService = SettingsDataService(
+          isTest: true,
+        );
+
+        // Load the settings from the json file. This is necessary
+        // otherwise the ordered playlist titles will remain empty
+        // and the playlist list will not be filled with the
+        // playlists available in the app test dir
+        await settingsDataService.loadSettingsFromFile(
+            settingsJsonPathFileName:
+                "$kApplicationPathWindowsTest${path.separator}$kSettingsFileName");
+
+        WarningMessageVM warningMessageVM = WarningMessageVM();
+
+        AudioDownloadVM audioDownloadVM = AudioDownloadVM(
+          warningMessageVM: warningMessageVM,
+          settingsDataService: settingsDataService,
+        );
+
+        PlaylistListVM playlistListVM = PlaylistListVM(
+          warningMessageVM: warningMessageVM,
+          audioDownloadVM: audioDownloadVM,
+          commentVM: CommentVM(isTest: true),
+          pictureVM: PictureVM(
+            settingsDataService: settingsDataService,
+          ),
+          settingsDataService: settingsDataService,
+        );
+
+        await app.main();
+        await tester.pumpAndSettle();
+
+        const String playlistToPositionAudioTitles = 'Prières du matin';
+
+        // Obtain the sorted and filtered list of playable audio for
+        // the selected playlist based on the specified sort and filter
+        // parameters
+        List<Audio> sortedFilteredSelectedPlaylistPlayableAudioLst;
+
+        sortedFilteredSelectedPlaylistPlayableAudioLst = playlistListVM
+            .getSelectedPlaylistPlayableAudioApplyingSortFilterParameters(
+          audioLearnAppViewType: AudioLearnAppViewType.playlistDownloadView,
+          passedAudioSortFilterParametersName: 'Chap desc',
+          playlist: playlistListVM.getUpToDateSelectablePlaylists()[0],
+        );
+
+        // Extract the titles of the sorted and filtered playable audio
+        // for verification purposes
+        List<String> sortedFilteredSelectedPlaylistPlayableAudioTitles =
+            sortedFilteredSelectedPlaylistPlayableAudioLst
+                .map((audio) => audio.validVideoTitle)
+                .toList();
+
+        // Verify the presence of the positioned audio in the in the
+        // playlist audio list
+
+        List<String> expectedAudioPositionedTitles = [
+          "56_IL EST MORT ET A DÉCOUVERT LA VÉRITÉ - DIEU ET JÉSUS NE SONT PAS CE QUE NOUS PENSIONS - EMI",
+          "56_Si les gens ne poursuivent aucun objectif, alors quand ils croient en Dieu, leur vie ne sert à rien",
+          "54_Pour moi, dire j’aime Dieu est facile",
+          "53_Chacun porte en lui des tendances élevées et des tendances inférieures",
+          "52_J'ai vu qui était vraiment le prophète Muhammad pendant mon EMI, alors j'ai quitté l'islam",
+          "51_Contre les pensées négatives",
+          "50_Prière pour parler correctement",
+          "49_Dieu Tout-Puissant, le Gardien, accueillera ton arrivée à tout moment",
+          "48_Les malaises physiques que tu devras peut-être supporter",
+          "47_IL EST VIVANT ! Cette Louange de Pâques Va Bouleverser Ton Coeur (Puissance Divine)",
+          "46_Tu dois manger et boire les paroles de Dieu en tout temps",
+          "45_Dédier une ou deux heures par jour à une vraie vie spirituelle",
+          "44_Seul ceux qui aiment Dieu peuvent témoigner de Dieu",
+          "43_Cantique de louange envers Dieu",
+          "42_Seigneur, merci pour ce nouveau jour",
+          "41_Souvenez-vous de revenir à Dieu",
+          "40_Seigneur, je Te donne ma journée",
+          "39_Oh mon Dieu, Tu me bénis",
+          "38_UN HOMME DE 85 ANS MEURT, REVIENT ET DÉNONCE - 'L'ÉGLISE VOUS A MENTI'",
+          "37_La parole de Dieu est une source inépuisable de force",
+          "36_Dieu nous promet",
+          "35_Garde toujours la foi en Dieu",
+          "34_Quand Dieu transforme l’épreuve en victoire",
+          "32_Mon Dieu, je T'adore.Merci pour les guérisons qu Tu vas M'accorder",
+          "32_Versets précieux",
+          "30_Seigneur, quand j’affronte les épreuves",
+          "30_Jésus le pain de vie",
+          "29_Priorité de la parole de Dieu",
+          "28_Je dois être visité uniquement par les esprits lumineux",
+          "27_Nouveau jour pour le Seigneur",
+          "26_Seigneur, ce matin",
+          "26_Seigneur, une nouvelle journée commence",
+          "24_Dieu dit",
+          "23_L'amour doit remplacer la peur",
+          "22_Dieu cherche ceux qui rêvent de Son apparitaion",
+          "21_Seigneur tout puissant",
+          "20_Seigneur, ma demande",
+          "19_Prière au Seigneur et à Jésus",
+          "18_Je te demande Ton soutien chaque jour de cette semaine",
+          "17_Gloire au Père, au Fils,et au Saint-Esprit",
+          "16_Dix enseignements essentiels de Jésus",
+          "15_Prière pour Dieu",
+          "14_Prière au Seigneur",
+          "13_Seigneur, merci pour Ta Parole vivante",
+          "12_Père céleste, merci pour cette nouvelle journée que Tu me donnes",
+          "11_Musique chrétienne en français La vraie prière",
+          "10_Plus tu pries, plus tu seras rendu parfait par Dieu",
+          "9_Notre Père qui est aux cieux ",
+          "8_Jésus, je te donne tout, je te donne mon coeur LUC DUMONT",
+          "7_Le Seigneur disait à sainte Faustine",
+          "6_Glorious - Laisse-moi te parler de Jesus #louange",
+          "5_JÉSUS, C'EST LE PLUS BEAU NOM _ Louange acoustique",
+          "4_Omraam Mikhaël Aïvanhov - Prière - MonDieu je Te donne mon coeur!",
+          "3_Mon Dieu, je T'en prie, mets-moi dans le feu de Ton Amour!",
+          "1_Je pardonne",
+          "1_Omraam Mikhaël Aïvanhov  'Je vivrai d’après l'amour!'",
+        ];
+
+        expect(
+          sortedFilteredSelectedPlaylistPlayableAudioTitles,
+          expectedAudioPositionedTitles,
+        );
+
+        // Type on the Playlists button to show the playlist view
+        await tester.tap(find.byKey(const Key('playlist_toggle_button')));
+        await tester.pumpAndSettle();
+
+        // Type on the Playlists button to display the playlists menu
+        // to correct the audio position in the playlist
+        await tester.tap(find.byKey(const Key('playlist_toggle_button')));
+        await tester.pumpAndSettle();
+
+        await IntegrationTestUtil.typeOnPlaylistMenuItem(
+          tester: tester,
+          playlistTitle: playlistToPositionAudioTitles,
+          playlistMenuKeyStr: 'popup_menu_add_audio_position_to_its_title',
+        );
+
+        // Obtain the sorted and filtered list of playable audio for
+        // the selected playlist based on the specified sort and filter
+        // parameters after correcting the audio position
+
+        // Must be recreated to reflect any changes in the settings
+        // that have occurred due to correcting the audio position
+        audioDownloadVM = AudioDownloadVM(
+          warningMessageVM: warningMessageVM,
+          settingsDataService: settingsDataService,
+        );
+
+        // Must be recreated to reflect any changes in the settings
+        // that have occurred due to correcting the audio position
+        playlistListVM = PlaylistListVM(
+          warningMessageVM: warningMessageVM,
+          audioDownloadVM: audioDownloadVM,
+          commentVM: CommentVM(isTest: true),
+          pictureVM: PictureVM(
+            settingsDataService: settingsDataService,
+          ),
+          settingsDataService: settingsDataService,
+        );
+
+        sortedFilteredSelectedPlaylistPlayableAudioLst = playlistListVM
+            .getSelectedPlaylistPlayableAudioApplyingSortFilterParameters(
+          audioLearnAppViewType: AudioLearnAppViewType.playlistDownloadView,
+          passedAudioSortFilterParametersName: 'Chap desc',
+          playlist: playlistListVM.getUpToDateSelectablePlaylists()[0],
+        );
+
+        // Extract the titles of the sorted and filtered playable audio
+        // for verification purposes
+        sortedFilteredSelectedPlaylistPlayableAudioTitles =
+            sortedFilteredSelectedPlaylistPlayableAudioLst
+                .map((audio) => audio.validVideoTitle)
+                .toList();
+
+        // Verify the presence of the positioned audio in the in the
+        // playlist audio list
+
+        expectedAudioPositionedTitles = [
+          "56_IL EST MORT ET A DÉCOUVERT LA VÉRITÉ - DIEU ET JÉSUS NE SONT PAS CE QUE NOUS PENSIONS - EMI",
+          "55_Si les gens ne poursuivent aucun objectif, alors quand ils croient en Dieu, leur vie ne sert à rien",
+          "54_Pour moi, dire j’aime Dieu est facile",
+          "53_Chacun porte en lui des tendances élevées et des tendances inférieures",
+          "52_J'ai vu qui était vraiment le prophète Muhammad pendant mon EMI, alors j'ai quitté l'islam",
+          "51_Contre les pensées négatives",
+          "50_Prière pour parler correctement",
+          "49_Dieu Tout-Puissant, le Gardien, accueillera ton arrivée à tout moment",
+          "48_Les malaises physiques que tu devras peut-être supporter",
+          "47_IL EST VIVANT ! Cette Louange de Pâques Va Bouleverser Ton Coeur (Puissance Divine)",
+          "46_Tu dois manger et boire les paroles de Dieu en tout temps",
+          "45_Dédier une ou deux heures par jour à une vraie vie spirituelle",
+          "44_Seul ceux qui aiment Dieu peuvent témoigner de Dieu",
+          "43_Cantique de louange envers Dieu",
+          "42_Seigneur, merci pour ce nouveau jour",
+          "41_Souvenez-vous de revenir à Dieu",
+          "40_Seigneur, je Te donne ma journée",
+          "39_Oh mon Dieu, Tu me bénis",
+          "38_UN HOMME DE 85 ANS MEURT, REVIENT ET DÉNONCE - 'L'ÉGLISE VOUS A MENTI'",
+          "37_La parole de Dieu est une source inépuisable de force",
+          "36_Dieu nous promet",
+          "35_Garde toujours la foi en Dieu",
+          "34_Quand Dieu transforme l’épreuve en victoire",
+          "33_Mon Dieu, je T'adore.Merci pour les guérisons qu Tu vas M'accorder",
+          "32_Versets précieux",
+          "31_Seigneur, quand j’affronte les épreuves",
+          "30_Jésus le pain de vie",
+          "29_Priorité de la parole de Dieu",
+          "28_Je dois être visité uniquement par les esprits lumineux",
+          "27_Nouveau jour pour le Seigneur",
+          "26_Seigneur, ce matin",
+          "25_Seigneur, une nouvelle journée commence",
+          "24_Dieu dit",
+          "23_L'amour doit remplacer la peur",
+          "22_Dieu cherche ceux qui rêvent de Son apparitaion",
+          "21_Seigneur tout puissant",
+          "20_Seigneur, ma demande",
+          "19_Prière au Seigneur et à Jésus",
+          "18_Je te demande Ton soutien chaque jour de cette semaine",
+          "17_Gloire au Père, au Fils,et au Saint-Esprit",
+          "16_Dix enseignements essentiels de Jésus",
+          "15_Prière pour Dieu",
+          "14_Prière au Seigneur",
+          "13_Seigneur, merci pour Ta Parole vivante",
+          "12_Père céleste, merci pour cette nouvelle journée que Tu me donnes",
+          "11_Musique chrétienne en français La vraie prière",
+          "10_Plus tu pries, plus tu seras rendu parfait par Dieu",
+          "9_Notre Père qui est aux cieux ",
+          "8_Jésus, je te donne tout, je te donne mon coeur LUC DUMONT",
+          "7_Le Seigneur disait à sainte Faustine",
+          "6_Glorious - Laisse-moi te parler de Jesus #louange",
+          "5_JÉSUS, C'EST LE PLUS BEAU NOM _ Louange acoustique",
+          "4_Omraam Mikhaël Aïvanhov - Prière - MonDieu je Te donne mon coeur!",
+          "3_Mon Dieu, je T'en prie, mets-moi dans le feu de Ton Amour!",
+          "2_Je pardonne",
+          "1_Omraam Mikhaël Aïvanhov  'Je vivrai d’après l'amour!'",
+        ];
+
+        expect(
+          sortedFilteredSelectedPlaylistPlayableAudioTitles,
+          expectedAudioPositionedTitles,
         );
 
         // Purge the test playlist directory so that the created test

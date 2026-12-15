@@ -1429,14 +1429,6 @@ class AudioPlayerVM extends ChangeNotifier {
     // Solves the problem that once the audio reached its end,
     // clicking on the audio position buttons or on the audio
     // slider did not change the audio position.
-    //
-    // THIS PROBLEM ONLY HAPPENED ON MAIN BRANCH VERSION, NOT
-    // ON audioplayers_5_2_1_ALL_TESTS_PASS BRANCH VERSION.
-    //
-    // This code must be commented out in the
-    // audioplayers_5_2_1_ALL_TESTS_PASS branch version otherwise
-    // the integration tests fail !
-
     if (_commentEndPositionInTenthOfSeconds == -1) {
       _wasAudioPlayersStopped = true;
     }

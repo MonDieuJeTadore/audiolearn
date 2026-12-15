@@ -12439,6 +12439,108 @@ void main() {
       });
     });
   });
+  group('''Audio last listened date modification''', () {
+    testWidgets('''Modify Audio last listened Date.''',
+        (WidgetTester tester) async {
+      const String playlistTitle = 'Prières du matin'; // local playlist
+      const String audioTitle = "16_Contre les pensées négatives";
+
+      await IntegrationTestUtil.initializeApplicationAndSelectPlaylist(
+        tester: tester,
+        savedTestDataDirName:
+            'audio_listened_or_playable_day_modification_test',
+        selectedPlaylistTitle: playlistTitle,
+      );
+
+      // First, find the audio sublist ListTile Text widget
+      Finder audioListTileTextWidgetFinder = find.text(audioTitle);
+
+      // Then obtain the audio ListTile widget enclosing the Text widget
+      // by finding its ancestor
+      Finder audioListTileWidgetFinder = find.ancestor(
+        of: audioListTileTextWidgetFinder,
+        matching: find.byType(ListTile),
+      );
+
+      // Now we want to tap the popup menu of the audio ListTile
+      // "16_Contre les pensées négatives"
+
+      // Find the leading menu icon button of the audio ListTile
+      // and tap on it
+      Finder audioListTileLeadingMenuIconButton = find.descendant(
+        of: audioListTileWidgetFinder,
+        matching: find.byIcon(Icons.menu),
+      );
+
+      // Tap the leading menu icon button to open the popup menu
+      await tester.tap(audioListTileLeadingMenuIconButton);
+      await tester.pumpAndSettle();
+
+      // Now find the 'Modify Audio last listened Date popup menu item
+      // and tap on it
+      final Finder popupCopyMenuItem =
+          find.byKey(const Key("popup_menu_modify_audio_listened_date"));
+
+      await tester.tap(popupCopyMenuItem);
+      await tester.pumpAndSettle();
+
+      // Verify that the audio modification dialog is displayed
+      expect(find.byType(AudioModificationDialog), findsOneWidget);
+
+      // Verify the dialog title
+      expect(find.text('Define the Audio listened Date'), findsOneWidget);
+
+      // Verify the dialog comment
+      expect(find.text('Last played date: 14/11/2026.'), findsOneWidget);
+
+      // Verify the button text
+
+      final Finder audioModificationButtonFinder =
+          find.byKey(const Key('audioModificationButton'));
+      TextButton audioModificationTextButton =
+          tester.widget<TextButton>(audioModificationButtonFinder);
+      expect((audioModificationTextButton.child! as Text).data, 'Modify');
+
+      // Now enter the new listened date
+
+      // Find the TextField using the Key
+      final Finder textFieldFinder =
+          find.byKey(const Key('audioModificationTextField'));
+
+      // Retrieve the TextField widget
+      final TextField textField = tester.widget<TextField>(textFieldFinder);
+
+      // Verify the initial value of the TextField
+      expect(textField.controller!.text, '14/11/2026');
+
+      const String newListenedDate = '15/11/2026';
+      await tester.enterText(
+        textFieldFinder,
+        newListenedDate,
+      );
+
+      await tester.pumpAndSettle();
+
+      // Now tap on the Modify button
+      await tester.tap(audioModificationButtonFinder);
+      await tester.pumpAndSettle();
+
+      // Check the modified audio sub title in the audio list
+      IntegrationTestUtil.checkAudioSubTitlesOrderInListTile(
+        tester: tester,
+        audioSubTitlesAcceptableLst: [
+          '0:00:16.5 92.5 KB converted on 11/06/2026 at 09:12 listened on 15/11/2026 playable every 9 days',
+        ],
+        firstAudioListTileIndex: 3,
+      );
+
+      // Purge the test playlist directory so that the created test
+      // files are not uploaded to GitHub
+      DirUtil.deleteFilesInDirAndSubDirs(
+        rootPath: kApplicationPathWindowsTest,
+      );
+    });
+  });
   group('PlaylistCommentListDialog test', () {
     testWidgets(
         '''On empty playlist, opening the playlist audio comments dialog.''',

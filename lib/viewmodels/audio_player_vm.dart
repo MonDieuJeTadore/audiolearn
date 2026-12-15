@@ -882,13 +882,6 @@ class AudioPlayerVM extends ChangeNotifier {
       await _audioPlayer!.setPlaybackRate(_currentAudio!.audioPlaySpeed);
 
       // Starting a Timer if this is a comment in order to enable
-      // the comment to be ended if the Audio Learn application is in
-      // the background or if the smartphone is turned off.
-      if (_commentEndPositionInTenthOfSeconds != -1) {
-        _startCommentEndTimer();
-      }
-
-      // Starting a Timer if this is a comment in order to enable
       // the comment to be ended if the AudioLearn application is in
       // the background or if the smartphone is turned off.
       if (_commentEndPositionInTenthOfSeconds != -1) {

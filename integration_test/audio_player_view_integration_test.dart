@@ -4089,14 +4089,6 @@ void main() {
       final Finder audioPlayerViewAudioPositionFinder =
           find.byKey(const Key('audioPlayerViewAudioPosition'));
 
-      // Avoids integration test failure due to the fact that the
-      // position is 660 or 680 and not 0 !
-      // Ensure that the audio position is updated
-      for (int i = 0; i < 14; i++) {
-        await Future.delayed(const Duration(milliseconds: 250));
-        await tester.pumpAndSettle();
-      }
-
       // If this test fails, try to rexecute it several times. If
       // the test continue to fail, restart your computer and
       // execute flutter clean, then flutter pub get and finally

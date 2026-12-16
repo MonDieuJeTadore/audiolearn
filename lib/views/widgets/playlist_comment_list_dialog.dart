@@ -661,7 +661,7 @@ class _PlaylistCommentListDialogState extends State<PlaylistCommentListDialog>
                 const SizedBox(
                   width: 5,
                 ),
-                (comment.lastUpdateDateTime.day != comment.creationDateTime.day)
+                (comment.lastUpdateDateTime != comment.creationDateTime)
                     ? Tooltip(
                         message: AppLocalizations.of(context)!
                             .commentUpdateDateTooltip(dateFormatVMlistenFalse

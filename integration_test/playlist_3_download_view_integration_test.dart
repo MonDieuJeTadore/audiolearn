@@ -13067,9 +13067,8 @@ void main() {
     });
     testWidgets(
         '''Delete comment in audio containing two comments using the playlist
-                comment dialog. Before deleting the comment, add a new comment to the
-                audio which contains one comment.''',
-        (WidgetTester tester) async {
+           comment dialog. Before deleting the comment, add a new comment to the
+           audio which contains one comment.''', (WidgetTester tester) async {
       const String youtubePlaylistTitle = 'S8 audio'; // Youtube playlist
 
       await IntegrationTestUtil.initializeApplicationAndSelectPlaylist(
@@ -14683,6 +14682,69 @@ void main() {
         // Now get the Icon widget and check its type
         iconWidget = tester.widget<Icon>(iconFinder);
         expect(iconWidget.icon, Icons.play_arrow);
+
+        // Purge the test playlist directory so that the created test
+        // files are not uploaded to GitHub
+        DirUtil.deleteFilesInDirAndSubDirs(
+          rootPath: kApplicationPathWindowsTest,
+        );
+      });
+    });
+    group('Playlist comment list dialog bug fix test', () {
+      testWidgets(
+          '''Open the playlist comment dialog and verify the comments creation and modification
+             14/12/26 dates number. The number is expected to be 4. Was 2 when the bug existed.
+             Also verify the date/hour tooltip of each of the 4 dates.''',
+          (WidgetTester tester) async {
+        const String playlistTitle =
+            'Mémorisation de prières'; // Youtube playlist
+
+        await IntegrationTestUtil.initializeApplicationAndSelectPlaylist(
+          tester: tester,
+          savedTestDataDirName: 'playlist_comment_bug_correction_test',
+          selectedPlaylistTitle: playlistTitle,
+        );
+
+        // First, open the playlist comment dialog
+        await IntegrationTestUtil.openPlaylistCommentDialog(
+          tester: tester,
+          playlistTitle: playlistTitle,
+        );
+
+        final Finder commentDateFinder = find.text('14/12/26');
+
+        expect(commentDateFinder, findsNWidgets(4));
+
+        // Now, verify the tooltip of each comment date. The expected
+        // tooltips are listed in the dates display order.
+        const List<String> expectedTooltipLst = [
+          // 'Prière pour Jésus, partie 1' comment
+          'Date et heure de création du commentaire 14/12/2026 16:34.',
+          'Date et heure de mise à jour du commentaire 14/12/2026 19:32.',
+
+          // 'Prière pour Jésus, partie 2' comment
+          'Date et heure de création du commentaire 14/12/2026 16:37.',
+          'Date et heure de mise à jour du commentaire 14/12/2026 17:13.',
+        ];
+
+        for (int i = 0; i < expectedTooltipLst.length; i++) {
+          // Using .first since find.ancestor returns the closest
+          // ancestor first
+          final Tooltip dateTooltip = tester.widget<Tooltip>(
+            find
+                .ancestor(
+                  of: commentDateFinder.at(i),
+                  matching: find.byType(Tooltip),
+                )
+                .first,
+          );
+
+          expect(
+            dateTooltip.message,
+            expectedTooltipLst[i],
+            reason: 'Wrong tooltip for the comment date at index $i',
+          );
+        }
 
         // Purge the test playlist directory so that the created test
         // files are not uploaded to GitHub
@@ -36844,7 +36906,7 @@ Future<void> _verifyDateFormatApplication({
     expectedShortDate: commentCreationDate,
   );
 
-  // Verify the comment update date and itstooltip
+  // Verify the comment update date and its tooltip
   _verifyDateAndTooltipCoherence(
     tester: tester,
     dateTextWidgetKey: const Key('last_update_date_key'),

@@ -20,6 +20,7 @@ class ExtractMp3AudioPlayerVM extends ChangeNotifier {
   String? _currentFilePath;
   Duration _duration = Duration.zero;
   Duration _position = Duration.zero;
+  DateTime? _lastPositionNotification;
 
   // Error tracking
   bool _hasError = false;
@@ -37,10 +38,9 @@ class ExtractMp3AudioPlayerVM extends ChangeNotifier {
   bool get hasError => _hasError;
   String get errorMessage => _errorMessage;
 
-  double get progressPercent =>
-      _duration.inMilliseconds > 0
-          ? _position.inMilliseconds / _duration.inMilliseconds
-          : 0.0;
+  double get progressPercent => _duration.inMilliseconds > 0
+      ? _position.inMilliseconds / _duration.inMilliseconds
+      : 0.0;
 
   ExtractMp3AudioPlayerVM() {
     _initializePlayer();
@@ -51,6 +51,17 @@ class ExtractMp3AudioPlayerVM extends ChangeNotifier {
       // Create a new player instance
       _disposeCurrentPlayer();
       _player = AudioPlayer();
+
+      // The default FramePositionUpdater of audioplayers 6.x schedules a
+      // frame on every frame while playing, which blocks pumpAndSettle()
+      // in integration tests until the audio ends. Must be set before
+      // _setupPlayerListeners(), which listens to onPositionChanged.
+      _player!.positionUpdater = TimerPositionUpdater(
+        interval: const Duration(milliseconds: 100),
+        getPosition: _player!.getCurrentPosition,
+      );
+
+      _lastPositionNotification = null;
       _setupPlayerListeners();
     } catch (e) {
       _setError(message: 'Error initializing player: $e');
@@ -94,8 +105,23 @@ class ExtractMp3AudioPlayerVM extends ChangeNotifier {
       _subscriptions.add(
         _player!.onPositionChanged.listen(
           (newPosition) {
+            final Duration previousPosition = _position;
             _position = newPosition;
-            notifyListeners();
+
+            // Notifying on every 100 ms update would keep a frame scheduled
+            // and prevent pumpAndSettle() from settling. A jump of more
+            // than 1 second (seek via the slider) is always notified.
+            final DateTime now = DateTime.now();
+            final bool isJump = (newPosition - previousPosition).abs() >
+                const Duration(seconds: 1);
+
+            if (isJump ||
+                _lastPositionNotification == null ||
+                now.difference(_lastPositionNotification!) >=
+                    const Duration(milliseconds: 500)) {
+              _lastPositionNotification = now;
+              notifyListeners();
+            }
           },
           onError: (e) {
             debugPrint('Position stream error: $e');
@@ -218,12 +244,9 @@ class ExtractMp3AudioPlayerVM extends ChangeNotifier {
         await _player!.pause();
       } else {
         // For Windows, add a safety check
-        if (Platform.isWindows &&
-            _currentFilePath != null &&
-            !_isPlaying) {
+        if (Platform.isWindows && _currentFilePath != null && !_isPlaying) {
           // Check if we need to reload the file
-          if (_position == Duration.zero &&
-              _duration == Duration.zero) {
+          if (_position == Duration.zero && _duration == Duration.zero) {
             await loadFile(filePath: _currentFilePath!);
           }
         }

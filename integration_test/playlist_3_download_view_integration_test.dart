@@ -1063,7 +1063,9 @@ void main() {
       Finder appScreenNavigationButton =
           find.byKey(const ValueKey('audioPlayerViewIconButton'));
       await tester.tap(appScreenNavigationButton);
-      await tester.pumpAndSettle();
+      await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+        tester: tester,
+      );
 
       // Verify the displayed selected audio title
       expect(
@@ -1422,6 +1424,13 @@ void main() {
             false,
           );
 
+          // Find the audio list widget using its key
+          final Finder listFinder =
+              find.byKey(const Key('audio_list_non_empty'));
+          // Perform the scroll down action
+          await tester.drag(listFinder, const Offset(0, 200));
+          await tester.pumpAndSettle(const Duration(milliseconds: 500));
+
           // Setting to this variables the currently selected audio title/subTitle
           // of the 'S8 audio' playlist
           String currentAudioTitle = "La résilience insulaire par Fiona Roche";
@@ -1561,6 +1570,13 @@ void main() {
             playableAudioLst.contains(uncommentedAudioTitleToDelete),
             false,
           );
+
+          // Find the audio list widget using its key
+          final Finder listFinder =
+              find.byKey(const Key('audio_list_non_empty'));
+          // Perform the scroll down action
+          await tester.drag(listFinder, const Offset(0, 200));
+          await tester.pumpAndSettle(const Duration(milliseconds: 500));
 
           // Setting to this variables the currently selected audio title/subTitle
           // of the 'S8 audio' playlist
@@ -2142,6 +2158,10 @@ void main() {
             usePumpAndSettle: true,
           );
 
+          // Necessary so that the warning dialog has enough time to appear
+          await Future.delayed(const Duration(milliseconds: 500));
+          await tester.pumpAndSettle(); // must be used !
+
           // Now verifying the warning dialog
           await IntegrationTestUtil.verifyAndCloseWarningDialog(
             tester: tester,
@@ -2316,6 +2336,10 @@ void main() {
             closeDialogWithConfirmButton: true,
             usePumpAndSettle: true,
           );
+
+          // Necessary so that the warning dialog has enough time to appear
+          await Future.delayed(const Duration(milliseconds: 500));
+          await tester.pumpAndSettle(); // must be used !
 
           // Now verifying the warning dialog
           await IntegrationTestUtil.verifyAndCloseWarningDialog(
@@ -2606,6 +2630,10 @@ void main() {
             usePumpAndSettle: true,
           );
 
+          // Necessary so that the warning dialog has enough time to appear
+          await Future.delayed(const Duration(milliseconds: 500));
+          await tester.pumpAndSettle(); // must be used !
+
           // Now verifying the warning dialog
           await IntegrationTestUtil.verifyAndCloseWarningDialog(
             tester: tester,
@@ -2878,6 +2906,10 @@ void main() {
             closeDialogWithConfirmButton: true,
             usePumpAndSettle: true,
           );
+
+          // Necessary so that the warning dialog has enough time to appear
+          await Future.delayed(const Duration(milliseconds: 500));
+          await tester.pumpAndSettle(); // must be used !
 
           // Now verifying the warning dialog
           await IntegrationTestUtil.verifyAndCloseWarningDialog(
@@ -38371,10 +38403,10 @@ Future<void> _verifyAndPlayExtractedMp3Method({
 
   // Tap the play button
   await tester.tap(playPauseButtonFinder);
-  await tester.pumpAndSettle();
+  await tester.pumpAndSettle(const Duration(milliseconds: 500));
 
   await Future.delayed(const Duration(milliseconds: 500));
-  await tester.pumpAndSettle();
+  await tester.pumpAndSettle(const Duration(milliseconds: 500));
 
   // Tap pause
   await tester.tap(playPauseButtonFinder);

@@ -31608,7 +31608,7 @@ void main() {
         );
 
         // Now close the convert text to audio dialog by tapping
-        // the Cancel button
+        // the Close button
         Finder cancelButtonFinder =
             find.byKey(const Key('convertTextToAudioCloseButton'));
         await tester.tap(cancelButtonFinder);
@@ -31625,9 +31625,9 @@ void main() {
         IntegrationTestUtil.checkAudioSubTitlesOrderInListTile(
           tester: tester,
           audioSubTitlesAcceptableLst: [
+            '0:00:05.9 59.3 KB converted on ${frenchDateFormat.format(dateTimeNow)} at ${timeFormat.format(dateTimeNow)}',
             "0:00:17.5 175.3 KB imported on 25/08/2025 at 17:52",
             "0:00:17.7 176.6 Ko importé le 25/08/2025 à 17:22",
-            '0:00:05.9 59.3 KB converted on ${frenchDateFormat.format(dateTimeNow)} at ${timeFormat.format(dateTimeNow)}',
           ],
           firstAudioListTileIndex: 3,
         );
@@ -31756,7 +31756,7 @@ void main() {
         // Now enter a new text to convert
         const String nextTextToConvertStr = "one two three.";
         await tester.enterText(textFieldFinder, nextTextToConvertStr);
-        await tester.pump();
+        await tester.pumpAndSettle();
 
         // Tap the feminine checkbox to change the voice
         Finder feminineCheckbox = find.byKey(const Key('femineVoiceCheckbox'));
@@ -31825,9 +31825,9 @@ void main() {
         IntegrationTestUtil.checkAudioSubTitlesOrderInListTile(
           tester: tester,
           audioSubTitlesAcceptableLst: [
+            '0:00:01.1 10.8 KB converted on ${frenchDateFormat.format(dateTimeNow)} at ${timeFormat.format(dateTimeNow)}',
             "0:00:17.5 175.3 KB imported on 25/08/2025 at 17:52",
             "0:00:17.7 176.6 KB imported on 25/08/2025 at 17:22",
-            '0:00:01.1 10.8 KB converted on ${frenchDateFormat.format(dateTimeNow)} at ${timeFormat.format(dateTimeNow)}',
           ],
           firstAudioListTileIndex: 3,
         );

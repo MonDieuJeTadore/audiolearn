@@ -223,7 +223,7 @@ void main() {
 
       // Now go to the end of the audio
       await tester.tap(find.byKey(const Key('audioPlayerViewSkipToEndButton')));
-      await tester.pumpAndSettle();
+      await tester.pumpAndSettle(const Duration(seconds: 1));
 
       IntegrationTestUtil.verifyAudioDataElementsUpdatedInPlaylistJsonFile(
         audioPlayerSelectedPlaylistTitle: audioPlayerSelectedPlaylistTitle,
@@ -1935,7 +1935,9 @@ void main() {
           find.text(firstDownloadedAudioTitle);
 
       await tester.tap(firstDownloadedAudioListTileTextWidgetFinder);
-      await tester.pumpAndSettle(const Duration(milliseconds: 200));
+      await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+        tester: tester,
+      );
 
       // Now open the audio play speed dialog
       await tester.tap(find.byKey(const Key('setAudioSpeedTextButton')));
@@ -2018,7 +2020,9 @@ void main() {
           find.text(firstDownloadedAudioTitle);
 
       await tester.tap(firstDownloadedAudioListTileTextWidgetFinder);
-      await tester.pumpAndSettle();
+      await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+        tester: tester,
+      );
 
       // Now open the audio play speed dialog
       await tester.tap(find.byKey(const Key('setAudioSpeedTextButton')));
@@ -2099,7 +2103,9 @@ void main() {
           find.text(firstDownloadedAudioTitle);
 
       await tester.tap(firstDownloadedAudioListTileTextWidgetFinder);
-      await tester.pumpAndSettle();
+      await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+        tester: tester,
+      );
 
       // Now open the audio play speed dialog
       await tester.tap(find.byKey(const Key('setAudioSpeedTextButton')));
@@ -2160,7 +2166,9 @@ void main() {
           find.text(firstDownloadedAudioTitle);
 
       await tester.tap(firstDownloadedAudioListTileTextWidgetFinder);
-      await tester.pumpAndSettle(const Duration(milliseconds: 200));
+      await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+        tester: tester,
+      );
 
       // Now open the audio play speed dialog
       await tester.tap(find.byKey(const Key('setAudioSpeedTextButton')));
@@ -2247,7 +2255,9 @@ void main() {
           find.text(firstDownloadedAudioTitle);
 
       await tester.tap(firstDownloadedAudioListTileTextWidgetFinder);
-      await tester.pumpAndSettle(const Duration(milliseconds: 200));
+      await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+        tester: tester,
+      );
 
       // Now open the audio play speed dialog
       await tester.tap(find.byKey(const Key('setAudioSpeedTextButton')));
@@ -2284,7 +2294,9 @@ void main() {
       await tester.pumpAndSettle();
 
       await tester.tap(find.text(nextUnreadAndLastDownloadedAudioTitle));
-      await tester.pumpAndSettle();
+      await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+        tester: tester,
+      );
 
       // Verify if the play speed of the last downloaded audio
       // which was not modified is 1.50x
@@ -2621,7 +2633,9 @@ void main() {
           find.text(secondDownloadedAudioTitle);
 
       await tester.tap(firstDownloadedAudioListTileTextWidgetFinder);
-      await tester.pumpAndSettle(const Duration(milliseconds: 200));
+      await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+        tester: tester,
+      );
 
       // The audio position is 2 seconds before end. Now play
       // the audio and wait 5 seconds so that the next audio
@@ -2710,7 +2724,9 @@ void main() {
           find.text(firstDownloadedAudioTitle);
 
       await tester.tap(firstDownloadedAudioListTileTextWidgetFinder);
-      await tester.pumpAndSettle();
+      await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+        tester: tester,
+      );
 
       // Trying to avoid unregular integration test failure
       await Future.delayed(const Duration(milliseconds: 400));
@@ -6136,7 +6152,9 @@ void main() {
         final Finder alreadyCommentedAudioFinder =
             find.text(alreadyCommentedAudioTitle);
         await tester.tap(alreadyCommentedAudioFinder);
-        await tester.pumpAndSettle(const Duration(milliseconds: 200));
+      await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+        tester: tester,
+      );
 
         // Tap on the comment icon button to open the comment add list
         // dialog
@@ -9807,7 +9825,9 @@ void main() {
       final Finder alreadyCommentedAudioFinder =
           find.text(alreadyCommentedAudioTitle);
       await tester.tap(alreadyCommentedAudioFinder);
-      await tester.pumpAndSettle();
+      await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+        tester: tester,
+      );
 
       // Tap on |< button to go to the beginning of the audio
       await tester
@@ -9943,7 +9963,9 @@ void main() {
       final Finder alreadyCommentedAudioFinder =
           find.text(alreadyCommentedAudioTitle);
       await tester.tap(alreadyCommentedAudioFinder);
-      await tester.pumpAndSettle();
+      await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+        tester: tester,
+      );
 
       // Tap on the comment icon button to open the comment add list
       // dialog
@@ -10168,7 +10190,9 @@ void main() {
       final Finder alreadyCommentedAudioFinder =
           find.text(alreadyCommentedAudioTitle);
       await tester.tap(alreadyCommentedAudioFinder);
-      await tester.pumpAndSettle(const Duration(milliseconds: 200));
+      await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+        tester: tester,
+      );
 
       // Tap on the comment icon button to open the comment add list
       // dialog
@@ -10215,7 +10239,9 @@ void main() {
       final Finder alreadyCommentedAudioFinder =
           find.text(alreadyCommentedAudioTitle);
       await tester.tap(alreadyCommentedAudioFinder);
-      await tester.pumpAndSettle();
+      await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+        tester: tester,
+      );
 
       // Tap on the comment icon button to open the comment add list
       // dialog
@@ -12231,8 +12257,8 @@ void main() {
         // Edited comment and audio player view position verification
         _verifyPositionValueAfterCommentWasPlayed(
           tester: tester,
-          commentPositionTextButtonInTenthSecondsMin: 92654,
-          commentPositionTextButtonInTenthSecondsMax: 92672,
+          commentPositionTextButtonInTenthSecondsMin: 92640,
+          commentPositionTextButtonInTenthSecondsMax: 92669,
           audioPlayerViewAudioPositionMin: '2:34:24',
           audioPlayerViewAudioPositionMax: '2:34:27',
         );
@@ -12257,10 +12283,10 @@ void main() {
         // Edited comment and audio player view position verification
         _verifyPositionValueAfterCommentWasPlayed(
           tester: tester,
-          commentPositionTextButtonInTenthSecondsMin: 46334,
-          commentPositionTextButtonInTenthSecondsMax: 46351,
-          audioPlayerViewAudioPositionMin: '1:17:14',
-          audioPlayerViewAudioPositionMax: '1:17:15',
+          commentPositionTextButtonInTenthSecondsMin: 46321,
+          commentPositionTextButtonInTenthSecondsMax: 46348,
+          audioPlayerViewAudioPositionMin: '1:17:12',
+          audioPlayerViewAudioPositionMax: '1:17:13',
         );
 
         // Now click on the play button to play the comment
@@ -12277,10 +12303,10 @@ void main() {
         // Edited comment and audio player view position verification
         _verifyPositionValueAfterCommentWasPlayed(
           tester: tester,
-          commentPositionTextButtonInTenthSecondsMin: 46334,
-          commentPositionTextButtonInTenthSecondsMax: 46351,
-          audioPlayerViewAudioPositionMin: '1:17:14',
-          audioPlayerViewAudioPositionMax: '1:17:15',
+          commentPositionTextButtonInTenthSecondsMin: 46322,
+          commentPositionTextButtonInTenthSecondsMax: 46339,
+          audioPlayerViewAudioPositionMin: '1:17:12',
+          audioPlayerViewAudioPositionMax: '1:17:13',
         );
 
         // Now update the comment

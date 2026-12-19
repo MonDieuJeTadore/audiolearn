@@ -590,6 +590,15 @@ class AudioPlayerVM extends ChangeNotifier {
   Future<void> initializeAudioPlayer() async {
     _audioPlayer = AudioPlayer();
 
+    // Le FramePositionUpdater par défaut planifie des frames en continu,
+    // ce qui bloque pumpAndSettle() jusqu'à la fin de l'audio.
+    //
+    // Cela doit précéder _initAudioPlayer(), qui écoute onPositionChanged.
+    _audioPlayer.positionUpdater = TimerPositionUpdater(
+      interval: const Duration(milliseconds: 100),
+      getPosition: _audioPlayer.getCurrentPosition,
+    );
+
     _initAudioPlayer(); // on main project
 
     // Assuming filePath is the full path to your audio file

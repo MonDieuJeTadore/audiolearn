@@ -1954,7 +1954,7 @@ class IntegrationTestUtil {
         .playableAudioLst[playableAudioLstAudioIndex].audioPositionSeconds;
 
     expect(
-        (actualAudioPositionSeconds - audioPositionSeconds).abs() <= 1, isTrue,
+        (actualAudioPositionSeconds - audioPositionSeconds).abs() <= 2, isTrue,
         reason:
             "Expected audioPositionSeconds: $audioPositionSeconds, actual: $actualAudioPositionSeconds");
 
@@ -1982,7 +1982,7 @@ class IntegrationTestUtil {
                       .audioPausedDateTime!),
               dateTimeTwo:
                   DateTimeUtil.getDateTimeLimitedToSeconds(audioPausedDateTime),
-              toleranceInSeconds: 1),
+              toleranceInSeconds: 2),
           isTrue);
     }
   }

@@ -85,7 +85,9 @@ void audioPlayerViewSortFilterIntegrationTest() {
       // First, get the ListTile Text widget finder of the audio
       // to be selected and tap on it
       await tester.tap(find.text(toSelectAudioTitle));
-      await tester.pumpAndSettle();
+      await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+        tester: tester,
+      );
 
       // open the popup menu
       await tester.tap(find.byKey(const Key('audio_popup_menu_button')));
@@ -320,7 +322,9 @@ void audioPlayerViewSortFilterIntegrationTest() {
       appScreenNavigationButton =
           find.byKey(const ValueKey('audioPlayerViewIconButton'));
       await tester.tap(appScreenNavigationButton);
-      await tester.pumpAndSettle();
+      await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+        tester: tester,
+      );
 
       // Now we open the AudioPlayableListDialog
       // and verify the the displayed audio titles
@@ -394,10 +398,10 @@ void audioPlayerViewSortFilterIntegrationTest() {
       // now applied descendingly
 
       await tester.tap(find.byKey(const Key('audioPlayerViewSkipToEndButton')));
-      await tester.pumpAndSettle();
+      await tester.pumpAndSettle(const Duration(milliseconds: 1000));
 
       await tester.tap(find.byKey(const Key('audioPlayerViewSkipToEndButton')));
-      await tester.pumpAndSettle();
+      await tester.pumpAndSettle(const Duration(milliseconds: 1000));
 
       // Waiting one second so that the next audio starts playing
       await Future.delayed(const Duration(seconds: 1));
@@ -405,7 +409,7 @@ void audioPlayerViewSortFilterIntegrationTest() {
 
       // Tap on pause button to pause the audio
       await tester.tap(find.byIcon(Icons.pause));
-      await tester.pumpAndSettle();
+      await tester.pumpAndSettle(const Duration(milliseconds: 200));
 
       // Since the audio playing order was changed to 'ascending', clicking
       // twice on the >| button in order to start playing the next audio
@@ -522,10 +526,14 @@ void audioPlayerViewSortFilterIntegrationTest() {
 
       await tester
           .tap(find.byKey(const Key('audioPlayerViewSkipToStartButton')));
-      await tester.pumpAndSettle();
+      await tester.pumpAndSettle(const Duration(milliseconds: 1000));
 
       await tester
           .tap(find.byKey(const Key('audioPlayerViewSkipToStartButton')));
+      await tester.pumpAndSettle(const Duration(milliseconds: 1000));
+
+      // Waiting one second so that the next audio starts playing
+      await Future.delayed(const Duration(seconds: 1));
       await tester.pumpAndSettle();
 
       // Verify the next audio title
@@ -541,7 +549,9 @@ void audioPlayerViewSortFilterIntegrationTest() {
       // the descending audio playing order to ascending
 
       await tester.tap(nextAudioTextFinder);
-      await tester.pumpAndSettle();
+      await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+        tester: tester,
+      );
 
       // And tap on the play descending order icon button in order to change
       // it to play ascending order
@@ -567,7 +577,7 @@ void audioPlayerViewSortFilterIntegrationTest() {
 
       await tester
           .tap(find.byKey(const Key('audioPlayerViewSkipToStartButton')));
-      await tester.pumpAndSettle();
+      await tester.pumpAndSettle(const Duration(milliseconds: 1000));
 
       // Since the audio playing order was changed to 'ascending', clicking
       // once on the |< button in order to select the previous audio
@@ -2215,7 +2225,8 @@ void playlistDownloadViewSortFilterIntegrationTest() {
             // Set last listened date
 
             await tester.enterText(
-                find.byKey(const Key('lastListenedDateTextField')), '19/09/2026');
+                find.byKey(const Key('lastListenedDateTextField')),
+                '19/09/2026');
             await tester.pumpAndSettle(Duration(milliseconds: 200));
 
             // Set playable on date
@@ -2377,7 +2388,8 @@ void playlistDownloadViewSortFilterIntegrationTest() {
             // Set last listened date
 
             await tester.enterText(
-                find.byKey(const Key('lastListenedDateTextField')), '19/10/2026');
+                find.byKey(const Key('lastListenedDateTextField')),
+                '19/10/2026');
             await tester.pumpAndSettle(Duration(milliseconds: 200));
 
             // Set playable on date
@@ -5460,7 +5472,9 @@ void playlistDownloadViewSortFilterIntegrationTest() {
         appScreenNavigationButton =
             find.byKey(const ValueKey('audioPlayerViewIconButton'));
         await tester.tap(appScreenNavigationButton);
-        await tester.pumpAndSettle();
+        await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+          tester: tester,
+        );
 
         // Then return to playlist download view in order to verify that
         // its state with the 'default' sort/filter parms is still
@@ -5515,7 +5529,9 @@ void playlistDownloadViewSortFilterIntegrationTest() {
         appScreenNavigationButton =
             find.byKey(const ValueKey('audioPlayerViewIconButton'));
         await tester.tap(appScreenNavigationButton);
-        await tester.pumpAndSettle();
+        await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+          tester: tester,
+        );
 
         // Then return to playlist download view in order to verify that
         // its state with the 'default' sort/filter parms is still
@@ -5686,7 +5702,9 @@ void playlistDownloadViewSortFilterIntegrationTest() {
         Finder appScreenNavigationButton =
             find.byKey(const ValueKey('audioPlayerViewIconButton'));
         await tester.tap(appScreenNavigationButton);
-        await tester.pumpAndSettle();
+        await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+          tester: tester,
+        );
 
         // Then return to playlist download view in order to verify that
         // its state with the 'Title asc' sort/filter parms is still
@@ -6998,7 +7016,9 @@ void playlistDownloadViewSortFilterIntegrationTest() {
           appScreenNavigationButton =
               find.byKey(const ValueKey('audioPlayerViewIconButton'));
           await tester.tap(appScreenNavigationButton);
-          await tester.pumpAndSettle();
+          await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+            tester: tester,
+          );
 
           // Then return to playlist download view in order to verify that
           // its state with the 'default' sort/filter parms is still
@@ -7056,7 +7076,9 @@ void playlistDownloadViewSortFilterIntegrationTest() {
           appScreenNavigationButton =
               find.byKey(const ValueKey('audioPlayerViewIconButton'));
           await tester.tap(appScreenNavigationButton);
-          await tester.pumpAndSettle();
+          await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+            tester: tester,
+          );
 
           // Then return to playlist download view in order to verify that
           // its state with the 'default' sort/filter parms is still
@@ -7142,7 +7164,10 @@ void playlistDownloadViewSortFilterIntegrationTest() {
           await tester.longPress(dropdownButtonFinder);
 
           // Verify the the dropdown button with 'applied' text tooltip
-          expect(find.text('default\naudios number 7, total remaining duration 0:31:32.0'), findsOneWidget);
+          expect(
+              find.text(
+                  'default\naudios number 7, total remaining duration 0:31:32.0'),
+              findsOneWidget);
 
           // Tap on the 'default' drop down button to re-open the
           // dropdown items list
@@ -7294,7 +7319,9 @@ void playlistDownloadViewSortFilterIntegrationTest() {
           Finder appScreenNavigationButton =
               find.byKey(const ValueKey('audioPlayerViewIconButton'));
           await tester.tap(appScreenNavigationButton);
-          await tester.pumpAndSettle();
+          await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+            tester: tester,
+          );
 
           // Then return to playlist download view in order to verify that
           // its state with the 'Title asc' sort/filter parms is still
@@ -7721,11 +7748,6 @@ void playlistDownloadViewSortFilterIntegrationTest() {
           await tester.tap(find.byKey(const Key('playlist_toggle_button')));
           await tester.pumpAndSettle(const Duration(milliseconds: 200));
 
-          // Tap on playlist button to expand the
-          // list of playlists
-          await tester.tap(find.byKey(const Key('playlist_toggle_button')));
-          await tester.pumpAndSettle(const Duration(milliseconds: 200));
-
           // Select the 'local' playlist
 
           await IntegrationTestUtil.selectPlaylist(
@@ -8113,7 +8135,9 @@ void playlistDownloadViewSortFilterIntegrationTest() {
             // Type on the audio player view icon button to go to the audio player view
             await tester
                 .tap(find.byKey(const Key('audioPlayerViewIconButton')));
-            await tester.pumpAndSettle();
+            await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+              tester: tester,
+            );
 
             // Now open the audio popup menu
             await tester.tap(find.byKey(const Key('audio_popup_menu_button')));
@@ -8498,7 +8522,9 @@ void playlistDownloadViewSortFilterIntegrationTest() {
             Finder appScreenNavigationButton =
                 find.byKey(const ValueKey('audioPlayerViewIconButton'));
             await tester.tap(appScreenNavigationButton);
-            await tester.pumpAndSettle();
+            await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+              tester: tester,
+            );
 
             // Verify also the audio playable list dialog title and content
             await _verifyAudioPlayableList(
@@ -8656,7 +8682,9 @@ void playlistDownloadViewSortFilterIntegrationTest() {
           Finder appScreenNavigationButton =
               find.byKey(const ValueKey('audioPlayerViewIconButton'));
           await tester.tap(appScreenNavigationButton);
-          await tester.pumpAndSettle();
+          await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+            tester: tester,
+          );
 
           // Then return to playlist download view in order to verify that
           // its state with the 'applied' sort/filter parms is still
@@ -8741,7 +8769,9 @@ void playlistDownloadViewSortFilterIntegrationTest() {
           appScreenNavigationButton =
               find.byKey(const ValueKey('audioPlayerViewIconButton'));
           await tester.tap(appScreenNavigationButton);
-          await tester.pumpAndSettle();
+          await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+            tester: tester,
+          );
 
           // Then return to playlist download view in order to verify that
           // its state with the 'défaut' sort/filter parms is still
@@ -8797,7 +8827,9 @@ void playlistDownloadViewSortFilterIntegrationTest() {
           appScreenNavigationButton =
               find.byKey(const ValueKey('audioPlayerViewIconButton'));
           await tester.tap(appScreenNavigationButton);
-          await tester.pumpAndSettle();
+          await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+            tester: tester,
+          );
 
           // Then return to playlist download view in order to verify that
           // its state with the 'défaut' sort/filter parms is still
@@ -9060,7 +9092,9 @@ void playlistDownloadViewSortFilterIntegrationTest() {
           Finder appScreenNavigationButton =
               find.byKey(const ValueKey('audioPlayerViewIconButton'));
           await tester.tap(appScreenNavigationButton);
-          await tester.pumpAndSettle();
+          await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+            tester: tester,
+          );
 
           // Then return to playlist download view in order to verify that
           // its state with the 'applied' sort/filter parms is still
@@ -9144,7 +9178,9 @@ void playlistDownloadViewSortFilterIntegrationTest() {
           appScreenNavigationButton =
               find.byKey(const ValueKey('audioPlayerViewIconButton'));
           await tester.tap(appScreenNavigationButton);
-          await tester.pumpAndSettle();
+          await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+            tester: tester,
+          );
 
           // Then return to playlist download view in order to verify that
           // its state with the 'default' sort/filter parms is still
@@ -9200,7 +9236,9 @@ void playlistDownloadViewSortFilterIntegrationTest() {
           appScreenNavigationButton =
               find.byKey(const ValueKey('audioPlayerViewIconButton'));
           await tester.tap(appScreenNavigationButton);
-          await tester.pumpAndSettle();
+          await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+            tester: tester,
+          );
 
           // Then return to playlist download view in order to verify that
           // its state with the 'défaut' sort/filter parms is still
@@ -9375,8 +9413,9 @@ void playlistDownloadViewSortFilterIntegrationTest() {
           Finder appScreenNavigationButton =
               find.byKey(const ValueKey('audioPlayerViewIconButton'));
           await tester.tap(appScreenNavigationButton);
-          await tester.pumpAndSettle();
-
+          await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+            tester: tester,
+          );
           // Then return to playlist download view in order to verify that
           // its state with the 'Title asc' sort/filter parms is still
           // applied and correctly sorts the current playable audio.
@@ -9772,7 +9811,9 @@ void playlistDownloadViewSortFilterIntegrationTest() {
           Finder appScreenNavigationButton =
               find.byKey(const ValueKey('audioPlayerViewIconButton'));
           await tester.tap(appScreenNavigationButton);
-          await tester.pumpAndSettle();
+          await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+            tester: tester,
+          );
 
           List<String> audioTitlesSortedByTitleAscending = [
             "3 fois où un économiste m'a ouvert les yeux (Giraud, Lefournier, Porcher)",
@@ -11170,7 +11211,9 @@ void playlistDownloadViewSortFilterIntegrationTest() {
           Finder appScreenNavigationButton =
               find.byKey(const ValueKey('audioPlayerViewIconButton'));
           await tester.tap(appScreenNavigationButton);
-          await tester.pumpAndSettle();
+          await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+            tester: tester,
+          );
 
           // Verify also the audio playable list dialog title and content
           await _verifyAudioPlayableList(

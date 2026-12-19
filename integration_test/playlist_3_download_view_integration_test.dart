@@ -34730,8 +34730,9 @@ void main() {
 
         // NOW tap - the exception fires during this pump
         await tester.tap(audioTitleFinder);
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 500));
+        await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+          tester: tester,
+        );
 
         // Restore handler
         FlutterError.onError = originalHandler;
@@ -34847,8 +34848,9 @@ void main() {
 
         // NOW tap - the exception fires during this pump
         await tester.tap(audioTitleFinder);
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 500));
+        await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+          tester: tester,
+        );
 
         // Restore handler
         FlutterError.onError = originalHandler;
@@ -35076,8 +35078,9 @@ void main() {
 
         // NOW tap - the exception fires during this pump
         await tester.tap(audioTitleFinder);
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 500));
+        await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+          tester: tester,
+        );
 
         // Restore handler
         FlutterError.onError = originalHandler;
@@ -35199,8 +35202,9 @@ void main() {
 
         // NOW tap - the exception fires during this pump
         await tester.tap(audioTitleFinder);
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 500));
+        await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+          tester: tester,
+        );
 
         // Restore handler
         FlutterError.onError = originalHandler;

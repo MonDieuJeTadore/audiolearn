@@ -10735,10 +10735,10 @@ void main() {
           );
 
           // Now close the convert text to audio dialog by tapping
-          // the Ok button
-          Finder cancelButtonFinder =
+          // the Close button
+          Finder closeButtonFinder =
               find.byKey(const Key('convertTextToAudioCloseButton'));
-          await tester.tap(cancelButtonFinder);
+          await tester.tap(closeButtonFinder);
           await tester.pumpAndSettle();
 
           // Now save the playlists ...
@@ -11155,10 +11155,10 @@ void main() {
           );
 
           // Now close the convert text to audio dialog by tapping
-          // the Ok button
-          Finder cancelButtonFinder =
+          // the Close button
+          Finder closeButtonFinder =
               find.byKey(const Key('convertTextToAudioCloseButton'));
-          await tester.tap(cancelButtonFinder);
+          await tester.tap(closeButtonFinder);
           await tester.pumpAndSettle();
 
           // Now save the playlists ...
@@ -11576,10 +11576,10 @@ void main() {
           );
 
           // Now close the convert text to audio dialog by tapping
-          // the Ok button
-          Finder cancelButtonFinder =
+          // the Close button
+          Finder closeButtonFinder =
               find.byKey(const Key('convertTextToAudioCloseButton'));
-          await tester.tap(cancelButtonFinder);
+          await tester.tap(closeButtonFinder);
           await tester.pumpAndSettle();
 
           // Now save the playlist ...
@@ -11972,10 +11972,10 @@ void main() {
           );
 
           // Now close the convert text to audio dialog by tapping
-          // the Ok button
-          Finder cancelButtonFinder =
+          // the Close button
+          Finder closeButtonFinder =
               find.byKey(const Key('convertTextToAudioCloseButton'));
-          await tester.tap(cancelButtonFinder);
+          await tester.tap(closeButtonFinder);
           await tester.pumpAndSettle();
 
           // Now save the playlist ...
@@ -29114,10 +29114,10 @@ void main() {
         );
 
         // Now close the convert text to audio dialog by tapping
-        // the Cancel button
-        Finder cancelButtonFinder =
+        // the Close button
+        Finder closeButtonFinder =
             find.byKey(const Key('convertTextToAudioCloseButton'));
-        await tester.tap(cancelButtonFinder);
+        await tester.tap(closeButtonFinder);
         await tester.pumpAndSettle();
 
         // Find the audio list widget using its key
@@ -29327,10 +29327,10 @@ void main() {
         );
 
         // Now close the convert text to audio dialog by tapping
-        // the Cancel button
-        cancelButtonFinder =
+        // the Close button
+        closeButtonFinder =
             find.byKey(const Key('convertTextToAudioCloseButton'));
-        await tester.tap(cancelButtonFinder);
+        await tester.tap(closeButtonFinder);
         await tester.pumpAndSettle();
 
         // Find the audio list widget using its key
@@ -29633,10 +29633,10 @@ void main() {
         );
 
         // Now close the convert text to audio dialog by tapping
-        // the Cancel button
-        Finder cancelButtonFinder =
+        // the Close button
+        Finder closeButtonFinder =
             find.byKey(const Key('convertTextToAudioCloseButton'));
-        await tester.tap(cancelButtonFinder);
+        await tester.tap(closeButtonFinder);
         await tester.pumpAndSettle();
 
         // Now, reopen the convert text to audio dialog
@@ -29705,10 +29705,10 @@ void main() {
         );
 
         // Now close the convert text to audio dialog by tapping
-        // the Cancel button
-        cancelButtonFinder =
+        // the Close button
+        closeButtonFinder =
             find.byKey(const Key('convertTextToAudioCloseButton'));
-        await tester.tap(cancelButtonFinder);
+        await tester.tap(closeButtonFinder);
         await tester.pumpAndSettle();
 
         // Purge the test playlist directory so that the created test
@@ -29847,10 +29847,10 @@ void main() {
         );
 
         // Now close the convert text to audio dialog by tapping
-        // the Cancel button
-        Finder cancelButtonFinder =
+        // the Close button
+        Finder closeButtonFinder =
             find.byKey(const Key('convertTextToAudioCloseButton'));
-        await tester.tap(cancelButtonFinder);
+        await tester.tap(closeButtonFinder);
         await tester.pumpAndSettle();
 
         // Now select the 'local' playlist
@@ -30046,10 +30046,10 @@ void main() {
         );
 
         // Now close the convert text to audio dialog by tapping
-        // the Cancel button
-        cancelButtonFinder =
+        // the Close button
+        closeButtonFinder =
             find.byKey(const Key('convertTextToAudioCloseButton'));
-        await tester.tap(cancelButtonFinder);
+        await tester.tap(closeButtonFinder);
         await tester.pumpAndSettle();
 
         // Now select the 'local' playlist
@@ -30063,9 +30063,9 @@ void main() {
         IntegrationTestUtil.checkAudioSubTitlesOrderInListTile(
           tester: tester,
           audioSubTitlesAcceptableLst: [
+            '0:00:00.7 6.9 Ko converti le ${frenchDateFormat.format(dateTimeNow)} à ${timeFormat.format(dateTimeNow)}',
             "0:00:17.5 175.3 Ko importé le 25/08/2025 à 17:52",
             "0:00:17.7 176.6 Ko importé le 25/08/2025 à 17:22",
-            '0:00:00.7 6.9 Ko converti le ${frenchDateFormat.format(dateTimeNow)} à ${timeFormat.format(dateTimeNow)}',
           ],
           firstAudioListTileIndex: 3,
         );
@@ -30269,10 +30269,10 @@ void main() {
         await tester.pumpAndSettle();
 
         // Now close the convert text to audio dialog by tapping
-        // the Cancel button
-        Finder cancelButtonFinder =
+        // the Close button
+        Finder closeButtonFinder =
             find.byKey(const Key('convertTextToAudioCloseButton'));
-        await tester.tap(cancelButtonFinder);
+        await tester.tap(closeButtonFinder);
         await tester.pumpAndSettle();
 
         // Find the audio list widget using its key
@@ -30387,10 +30387,10 @@ void main() {
         await tester.pumpAndSettle();
 
         // Now close the convert text to audio dialog by tapping
-        // the Cancel button
-        Finder cancelButtonFinder =
+        // the Close button
+        Finder closeButtonFinder =
             find.byKey(const Key('convertTextToAudioCloseButton'));
-        await tester.tap(cancelButtonFinder);
+        await tester.tap(closeButtonFinder);
         await tester.pumpAndSettle();
 
         // Find the audio list widget using its key
@@ -30892,10 +30892,10 @@ void main() {
         );
 
         // Now close the convert text to audio dialog by tapping
-        // the Cancel button
-        Finder cancelButtonFinder =
+        // the Close button
+        Finder closeButtonFinder =
             find.byKey(const Key('convertTextToAudioCloseButton'));
-        await tester.tap(cancelButtonFinder);
+        await tester.tap(closeButtonFinder);
         await tester.pumpAndSettle();
 
         // Find the audio list widget using its key
@@ -31101,10 +31101,10 @@ void main() {
         );
 
         // Now close the convert text to audio dialog by tapping
-        // the Cancel button
-        cancelButtonFinder =
+        // the Close button
+        closeButtonFinder =
             find.byKey(const Key('convertTextToAudioCloseButton'));
-        await tester.tap(cancelButtonFinder);
+        await tester.tap(closeButtonFinder);
         await tester.pumpAndSettle();
 
         // Find the audio list widget using its key
@@ -31400,10 +31400,10 @@ void main() {
         );
 
         // Now close the convert text to audio dialog by tapping
-        // the Cancel button
-        Finder cancelButtonFinder =
+        // the Close button
+        Finder closeButtonFinder =
             find.byKey(const Key('convertTextToAudioCloseButton'));
-        await tester.tap(cancelButtonFinder);
+        await tester.tap(closeButtonFinder);
         await tester.pumpAndSettle();
 
         // Now, reopen the convert text to audio dialog
@@ -31472,10 +31472,10 @@ void main() {
         );
 
         // Now close the convert text to audio dialog by tapping
-        // the Cancel button
-        cancelButtonFinder =
+        // the Close button
+        closeButtonFinder =
             find.byKey(const Key('convertTextToAudioCloseButton'));
-        await tester.tap(cancelButtonFinder);
+        await tester.tap(closeButtonFinder);
         await tester.pumpAndSettle();
 
         // Purge the test playlist directory so that the created test
@@ -31609,9 +31609,9 @@ void main() {
 
         // Now close the convert text to audio dialog by tapping
         // the Close button
-        Finder cancelButtonFinder =
+        Finder closeButtonFinder =
             find.byKey(const Key('convertTextToAudioCloseButton'));
-        await tester.tap(cancelButtonFinder);
+        await tester.tap(closeButtonFinder);
         await tester.pumpAndSettle();
 
         // Now select the 'local' playlist
@@ -31808,10 +31808,10 @@ void main() {
         );
 
         // Now close the convert text to audio dialog by tapping
-        // the Cancel button
-        cancelButtonFinder =
+        // the Close button
+        closeButtonFinder =
             find.byKey(const Key('convertTextToAudioCloseButton'));
-        await tester.tap(cancelButtonFinder);
+        await tester.tap(closeButtonFinder);
         await tester.pumpAndSettle();
 
         // Now select the 'local' playlist
@@ -32024,10 +32024,10 @@ void main() {
         await tester.pumpAndSettle();
 
         // Now close the convert text to audio dialog by tapping
-        // the Cancel button
-        Finder cancelButtonFinder =
+        // the Close button
+        Finder closeButtonFinder =
             find.byKey(const Key('convertTextToAudioCloseButton'));
-        await tester.tap(cancelButtonFinder);
+        await tester.tap(closeButtonFinder);
         await tester.pumpAndSettle();
 
         // Find the audio list widget using its key
@@ -32131,10 +32131,10 @@ void main() {
         await tester.pumpAndSettle();
 
         // Now close the convert text to audio dialog by tapping
-        // the Cancel button
-        Finder cancelButtonFinder =
+        // the Close button
+        Finder closeButtonFinder =
             find.byKey(const Key('convertTextToAudioCloseButton'));
-        await tester.tap(cancelButtonFinder);
+        await tester.tap(closeButtonFinder);
         await tester.pumpAndSettle();
 
         // Find the audio list widget using its key

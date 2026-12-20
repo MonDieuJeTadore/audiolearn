@@ -733,16 +733,60 @@ class _CommentListAddDialogContentState
         actionsPadding: kDialogActionsPadding,
         content: SingleChildScrollView(
           controller: _scrollController,
-          child: ListBody(
-            key: const Key('audioCommentsListKey'),
-            children: _buildAudioCommentsLst(
-              themeProviderVM: themeProviderVM,
-              audioPlayerVMlistenFalse: audioPlayerVMlistenFalse,
-              commentVMlistenTrue: commentVMlistenTrue,
-              commentsLst: loadedAudioComments,
-              currentAudio: currentAudio,
-              isDarkTheme: isDarkTheme,
-            ),
+          child: Column(
+            children: [
+              Center(
+                  child: ValueListenableBuilder<bool>(
+                valueListenable:
+                    audioPlayerVMlistenFalse.currentAudioPlayPauseNotifier,
+                builder: (context, isPaused, child) {
+                  return Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        AppLocalizations.of(context)!.commentsPlayAll,
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                      IconButton(
+                        key: const Key(
+                            'picture_displayed_play_pause_button_key'),
+                        iconSize: 45,
+                        onPressed: () async {
+                          audioPlayerVMlistenFalse.isPlaying
+                              ? await audioPlayerVMlistenFalse.pause()
+                              : await audioPlayerVMlistenFalse
+                                  .playCurrentAudio(
+                                  isFromAudioPlayerView: true,
+                                );
+                        },
+                        style: ButtonStyle(
+                          padding:
+                              WidgetStateProperty.all<EdgeInsetsGeometry>(
+                            const EdgeInsets.symmetric(
+                                horizontal: kSmallButtonInsidePadding,
+                                vertical: 0),
+                          ),
+                          overlayColor: iconButtonTapModification,
+                        ),
+                        icon:
+                            Icon(isPaused ? Icons.pause : Icons.play_arrow),
+                      ),
+                    ],
+                  );
+                },
+              )),
+              ListBody(
+                key: const Key('audioCommentsListKey'),
+                children: _buildAudioCommentsLst(
+                  themeProviderVM: themeProviderVM,
+                  audioPlayerVMlistenFalse: audioPlayerVMlistenFalse,
+                  commentVMlistenTrue: commentVMlistenTrue,
+                  commentsLst: loadedAudioComments,
+                  currentAudio: currentAudio,
+                  isDarkTheme: isDarkTheme,
+                ),
+              ),
+            ],
           ),
         ),
         actions: <Widget>[

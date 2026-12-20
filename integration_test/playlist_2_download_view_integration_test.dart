@@ -3759,11 +3759,14 @@ void main() {
             searchIconButtonState: SearchIconButtonState.disabled);
 
         // Click on "Jancovici m'explique l’importance des ordres de
-        // grandeur face au changement climatique"
+        // grandeur face au changement climatique" to go to the audio
+        // player view
         await tester.tap(find.text(
           "Jancovici m'explique l’importance des ordres de grandeur face au changement climatique",
         ));
-        await tester.pumpAndSettle();
+        await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+          tester: tester,
+        );
 
         // Then return to playlist download view
         Finder applicationViewNavButton =

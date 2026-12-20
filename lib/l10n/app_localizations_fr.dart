@@ -3378,4 +3378,7 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get uniquePlaylistIsRestoredLabel =>
       'Restoration des MP3\'s\nd\'une playlist unique';
+
+  @override
+  String get commentsPlayAll => 'Tout jouer';
 }

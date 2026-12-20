@@ -760,7 +760,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appBarTitleAudioExtractor => 'Extract Audio';
 
   @override
-  String get setAudioPlaySpeedDialogTitle => 'Playback speed';
+  String get setAudioPlaySpeedDialogTitle => 'Playback Speed';
 
   @override
   String get setAudioPlaySpeedTooltip => 'Set audios play speed.';
@@ -3340,4 +3340,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get uniquePlaylistIsRestoredLabel =>
       'Unique playlist MP3\'s\nare restored';
+
+  @override
+  String get commentsPlayAll => 'Play all';
 }

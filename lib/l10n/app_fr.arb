@@ -1838,5 +1838,6 @@
   "audiosNumber": "nombre audios",
   "totalRemainingDuration": "durée restante totale",
   "backButtonTooltip": "Retour",
-  "uniquePlaylistIsRestoredLabel": "Restoration des MP3's\nd'une playlist unique"
+  "uniquePlaylistIsRestoredLabel": "Restoration des MP3's\nd'une playlist unique",
+  "commentsPlayAll": "Tout jouer"
 }

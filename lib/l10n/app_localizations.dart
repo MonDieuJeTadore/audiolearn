@@ -1369,7 +1369,7 @@ abstract class AppLocalizations {
   /// No description provided for @setAudioPlaySpeedDialogTitle.
   ///
   /// In en, this message translates to:
-  /// **'Playback speed'**
+  /// **'Playback Speed'**
   String get setAudioPlaySpeedDialogTitle;
 
   /// No description provided for @setAudioPlaySpeedTooltip.
@@ -5351,6 +5351,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unique playlist MP3\'s\nare restored'**
   String get uniquePlaylistIsRestoredLabel;
+
+  /// No description provided for @commentsPlayAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Play all'**
+  String get commentsPlayAll;
 }
 
 class _AppLocalizationsDelegate

@@ -3489,4 +3489,7 @@ class MockAppLocalizations extends AppLocalizations {
   @override
   String get maxDurationTooltip =>
       "This value is useful since it indicates the maximum value possible for the End position";
+
+  @override
+  String get commentsPlayAll => "Play all";
 }

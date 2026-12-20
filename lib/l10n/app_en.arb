@@ -399,7 +399,7 @@
     }
   },
   "appBarTitleAudioExtractor": "Extract Audio",
-  "setAudioPlaySpeedDialogTitle": "Playback speed",
+  "setAudioPlaySpeedDialogTitle": "Playback Speed",
   "setAudioPlaySpeedTooltip": "Set audios play speed.",
   "exclude": "Exclude ",
   "fullyPlayed": "fully played ",
@@ -1404,5 +1404,6 @@
   "audiosNumber": "audios number",
   "totalRemainingDuration": "total remaining duration",
   "backButtonTooltip": "Back",
-  "uniquePlaylistIsRestoredLabel": "Unique playlist MP3's\nare restored"
+  "uniquePlaylistIsRestoredLabel": "Unique playlist MP3's\nare restored",
+  "commentsPlayAll": "Play all"
 }

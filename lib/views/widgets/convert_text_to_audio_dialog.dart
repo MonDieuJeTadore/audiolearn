@@ -834,6 +834,12 @@ class _ConvertTextToAudioDialogState extends State<ConvertTextToAudioDialog>
         return;
       }
 
+      if (existingAudio != null) {
+        // The replaced MP3 may be open in the audio player (Windows file
+        // lock), which would make writing the new version fail.
+        await audioPlayerVMlistenFalse.releaseAudioFileHandle();
+      }
+
       // Pass voice selection to MP3 conversion
       await textToSpeechVMlistenTrue.convertTextToMP3WithFileName(
         audioPlayerVMlistenFalse: audioPlayerVMlistenFalse,

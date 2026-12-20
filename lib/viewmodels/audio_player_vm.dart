@@ -788,6 +788,28 @@ class AudioPlayerVM extends ChangeNotifier {
     currentAudioTitleNotifier.value = null;
   }
 
+  /// Releases the audio file held by the audioplayers plugin so that it
+  /// can be overwritten. On Windows, the file set as media source stays
+  /// open (locked) until it is released, which prevents replacing a text
+  /// to speech MP3 file.
+  ///
+  /// Since _wasAudioPlayersStopped is set to true, the source is set again
+  /// by the next play, seek or position modification.
+  Future<void> releaseAudioFileHandle() async {
+    try {
+      if (isPlaying) {
+        // pause() updates and saves the current audio state
+        await pause();
+      }
+
+      await _audioPlayer.release();
+      _wasAudioPlayersStopped = true;
+    } catch (e) {
+      // ignore: avoid_print
+      print('***** AudioPlayerVM.releaseAudioFileHandle() error: $e');
+    }
+  }
+  
   /// Method called when the user clicks on the audio play icon
   /// of the AudioListItemWidget displayed in the PlaylistDownloadView
   /// or on the audio play icon in the AudioPlayerView or on the play

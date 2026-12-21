@@ -491,6 +491,8 @@ class _CommentListAddDialogContentState
   ValueNotifier<Duration>? _positionNotifier;
 
   final TextEditingController _playAllFromController = TextEditingController();
+  final FocusNode _playAllFromFocusNode =
+      FocusNode(); // dispose it in dispose()
 
   @override
   void initState() {
@@ -502,6 +504,11 @@ class _CommentListAddDialogContentState
       baseOffset: 0,
       extentOffset: _playAllFromController.text.length,
     );
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        FocusScope.of(context).requestFocus(_focusNodeDialog);
+      }
+    });
   }
 
   @override
@@ -579,6 +586,8 @@ class _CommentListAddDialogContentState
     _focusNodeDialog.dispose();
     _scrollController.dispose();
     _playAllFromController.dispose();
+    _playAllFromFocusNode.dispose();
+
     super.dispose();
   }
 
@@ -600,11 +609,6 @@ class _CommentListAddDialogContentState
     );
     final bool isDarkTheme = themeProviderVM.currentTheme == AppTheme.dark;
     final Audio currentAudio = widget.currentAudio;
-
-    // Required so that clicking on Enter closes the dialog
-    FocusScope.of(context).requestFocus(
-      _focusNodeDialog,
-    );
 
     if (_isMinimized) {
       return Stack(
@@ -768,6 +772,7 @@ class _CommentListAddDialogContentState
                             FilteringTextInputFormatter.digitsOnly
                           ],
                           decoration: getDialogTextFieldInputDecoration(),
+                          focusNode: _playAllFromFocusNode,
                         ),
                       ),
                       IconButton(

@@ -3342,5 +3342,5 @@ class AppLocalizationsEn extends AppLocalizations {
       'Unique playlist MP3\'s\nare restored';
 
   @override
-  String get commentsPlayAll => 'Play all';
+  String get commentsPlayAll => 'Play all from';
 }

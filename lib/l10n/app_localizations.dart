@@ -5355,7 +5355,7 @@ abstract class AppLocalizations {
   /// No description provided for @commentsPlayAll.
   ///
   /// In en, this message translates to:
-  /// **'Play all'**
+  /// **'Play all from'**
   String get commentsPlayAll;
 }
 

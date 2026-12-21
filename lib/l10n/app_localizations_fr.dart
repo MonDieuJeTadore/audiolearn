@@ -3380,5 +3380,5 @@ class AppLocalizationsFr extends AppLocalizations {
       'Restoration des MP3\'s\nd\'une playlist unique';
 
   @override
-  String get commentsPlayAll => 'Tout jouer';
+  String get commentsPlayAll => 'Jouer tout depuis';
 }

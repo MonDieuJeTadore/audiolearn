@@ -490,11 +490,18 @@ class _CommentListAddDialogContentState
   // Add a listener for position changes
   ValueNotifier<Duration>? _positionNotifier;
 
+  final TextEditingController _playAllFromController = TextEditingController();
+
   @override
   void initState() {
     super.initState();
     // Set up position monitoring when the widget is created
     _setupPositionMonitoring();
+    _playAllFromController.text = '1';
+    _playAllFromController.selection = TextSelection(
+      baseOffset: 0,
+      extentOffset: _playAllFromController.text.length,
+    );
   }
 
   @override
@@ -571,6 +578,7 @@ class _CommentListAddDialogContentState
 
     _focusNodeDialog.dispose();
     _scrollController.dispose();
+    _playAllFromController.dispose();
     super.dispose();
   }
 
@@ -747,6 +755,21 @@ class _CommentListAddDialogContentState
                         AppLocalizations.of(context)!.commentsPlayAll,
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
+                      const SizedBox(width: 5.0),
+                      SizedBox(
+                        width: 45,
+                        child: TextField(
+                          key: const Key('commentsPlayAllFromTextField'),
+                          controller: _playAllFromController,
+                          style: kDialogTextFieldBoldStyle,
+                          textAlign: TextAlign.center,
+                          keyboardType: TextInputType.number,
+                          inputFormatters: [
+                            FilteringTextInputFormatter.digitsOnly
+                          ],
+                          decoration: getDialogTextFieldInputDecoration(),
+                        ),
+                      ),
                       IconButton(
                         key: const Key(
                             'picture_displayed_play_pause_button_key'),
@@ -754,22 +777,19 @@ class _CommentListAddDialogContentState
                         onPressed: () async {
                           audioPlayerVMlistenFalse.isPlaying
                               ? await audioPlayerVMlistenFalse.pause()
-                              : await audioPlayerVMlistenFalse
-                                  .playCurrentAudio(
+                              : await audioPlayerVMlistenFalse.playCurrentAudio(
                                   isFromAudioPlayerView: true,
                                 );
                         },
                         style: ButtonStyle(
-                          padding:
-                              WidgetStateProperty.all<EdgeInsetsGeometry>(
+                          padding: WidgetStateProperty.all<EdgeInsetsGeometry>(
                             const EdgeInsets.symmetric(
                                 horizontal: kSmallButtonInsidePadding,
                                 vertical: 0),
                           ),
                           overlayColor: iconButtonTapModification,
                         ),
-                        icon:
-                            Icon(isPaused ? Icons.pause : Icons.play_arrow),
+                        icon: Icon(isPaused ? Icons.pause : Icons.play_arrow),
                       ),
                     ],
                   );

@@ -648,23 +648,20 @@ class _CommentListAddDialogContentState
       // the dialog
       focusNode: _focusNodeDialog,
       onKeyEvent: (event) async {
-        if (event is KeyDownEvent) {
-          if (event.logicalKey == LogicalKeyboardKey.enter ||
-              event.logicalKey == LogicalKeyboardKey.numpadEnter) {
-            await _whenClosingStopAudioIfPlaying(
-              audioPlayerVMlistenFalse: audioPlayerVMlistenFalse,
-              commentVMlistenTrue: commentVMlistenTrue,
-              currentAudio: currentAudio,
-            );
+        if (event is KeyDownEvent &&
+            !_playAllFromFocusNode.hasFocus &&
+            (event.logicalKey == LogicalKeyboardKey.enter ||
+                event.logicalKey == LogicalKeyboardKey.numpadEnter)) {
+          await _whenClosingStopAudioIfPlaying(
+            audioPlayerVMlistenFalse: audioPlayerVMlistenFalse,
+            commentVMlistenTrue: commentVMlistenTrue,
+            currentAudio: currentAudio,
+          );
 
-            // Check if we're using an overlay or a standard dialog
-            if (CommentDialogManager.hasActiveOverlay) {
-              // Use the global manager to close the dialog
-              CommentDialogManager.closeCurrentOverlay();
-            } else {
-              // Otherwise, use standard navigation
-              Navigator.of(context).pop();
-            }
+          if (CommentDialogManager.hasActiveOverlay) {
+            CommentDialogManager.closeCurrentOverlay();
+          } else {
+            Navigator.of(context).pop();
           }
         }
       },
@@ -773,6 +770,7 @@ class _CommentListAddDialogContentState
                           ],
                           decoration: getDialogTextFieldInputDecoration(),
                           focusNode: _playAllFromFocusNode,
+                          onTapOutside: (_) => _focusNodeDialog.requestFocus(),
                         ),
                       ),
                       IconButton(

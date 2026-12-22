@@ -499,16 +499,27 @@ class _CommentListAddDialogContentState
     super.initState();
     // Set up position monitoring when the widget is created
     _setupPositionMonitoring();
+
     _playAllFromController.text = '1';
-    _playAllFromController.selection = TextSelection(
-      baseOffset: 0,
-      extentOffset: _playAllFromController.text.length,
-    );
+
+    // Selects the whole number each time the field gets the focus, so
+    // that typing a new number replaces the existing one.
+    _playAllFromFocusNode.addListener(_selectAllPlayAllFromText);
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
-        FocusScope.of(context).requestFocus(_focusNodeDialog);
+        _playAllFromFocusNode.requestFocus();
       }
     });
+  }
+
+  void _selectAllPlayAllFromText() {
+    if (_playAllFromFocusNode.hasFocus) {
+      _playAllFromController.selection = TextSelection(
+        baseOffset: 0,
+        extentOffset: _playAllFromController.text.length,
+      );
+    }
   }
 
   @override
@@ -586,6 +597,7 @@ class _CommentListAddDialogContentState
     _focusNodeDialog.dispose();
     _scrollController.dispose();
     _playAllFromController.dispose();
+    _playAllFromFocusNode.removeListener(_selectAllPlayAllFromText);
     _playAllFromFocusNode.dispose();
 
     super.dispose();
@@ -771,6 +783,13 @@ class _CommentListAddDialogContentState
                           decoration: getDialogTextFieldInputDecoration(),
                           focusNode: _playAllFromFocusNode,
                           onTapOutside: (_) => _focusNodeDialog.requestFocus(),
+                          onSubmitted: (value) {
+                            final int startIndex = int.tryParse(value) ?? 1;
+                            // TODO: lancer la lecture de tous les commentaires à partir de startIndex
+                            _focusNodeDialog
+                                .requestFocus(); // tapping a second time on
+                                //                  Enter close the dialog
+                          },
                         ),
                       ),
                       IconButton(

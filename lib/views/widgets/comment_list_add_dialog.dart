@@ -796,7 +796,15 @@ class _CommentListAddDialogContentState
                         key: const Key('play_all_play_pause_button_key'),
                         iconSize: 45,
                         onPressed: () async {
-                          Comment comment = loadedAudioComments[_playAllFromController.text.isNotEmpty ? int.tryParse(_playAllFromController.text)! - 1 : 0];
+                          if (loadedAudioComments.isEmpty) {
+                            return; // no comment to play
+                          }
+
+                          final int startIndex = _getPlayAllFromIndex(
+                            commentsNumber: loadedAudioComments.length,
+                          );
+                          Comment comment = loadedAudioComments[startIndex];
+
                           // this logic enables that when we
                           // click on the play button of a comment,
                           // if an other comment is playing, it is
@@ -914,6 +922,24 @@ class _CommentListAddDialogContentState
         ],
       ),
     );
+  }
+
+  /// Returns the 0-based index of the comment from which "Play all"
+  /// must start, based on the 1-based number entered in the
+  /// commentsPlayAllFromTextField. The value is clamped to the
+  /// available comments.
+  int _getPlayAllFromIndex({
+    required int commentsNumber,
+  }) {
+    final int enteredNumber =
+        int.tryParse(_playAllFromController.text.trim()) ?? 1;
+    final int commentIndex = (enteredNumber - 1).clamp(0, commentsNumber - 1);
+
+    // Useful if the entered number was out of bounds, it ensures
+    // the text field displays a valid comment number.
+    _playAllFromController.text = (commentIndex + 1).toString();
+
+    return commentIndex;
   }
 
   /// Method called when clicking on dialog close button or on enter (on Windows).

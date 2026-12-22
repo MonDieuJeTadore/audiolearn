@@ -788,19 +788,30 @@ class _CommentListAddDialogContentState
                             // TODO: lancer la lecture de tous les commentaires à partir de startIndex
                             _focusNodeDialog
                                 .requestFocus(); // tapping a second time on
-                                //                  Enter close the dialog
+                            //                  Enter close the dialog
                           },
                         ),
                       ),
                       IconButton(
-                        key: const Key(
-                            'picture_displayed_play_pause_button_key'),
+                        key: const Key('play_all_play_pause_button_key'),
                         iconSize: 45,
                         onPressed: () async {
-                          audioPlayerVMlistenFalse.isPlaying
-                              ? await audioPlayerVMlistenFalse.pause()
-                              : await audioPlayerVMlistenFalse.playCurrentAudio(
-                                  isFromAudioPlayerView: true,
+                          Comment comment = loadedAudioComments[_playAllFromController.text.isNotEmpty ? int.tryParse(_playAllFromController.text)! - 1 : 0];
+                          // this logic enables that when we
+                          // click on the play button of a comment,
+                          // if an other comment is playing, it is
+                          // paused
+                          (_playingComment != null &&
+                                  _playingComment == comment &&
+                                  audioPlayerVMlistenFalse.isPlaying)
+                              ? await audioPlayerVMlistenFalse
+                                  .pause() // clicked on currently playing comment pause button
+                              : await _playFromCommentPosition(
+                                  // clicked on other comment play button
+                                  audioPlayerVMlistenFalse:
+                                      audioPlayerVMlistenFalse,
+                                  currentAudio: currentAudio,
+                                  comment: comment,
                                 );
                         },
                         style: ButtonStyle(

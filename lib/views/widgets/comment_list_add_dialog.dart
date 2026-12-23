@@ -1523,6 +1523,10 @@ class _CommentListAddDialogContentState
       // Wait until the comment end is reached (the audio is paused by
       // _checkCommentEndPosition) or until the user pauses the audio.
       await _waitUntilAudioIsPaused(audioPlayerVMlistenFalse);
+
+      // Wait a short duration before playing the next comment to avoid
+      // abrupt transitions.
+      await Future.delayed(const Duration(milliseconds: 1500));
     }
 
     if (sessionId == _playAllSessionId) {

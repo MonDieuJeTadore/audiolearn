@@ -1011,6 +1011,7 @@ class _CommentListAddDialogContentState
 
     // List of widgets corresponding to the audio comments
     List<Widget> widgetsLst = [];
+    int commentNumber = 1;
 
     for (Comment comment in commentsLst) {
       // Adding the calculated lines number occupied by the comment
@@ -1052,6 +1053,7 @@ class _CommentListAddDialogContentState
                   comment: comment,
                   commentTitleTextStyle: commentTitleTextStyle,
                   isDarkTheme: isDarkTheme,
+                  commentNumber: commentNumber,
                 ),
               ),
               if (comment.content.isNotEmpty)
@@ -1082,6 +1084,8 @@ class _CommentListAddDialogContentState
           },
         ),
       );
+
+      commentNumber++;
     }
 
     _scrollToCurrentAudioItem();
@@ -1098,6 +1102,7 @@ class _CommentListAddDialogContentState
     required Comment comment,
     required TextStyle commentTitleTextStyle,
     required bool isDarkTheme,
+    required int commentNumber,
   }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.end,
@@ -1131,18 +1136,22 @@ class _CommentListAddDialogContentState
                       // click on the play button of a comment,
                       // if an other comment is playing, it is
                       // paused
-                      (_playingComment != null &&
-                              _playingComment == comment &&
-                              audioPlayerVMlistenFalse.isPlaying)
-                          ? await audioPlayerVMlistenFalse
-                              .pause() // clicked on currently playing comment pause button
-                          : await _playFromCommentPosition(
-                              // clicked on other comment play button
-                              audioPlayerVMlistenFalse:
-                                  audioPlayerVMlistenFalse,
-                              currentAudio: currentAudio,
-                              comment: comment,
-                            );
+                      if (_playingComment != null &&
+                          _playingComment == comment &&
+                          audioPlayerVMlistenFalse.isPlaying) {
+                        // clicked on currently playing comment pause button
+                        await audioPlayerVMlistenFalse.pause();
+                      } else {
+                        // clicked on other comment play button: the played comment
+                        // number is displayed in the "Play all from" field
+                        _playAllFromController.text = commentNumber.toString();
+
+                        await _playFromCommentPosition(
+                          audioPlayerVMlistenFalse: audioPlayerVMlistenFalse,
+                          currentAudio: currentAudio,
+                          comment: comment,
+                        );
+                      }
                     },
                     style: ButtonStyle(
                       // Highlight button when pressed

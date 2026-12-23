@@ -805,8 +805,11 @@ class _CommentListAddDialogContentState
                       key: const Key('play_all_play_pause_button_key'),
                       iconSize: 45,
                       onPressed: () async {
-                        if (_isPlayingAll) {
-                          // Pause button: stops the sequence and the audio
+                        if (_isPlayingAll ||
+                            audioPlayerVMlistenFalse.isPlaying) {
+                          // Pause button: stops the "play all" sequence (if any) and the
+                          // audio, whether it was started by "play all" or by a single
+                          // comment play button.
                           _stopPlayAll();
 
                           if (audioPlayerVMlistenFalse.isPlaying) {

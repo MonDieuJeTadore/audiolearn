@@ -752,103 +752,101 @@ class _CommentListAddDialogContentState
           ],
         ),
         actionsPadding: kDialogActionsPadding,
-        content: SingleChildScrollView(
-          controller: _scrollController,
-          child: Column(
-            children: [
-              Center(
-                  child: ValueListenableBuilder<bool>(
-                valueListenable:
-                    audioPlayerVMlistenFalse.currentAudioPlayPauseNotifier,
-                builder: (context, isPaused, child) {
-                  return Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        AppLocalizations.of(context)!.commentsPlayAll,
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                      const SizedBox(width: 5.0),
-                      SizedBox(
-                        width: 45,
-                        child: TextField(
-                          key: const Key('commentsPlayAllFromTextField'),
-                          controller: _playAllFromController,
-                          style: kDialogTextFieldBoldStyle,
-                          textAlign: TextAlign.center,
-                          keyboardType: TextInputType.number,
-                          inputFormatters: [
-                            FilteringTextInputFormatter.digitsOnly
-                          ],
-                          decoration: getDialogTextFieldInputDecoration(),
-                          focusNode: _playAllFromFocusNode,
-                          onTapOutside: (_) => _focusNodeDialog.requestFocus(),
-                          onSubmitted: (value) {
-                            final int startIndex = int.tryParse(value) ?? 1;
-                            // TODO: lancer la lecture de tous les commentaires à partir de startIndex
-                            _focusNodeDialog
-                                .requestFocus(); // tapping a second time on
-                            //                  Enter close the dialog
-                          },
-                        ),
-                      ),
-                      IconButton(
-                        key: const Key('play_all_play_pause_button_key'),
-                        iconSize: 45,
-                        onPressed: () async {
-                          if (loadedAudioComments.isEmpty) {
-                            return; // no comment to play
-                          }
-
-                          final int startIndex = _getPlayAllFromIndex(
-                            commentsNumber: loadedAudioComments.length,
-                          );
-                          Comment comment = loadedAudioComments[startIndex];
-
-                          // this logic enables that when we
-                          // click on the play button of a comment,
-                          // if an other comment is playing, it is
-                          // paused
-                          (_playingComment != null &&
-                                  _playingComment == comment &&
-                                  audioPlayerVMlistenFalse.isPlaying)
-                              ? await audioPlayerVMlistenFalse
-                                  .pause() // clicked on currently playing comment pause button
-                              : await _playFromCommentPosition(
-                                  // clicked on other comment play button
-                                  audioPlayerVMlistenFalse:
-                                      audioPlayerVMlistenFalse,
-                                  currentAudio: currentAudio,
-                                  comment: comment,
-                                );
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // "Play all from" row: kept outside the scroll view so that it
+            // stays visible when the comments list is scrolled.
+            ValueListenableBuilder<bool>(
+              valueListenable:
+                  audioPlayerVMlistenFalse.currentAudioPlayPauseNotifier,
+              builder: (context, isPaused, child) {
+                return Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      AppLocalizations.of(context)!.commentsPlayAll,
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    const SizedBox(width: 5.0),
+                    SizedBox(
+                      width: 45,
+                      child: TextField(
+                        key: const Key('commentsPlayAllFromTextField'),
+                        controller: _playAllFromController,
+                        style: kDialogTextFieldBoldStyle,
+                        textAlign: TextAlign.center,
+                        keyboardType: TextInputType.number,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly
+                        ],
+                        decoration: getDialogTextFieldInputDecoration(),
+                        focusNode: _playAllFromFocusNode,
+                        onTapOutside: (_) => _focusNodeDialog.requestFocus(),
+                        onSubmitted: (value) {
+                          // TODO: lancer la lecture de tous les commentaires
+                          _focusNodeDialog
+                              .requestFocus(); // tapping a second time on
+                          //                                  Enter closes the dialog
                         },
-                        style: ButtonStyle(
-                          padding: WidgetStateProperty.all<EdgeInsetsGeometry>(
-                            const EdgeInsets.symmetric(
-                                horizontal: kSmallButtonInsidePadding,
-                                vertical: 0),
-                          ),
-                          overlayColor: iconButtonTapModification,
-                        ),
-                        icon: Icon(isPaused ? Icons.pause : Icons.play_arrow),
                       ),
-                    ],
-                  );
-                },
-              )),
-              ListBody(
-                key: const Key('audioCommentsListKey'),
-                children: _buildAudioCommentsLst(
-                  themeProviderVM: themeProviderVM,
-                  audioPlayerVMlistenFalse: audioPlayerVMlistenFalse,
-                  commentVMlistenTrue: commentVMlistenTrue,
-                  commentsLst: loadedAudioComments,
-                  currentAudio: currentAudio,
-                  isDarkTheme: isDarkTheme,
+                    ),
+                    IconButton(
+                      key: const Key('play_all_play_pause_button_key'),
+                      iconSize: 45,
+                      onPressed: () async {
+                        if (loadedAudioComments.isEmpty) {
+                          return; // no comment to play
+                        }
+
+                        final int startIndex = _getPlayAllFromIndex(
+                          commentsNumber: loadedAudioComments.length,
+                        );
+                        Comment comment = loadedAudioComments[startIndex];
+
+                        (_playingComment != null &&
+                                _playingComment == comment &&
+                                audioPlayerVMlistenFalse.isPlaying)
+                            ? await audioPlayerVMlistenFalse.pause()
+                            : await _playFromCommentPosition(
+                                audioPlayerVMlistenFalse:
+                                    audioPlayerVMlistenFalse,
+                                currentAudio: currentAudio,
+                                comment: comment,
+                              );
+                      },
+                      style: ButtonStyle(
+                        padding: WidgetStateProperty.all<EdgeInsetsGeometry>(
+                          const EdgeInsets.symmetric(
+                              horizontal: kSmallButtonInsidePadding,
+                              vertical: 0),
+                        ),
+                        overlayColor: iconButtonTapModification,
+                      ),
+                      icon: Icon(isPaused ? Icons.pause : Icons.play_arrow),
+                    ),
+                  ],
+                );
+              },
+            ),
+            // Only the comments list is scrollable.
+            Flexible(
+              child: SingleChildScrollView(
+                controller: _scrollController,
+                child: ListBody(
+                  key: const Key('audioCommentsListKey'),
+                  children: _buildAudioCommentsLst(
+                    themeProviderVM: themeProviderVM,
+                    audioPlayerVMlistenFalse: audioPlayerVMlistenFalse,
+                    commentVMlistenTrue: commentVMlistenTrue,
+                    commentsLst: loadedAudioComments,
+                    currentAudio: currentAudio,
+                    isDarkTheme: isDarkTheme,
+                  ),
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
         actions: <Widget>[
           Row(

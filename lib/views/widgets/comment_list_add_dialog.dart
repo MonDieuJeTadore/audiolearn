@@ -494,6 +494,13 @@ class _CommentListAddDialogContentState
   final FocusNode _playAllFromFocusNode =
       FocusNode(); // dispose it in dispose()
 
+  // "Play all" state
+  bool _isPlayingAll = false;
+
+  // Incremented each time a "play all" sequence starts or is stopped, so
+  // that an older sequence still waiting in its loop stops by itself.
+  int _playAllSessionId = 0;
+
   @override
   void initState() {
     super.initState();
@@ -599,6 +606,9 @@ class _CommentListAddDialogContentState
     _playAllFromController.dispose();
     _playAllFromFocusNode.removeListener(_selectAllPlayAllFromText);
     _playAllFromFocusNode.dispose();
+
+    _stopPlayAll(); // stop any ongoing "play all" sequence when disposing
+    //                 the dialog
 
     super.dispose();
   }
@@ -787,7 +797,7 @@ class _CommentListAddDialogContentState
                           // TODO: lancer la lecture de tous les commentaires
                           _focusNodeDialog
                               .requestFocus(); // tapping a second time on
-                          //                                  Enter closes the dialog
+                          //                      Enter closes the dialog
                         },
                       ),
                     ),
@@ -795,6 +805,17 @@ class _CommentListAddDialogContentState
                       key: const Key('play_all_play_pause_button_key'),
                       iconSize: 45,
                       onPressed: () async {
+                        if (_isPlayingAll) {
+                          // Pause button: stops the sequence and the audio
+                          _stopPlayAll();
+
+                          if (audioPlayerVMlistenFalse.isPlaying) {
+                            await audioPlayerVMlistenFalse.pause();
+                          }
+
+                          return;
+                        }
+
                         if (loadedAudioComments.isEmpty) {
                           return; // no comment to play
                         }
@@ -802,18 +823,13 @@ class _CommentListAddDialogContentState
                         final int startIndex = _getPlayAllFromIndex(
                           commentsNumber: loadedAudioComments.length,
                         );
-                        Comment comment = loadedAudioComments[startIndex];
 
-                        (_playingComment != null &&
-                                _playingComment == comment &&
-                                audioPlayerVMlistenFalse.isPlaying)
-                            ? await audioPlayerVMlistenFalse.pause()
-                            : await _playFromCommentPosition(
-                                audioPlayerVMlistenFalse:
-                                    audioPlayerVMlistenFalse,
-                                currentAudio: currentAudio,
-                                comment: comment,
-                              );
+                        await _playAllCommentsFromCommentPosition(
+                          audioPlayerVMlistenFalse: audioPlayerVMlistenFalse,
+                          currentAudio: currentAudio,
+                          loadedAudioComments: loadedAudioComments,
+                          startIndex: startIndex,
+                        );
                       },
                       style: ButtonStyle(
                         padding: WidgetStateProperty.all<EdgeInsetsGeometry>(
@@ -946,6 +962,9 @@ class _CommentListAddDialogContentState
     required CommentVM commentVMlistenTrue,
     required Audio currentAudio,
   }) async {
+    _stopPlayAll(); // stop any ongoing "play all" sequence when closing
+    //                 the dialog
+
     // Calling setCurrentAudio() when closing the comment
     // list dialog is necessary, otherwise, on Android,
     // clicking on position buttons or audio slider will
@@ -1106,6 +1125,8 @@ class _CommentListAddDialogContentState
                     // Play/Pause icon button
                     key: const Key('playPauseIconButton'),
                     onPressed: () async {
+                      _stopPlayAll(); // a single comment play/pause ends "play all"
+
                       // this logic enables that when we
                       // click on the play button of a comment,
                       // if an other comment is playing, it is
@@ -1462,6 +1483,67 @@ class _CommentListAddDialogContentState
                   currentAudio.audioPlaySpeed)
               .round(),
     );
+  }
+
+  Future<void> _playAllCommentsFromCommentPosition({
+    required AudioPlayerVM audioPlayerVMlistenFalse,
+    required Audio currentAudio,
+    required List<Comment> loadedAudioComments,
+    required int startIndex,
+  }) async {
+    final int sessionId = ++_playAllSessionId;
+    _isPlayingAll = true;
+
+    for (int i = startIndex; i < loadedAudioComments.length; i++) {
+      if (!mounted || !_isPlayingAll || sessionId != _playAllSessionId) {
+        return; // stopped by the user or replaced by a new sequence
+      }
+
+      // Shows which comment is currently played
+      _playAllFromController.text = (i + 1).toString();
+
+      await _playFromCommentPosition(
+        audioPlayerVMlistenFalse: audioPlayerVMlistenFalse,
+        currentAudio: currentAudio,
+        comment: loadedAudioComments[i],
+      );
+
+      // Wait until the comment end is reached (the audio is paused by
+      // _checkCommentEndPosition) or until the user pauses the audio.
+      await _waitUntilAudioIsPaused(audioPlayerVMlistenFalse);
+    }
+
+    if (sessionId == _playAllSessionId) {
+      _isPlayingAll = false;
+    }
+  }
+
+  /// Returns a Future which completes when the audio is no longer playing.
+  Future<void> _waitUntilAudioIsPaused(AudioPlayerVM audioPlayerVM) {
+    if (!audioPlayerVM.isPlaying) {
+      return Future.value();
+    }
+
+    final Completer<void> completer = Completer<void>();
+    final ValueNotifier<bool> notifier =
+        audioPlayerVM.currentAudioPlayPauseNotifier;
+
+    void listener() {
+      if (!audioPlayerVM.isPlaying && !completer.isCompleted) {
+        notifier.removeListener(listener);
+        completer.complete();
+      }
+    }
+
+    notifier.addListener(listener);
+
+    return completer.future;
+  }
+
+  /// Stops the current "play all" sequence, if any.
+  void _stopPlayAll() {
+    _isPlayingAll = false;
+    _playAllSessionId++;
   }
 
   void _scrollToCurrentAudioItem() {

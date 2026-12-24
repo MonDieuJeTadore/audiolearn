@@ -2111,6 +2111,8 @@ class IntegrationTestUtil {
 
   /// [commentPosition] is the position of the comment in the list set to 1 if you want
   /// to play the first comment.
+  /// [commentPosition] is the position of the comment in the list set to 1 if you want
+  /// to play the first comment.
   static Future<void> playCommentFromAudioListAddDialog({
     required WidgetTester tester,
     required int commentPosition, // first = 1, second = 2, ...
@@ -2127,22 +2129,20 @@ class IntegrationTestUtil {
       await tester.pumpAndSettle();
     }
 
-    // **UPDATED**: Find the dialog using the ListBody key directly
-    // This approach works regardless of the dialog wrapper structure
+    // Find the dialog using the ListBody key directly. This approach
+    // works regardless of the dialog wrapper structure
     final Finder listFinder = find.byKey(const Key('audioCommentsListKey'));
-
-    // Scroll up to make sure the comment visible
-    await tester.drag(listFinder, const Offset(0, 300));
-    await tester.pumpAndSettle();
 
     // Verify the list exists
     if (listFinder.evaluate().isEmpty) {
       throw Exception('Comment list not found. Make sure the dialog is open.');
     }
 
-    // **UPDATED**: Find all play/pause buttons directly using their key
-    final Finder playPauseButtonsFinder =
-        find.byKey(const Key('playPauseIconButton'));
+    // Find all play/pause buttons of the comment list
+    final Finder playPauseButtonsFinder = find.descendant(
+      of: listFinder,
+      matching: find.byKey(const Key('playPauseIconButton')),
+    );
 
     // Verify we have enough comments
     final int totalPlayPauseButtons = playPauseButtonsFinder.evaluate().length;
@@ -2156,6 +2156,12 @@ class IntegrationTestUtil {
     final Finder targetPlayIconButtonFinder =
         playPauseButtonsFinder.at(commentPosition - 1);
 
+    // Scroll the list up or down so that the button is visible. This is
+    // necessary since the dialog scrolls to the end of the list when it
+    // is opened.
+    await tester.ensureVisible(targetPlayIconButtonFinder);
+    await tester.pumpAndSettle();
+
     // Tap on the play/pause icon button to play the audio from the comment
     await tester.tap(targetPlayIconButtonFinder);
     await tester.pumpAndSettle();
@@ -2163,6 +2169,10 @@ class IntegrationTestUtil {
     await tester.pumpAndSettle();
 
     if (mustAudioBePaused) {
+      // The list may have been scrolled again if the dialog was rebuilt
+      await tester.ensureVisible(targetPlayIconButtonFinder);
+      await tester.pumpAndSettle();
+
       // Tap on the play/pause icon button to pause the audio
       await tester.tap(targetPlayIconButtonFinder);
       await tester.pumpAndSettle();

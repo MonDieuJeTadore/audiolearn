@@ -986,43 +986,59 @@ class IntegrationTestUtil {
     }
   }
 
-  /// If {offsetValue} is negative, the list is scroll down
+  /// If {offsetValue} is negative, the list is scrolled down
   static Future<void> selectAudioInAudioPlayableDialog({
     required WidgetTester tester,
     required String audioToSelectTitle,
     double offsetValue = 0.0,
   }) async {
     // Find the AudioPlayableListDialog
-    Finder audioPlayableListDialogFinder = find.byType(AudioPlayableListDialog);
+    final Finder audioPlayableListDialogFinder =
+        find.byType(AudioPlayableListDialog);
+
+    // Find the list body containing the audio titles
+    final Finder audioPlayableListBodyFinder = find.descendant(
+      of: audioPlayableListDialogFinder,
+      matching: find.byType(ListBody),
+    );
 
     if (offsetValue != 0.0) {
-      // Find the list body containing the audio titles
-      final Finder audioPlayableListBodyFinder = find.descendant(
-          of: audioPlayableListDialogFinder, matching: find.byType(ListBody));
-
-      // Scrolling down the audios list in order to display the first
-      // downloaded audio title
-
-      // Perform the scroll action
+      // Scroll the audio list in order to display the audio to select
       await tester.drag(audioPlayableListBodyFinder, Offset(0, offsetValue));
       await tester.pumpAndSettle();
     }
 
-    // Then get the audio to select ListTile Text widget finder
-    // and tap on it
-
-    // Find the list body containing the audio titles
-    final Finder audioPlayableListBodyFinder = find.descendant(
-        of: audioPlayableListDialogFinder, matching: find.byType(ListBody));
-
-    // Find the ListTile containing the specific audio title
+    // Find the audio title in the list body
     final Finder audioTitleFinder = find.descendant(
-        of: audioPlayableListBodyFinder,
-        matching: find.text(audioToSelectTitle));
+      of: audioPlayableListBodyFinder,
+      matching: find.text(audioToSelectTitle),
+    );
 
-    // Tap on the ListTile containing the specific audio title
+    // Tap only once on the audio title. A second tap would execute
+    // the onTap callback twice.
     await tester.tap(audioTitleFinder);
-    await tester.pumpAndSettle(const Duration(milliseconds: 500));
+
+    // The dialog closes itself only after the selected audio has been
+    // set, which is asynchronous. pumpAndSettle() does not wait for
+    // this, so pump until the dialog is no longer displayed.
+    for (int i = 0; i < 100; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+
+      if (audioPlayableListDialogFinder.evaluate().isEmpty) {
+        break;
+      }
+    }
+
+    expect(
+      audioPlayableListDialogFinder,
+      findsNothing,
+      reason:
+          'AudioPlayableListDialog still open after selecting "$audioToSelectTitle"',
+    );
+
+    await pumpAndSettleDueToAudioPlayers(
+      tester: tester,
+    );
   }
 
   static void verifyPlaylistSelection({
@@ -2114,6 +2130,10 @@ class IntegrationTestUtil {
     // **UPDATED**: Find the dialog using the ListBody key directly
     // This approach works regardless of the dialog wrapper structure
     final Finder listFinder = find.byKey(const Key('audioCommentsListKey'));
+
+    // Scroll up to make sure the comment visible
+    await tester.drag(listFinder, const Offset(0, 300));
+    await tester.pumpAndSettle();
 
     // Verify the list exists
     if (listFinder.evaluate().isEmpty) {

@@ -2097,6 +2097,10 @@ class IntegrationTestUtil {
         )
         .at(itemIndex);
 
+    // Scroll the comment list up or down so that the button is visible
+    await tester.ensureVisible(playIconButtonFinder);
+    await tester.pumpAndSettle();
+
     await tester.tap(playIconButtonFinder);
     await tester.pumpAndSettle(const Duration(milliseconds: 200));
 
@@ -2104,6 +2108,10 @@ class IntegrationTestUtil {
         Duration(milliseconds: maxPlayDurationSeconds * 1000 ~/ 1));
 
     if (typeOnPauseAfterPlay) {
+      // The list may have been scrolled again if the dialog was rebuilt
+      await tester.ensureVisible(playIconButtonFinder);
+      await tester.pumpAndSettle();
+
       await tester.tap(playIconButtonFinder);
       await tester.pumpAndSettle(const Duration(milliseconds: 200));
     }

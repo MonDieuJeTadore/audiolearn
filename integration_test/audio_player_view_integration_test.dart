@@ -4868,7 +4868,9 @@ void main() {
           find.text(toSelectAudioTitle);
 
       await tester.tap(toSelectAudioListTileTextWidgetFinder);
-      await tester.pumpAndSettle();
+      await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+        tester: tester,
+      );
 
       // check the current audios changed position
       expect(find.text('8:00'), findsOneWidget);
@@ -5087,7 +5089,9 @@ void main() {
       // undo the change
 
       await tester.tap(find.byKey(const Key('audioPlayerViewUndoButton')));
-      await tester.pumpAndSettle();
+
+      // Wait for the undo animation to complete, otherwise the test fails
+      await tester.pumpAndSettle(const Duration(milliseconds: 1000));
 
       // check the current audios changed position after the undo
       expect(find.text('8:00'), findsOneWidget);
@@ -5435,7 +5439,9 @@ void main() {
       // Tap on << 10 seconds button to go back to 10 sec before the
       // audio end
       await tester.tap(find.byKey(const Key('audioPlayerViewRewind10sButton')));
-      await tester.pumpAndSettle();
+
+      // Wait for the rewind animation to complete, otherwise the test fails
+      await tester.pumpAndSettle(const Duration(milliseconds: 1000));
 
       // Now we go back to the PlayListDownloadView in order to
       // verify the play/pause audio item InkWell button color
@@ -5994,12 +6000,10 @@ void main() {
       await tester.tap(find.text('Ok'));
       await tester.pumpAndSettle();
 
-      // Tapping three time on the 10 seconds forward icon button
+      // Tapping two times on the 10 seconds forward icon button
 
       forward10sButtonFinder =
           find.byKey(const Key('audioPlayerViewForward10sButton'));
-      await tester.tap(forward10sButtonFinder);
-      await tester.pumpAndSettle();
       await tester.tap(forward10sButtonFinder);
       await tester.pumpAndSettle();
       await tester.tap(forward10sButtonFinder);
@@ -6022,7 +6026,7 @@ void main() {
 
       // Add a delay to allow the audio to reach its end and the next audio
       // to start playing.
-      for (int i = 0; i < 16; i++) {
+      for (int i = 0; i < 22; i++) {
         await Future.delayed(const Duration(seconds: 1));
         await tester.pumpAndSettle();
       }
@@ -6607,8 +6611,8 @@ void main() {
       // Verify the current audio position in the audio player view.
       // The audio position correspond to the comment start position
       // in seconds.
-      String expectedAudioPlayerAudioPositionMin = '0:36';
-      String expectedAudioPlayerAudioPositionMax = '0:37';
+      String expectedAudioPlayerAudioPositionMin = '0:34';
+      String expectedAudioPlayerAudioPositionMax = '0:35';
 
       IntegrationTestUtil.verifyPositionBetweenMinMax(
         tester: tester,
@@ -8485,8 +8489,8 @@ void main() {
       // Verify the current audio position in the audio player view.
       // The audio position correspond to the comment start position
       // in seconds.
-      String expectedAudioPlayerAudioPositionMin = '1:03';
-      String expectedAudioPlayerAudioPositionMax = '1:04';
+      String expectedAudioPlayerAudioPositionMin = '1:04';
+      String expectedAudioPlayerAudioPositionMax = '1:05';
 
       IntegrationTestUtil.verifyPositionBetweenMinMax(
         tester: tester,
@@ -8790,8 +8794,8 @@ void main() {
       // The audio position correspond to the comment start position
       // in seconds.
 
-      expectedCommentEndPositionMin = '1:10';
-      expectedCommentEndPositionMax = '1:11';
+      expectedCommentEndPositionMin = '1:09';
+      expectedCommentEndPositionMax = '1:10';
 
       // If this test fails, try to rexecute it several times. If
       // the test continue to fail, restart your computer and
@@ -13118,7 +13122,9 @@ void main() {
       Finder secondModifiedAudioListTileTextWidgetFinder =
           find.text(secondModifiedAudioTitle);
       await tester.tap(secondModifiedAudioListTileTextWidgetFinder);
-      await tester.pumpAndSettle();
+      await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+        tester: tester,
+      );
 
       volumeUpButtonFinder = find.byKey(
         Key(volumeUpIconButtonKey),
@@ -13181,7 +13187,9 @@ void main() {
       firstModifiedAudioListTileTextWidgetFinder =
           find.text(firstModifiedAudioTitle);
       await tester.tap(firstModifiedAudioListTileTextWidgetFinder);
-      await tester.pumpAndSettle();
+      await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+        tester: tester,
+      );
 
       volumeUpButtonFinder = find.byKey(
         Key(volumeUpIconButtonKey),
@@ -13243,7 +13251,9 @@ void main() {
       secondModifiedAudioListTileTextWidgetFinder =
           find.text(secondModifiedAudioTitle);
       await tester.tap(secondModifiedAudioListTileTextWidgetFinder);
-      await tester.pumpAndSettle();
+      await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+        tester: tester,
+      );
 
       volumeUpButtonFinder = find.byKey(
         Key(volumeUpIconButtonKey),

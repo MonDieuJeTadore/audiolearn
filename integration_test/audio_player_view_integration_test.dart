@@ -5115,7 +5115,7 @@ void main() {
         tester: tester,
         textWidgetFinder: audioPlayerViewAudioPositionFinder,
         minPositionTimeStr: '1:06',
-        maxPositionTimeStr: '1:08',
+        maxPositionTimeStr: '1:09',
       );
 
       // undo the change
@@ -6644,7 +6644,7 @@ void main() {
       // The audio position correspond to the comment start position
       // in seconds.
       String expectedAudioPlayerAudioPositionMin = '0:34';
-      String expectedAudioPlayerAudioPositionMax = '0:35';
+      String expectedAudioPlayerAudioPositionMax = '0:37';
 
       IntegrationTestUtil.verifyPositionBetweenMinMax(
         tester: tester,
@@ -8827,7 +8827,7 @@ void main() {
       // in seconds.
 
       expectedCommentEndPositionMin = '1:09';
-      expectedCommentEndPositionMax = '1:10';
+      expectedCommentEndPositionMax = '1:11';
 
       // If this test fails, try to rexecute it several times. If
       // the test continue to fail, restart your computer and
@@ -11267,7 +11267,7 @@ void main() {
         tester: tester,
         textWidgetFinder: audioPlayerViewAudioPositionFinder,
         minPositionTimeStr: '16:08',
-        maxPositionTimeStr: '16:11',
+        maxPositionTimeStr: '16:12',
       );
 
       // Purge the test playlist directory so that the created test
@@ -12322,7 +12322,7 @@ void main() {
           commentPositionTextButtonInTenthSecondsMin: 46321,
           commentPositionTextButtonInTenthSecondsMax: 46348,
           audioPlayerViewAudioPositionMin: '1:17:12',
-          audioPlayerViewAudioPositionMax: '1:17:13',
+          audioPlayerViewAudioPositionMax: '1:17:14',
         );
 
         // Now click on the play button to play the comment

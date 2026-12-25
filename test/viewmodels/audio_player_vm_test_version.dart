@@ -28,9 +28,15 @@ class AudioPlayerVMTestVersion extends AudioPlayerVM {
     // tests can be run without throwing an exception
     return Future.value();
   }
-  
+
   @override
   Future<void> audioPlayerSetVolume(double volume) async {
+    // does not access to the audio player plugin so that unit
+    // tests can be run without throwing an exception
+  }
+
+  @override
+  Future<void> audioPlayerStopIfPlaying() async {
     // does not access to the audio player plugin so that unit
     // tests can be run without throwing an exception
   }

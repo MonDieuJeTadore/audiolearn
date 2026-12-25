@@ -167,6 +167,11 @@ class AudioPlayerVM extends ChangeNotifier {
   final ValueNotifier<Audio?> currentAudioChangedNotifier =
       ValueNotifier<Audio?>(null);
 
+  // Set to true while the current audio is being replaced. Avoids that
+  // the onPositionChanged listener overwrites the position of the new
+  // current audio.
+  bool _isCurrentAudioChanging = false;
+
   AudioPlayerVM({
     required SettingsDataService settingsDataService,
     required PlaylistListVM playlistListVM,
@@ -385,58 +390,49 @@ class AudioPlayerVM extends ChangeNotifier {
       updateAndSaveCurrentAudio();
     }
 
-    _currentAudio = audio;
+    _isCurrentAudioChanging = true;
 
-    // without setting _currentAudioTotalDuration to the audio duration,
-    // the next instruction causes an error: Failed assertion: line 194
-    // pos 15: 'value >= min && value <= max': Value 3.0 is not between
-    // minimum 0.0 and maximum 0.0
-    _currentAudioTotalDuration = audio.audioDuration;
+    try {
+      _currentAudio = audio;
 
-    // setting the audio position to the audio position stored on the
-    // audio. The advantage is that when the AudioPlayerView is opened
-    // the audio position is set to the last position played.
-    //
-    // Then, when the user clicks on the play icon, the audio position
-    // is reduced according to the time elapsed since the audio was
-    // paused, which is done in _setCurrentAudioPosition().
-    _currentAudioPosition = Duration(seconds: audio.audioPositionSeconds);
+      // must be set before the position, otherwise the slider value
+      // may be greater than its maximum
+      _currentAudioTotalDuration = audio.audioDuration;
 
-    // Without this instruction, the audio volume icon buttons are not
-    // updated when the user selects another audio.
-    currentAudioPlayVolumeNotifier.value = audio.audioPlayVolume;
+      // setting the audio position to the position stored on the audio
+      _currentAudioPosition = Duration(seconds: audio.audioPositionSeconds);
 
-    if (doClearUndoRedoLists) {
-      _clearUndoRedoLists();
-    }
+      // Without this instruction, the audio volume icon buttons are not
+      // updated when the user selects another audio.
+      currentAudioPlayVolumeNotifier.value = audio.audioPlayVolume;
 
-    // await initializeAudioPlayer(); // on audio_player_vm_audioplayers_
-    // //                                5_2_1_ALL_TESTS_PASS.dart version
+      if (doClearUndoRedoLists) {
+        _clearUndoRedoLists();
+      }
 
-    // start Main version
-    final String audioFilePathName = _currentAudio?.filePathName ?? '';
+      // Stop the previous audio before changing the source
+      await audioPlayerStopIfPlaying();
 
-    if (audioFilePathName.isNotEmpty && File(audioFilePathName).existsSync()) {
-      // If File(audioFilePathName).existsSync() is false, this means
-      // that the audio file was deleted. This can happen when the user
-      // deletes the audio file in the file explorer or when the user
-      // executes the 'Restore Playlists, Comments and Settings' menu.
-      // In this situation, the displayed playlist audios are not
-      // playable (no mp3 file available).
+      final String audioFilePathName = audio.filePathName;
 
-      await audioPlayerSetSource(audioFilePathName);
+      // The file may not exist if it was deleted or after restoring
+      // playlists from a ZIP file
+      if (audioFilePathName.isNotEmpty &&
+          File(audioFilePathName).existsSync()) {
+        await audioPlayerSetSource(audioFilePathName);
 
-      // Setting the value to false avoids that the audioplayers source
-      // is set again when the user clicks on another position button or
-      // on the audio slider.
-      _wasAudioPlayersStopped = false;
+        // Avoids that the source is set again when the user clicks on
+        // a position button or on the audio slider.
+        _wasAudioPlayersStopped = false;
 
-      await audioPlayerSetVolume(audio.audioPlayVolume);
-      // end Main version
+        await audioPlayerSetVolume(audio.audioPlayVolume);
 
-      await modifyAudioPlayerPosition(
-        durationPosition: _currentAudioPosition,
-      );
+        await modifyAudioPlayerPosition(
+          durationPosition: _currentAudioPosition,
+        );
+      }
+    } finally {
+      _isCurrentAudioChanging = false;
     }
   }
 
@@ -450,6 +446,15 @@ class AudioPlayerVM extends ChangeNotifier {
   /// AudioPlayerVMTestVersion which does not access to audioplayers plugin.
   Future<void> audioPlayerSetVolume(double volume) async {
     await _audioPlayer.setVolume(volume);
+  }
+
+  /// Method defined as public since it is redefined in the mock subclass
+  /// AudioPlayerVMTestVersion which does not access to audioplayers plugin.
+  Future<void> audioPlayerStopIfPlaying() async {
+    if (isPlaying) {
+      await _audioPlayer.stop();
+      _wasAudioPlayersStopped = true;
+    }
   }
 
   /// Adjusts the playback start position of the current audio based on the elapsed
@@ -623,7 +628,8 @@ class AudioPlayerVM extends ChangeNotifier {
   /// cancelled in the AudioPlayerVM dispose() method.
   void _initAudioPlayer() {
     _positionSubscription = _audioPlayer.onPositionChanged.listen((position) {
-      if (_audioPlayer.state == PlayerState.playing) {
+      if (!_isCurrentAudioChanging &&
+          _audioPlayer.state == PlayerState.playing) {
         // this test avoids that when selecting another audio
         // the selected audio position is set to 0 since the
         // passed position value of an AudioPlayer not playing

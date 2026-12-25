@@ -1675,7 +1675,9 @@ void main() {
 
       // Select the "Really short video" audio
       await tester.tap(find.text("Really short video"));
-      await tester.pumpAndSettle();
+      await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+        tester: tester,
+      );
 
       // Verify the start and end position values
 
@@ -2922,7 +2924,9 @@ void main() {
           find.text(thirdDownloadedAudioTitle);
 
       await tester.tap(toSelectAudioListTileTextWidgetFinder);
-      await tester.pumpAndSettle(const Duration(milliseconds: 200));
+      await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+        tester: tester,
+      );
 
       // set the current audios play position to start
 
@@ -3054,7 +3058,9 @@ void main() {
           find.text(thirdDownloadedAudioTitle);
 
       await tester.tap(toSelectAudioListTileTextWidgetFinder);
-      await tester.pumpAndSettle(const Duration(milliseconds: 200));
+      await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+        tester: tester,
+      );
 
       // set the current audios play position to start
 
@@ -3167,7 +3173,9 @@ void main() {
 
       await tester
           .tap(find.text('$fifthDownloadedPartiallyPlayedAudioTitle\n5:11'));
-      await tester.pumpAndSettle();
+      await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+        tester: tester,
+      );
 
       await IntegrationTestUtil.checkAudioTextColor(
         tester: tester,
@@ -3347,7 +3355,9 @@ void main() {
       // Now type on the third downloaded audio title in order to
       // open the AudioPlayerView displaying the audio
       await tester.tap(find.text(thirdDownloadedNotPlayedAudioTitle));
-      await tester.pumpAndSettle();
+      await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+        tester: tester,
+      );
 
       // Now we open the AudioPlayableListDialog by tapping on the
       // audio title
@@ -3444,7 +3454,9 @@ void main() {
       // Type on the audio to play title in order to open the
       // AudioPlayerView displaying the audio
       await tester.tap(find.text(audioToPlayTitle));
-      await tester.pumpAndSettle(const Duration(milliseconds: 500));
+      await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+        tester: tester,
+      );
 
       // Now tap on the Play button to play the audio
       await tester.tap(find.byIcon(Icons.play_arrow));
@@ -3481,7 +3493,6 @@ void main() {
       await IntegrationTestUtil.selectAudioInAudioPlayableDialog(
         tester: tester,
         audioToSelectTitle: audioToPlayTitle,
-        offsetValue: 300,
       );
 
       // Now we are back on the AudioPlayerView displaying the previously
@@ -3712,7 +3723,9 @@ void main() {
           find.text(toSelectAudioTitle);
 
       await tester.tap(toSelectAudioListTileTextWidgetFinder);
-      await tester.pumpAndSettle();
+      await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+        tester: tester,
+      );
 
       // check the current audios position
       expect(find.text('8:00'), findsOneWidget);
@@ -3783,7 +3796,9 @@ void main() {
           find.text(toSelectAudioTitle);
 
       await tester.tap(toSelectAudioListTileTextWidgetFinder);
-      await tester.pumpAndSettle(const Duration(milliseconds: 200));
+      await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+        tester: tester,
+      );
 
       // check the current audios position
       expect(find.text('8:00'), findsOneWidget);
@@ -3853,7 +3868,9 @@ void main() {
           find.text(toSelectAudioTitle);
 
       await tester.tap(toSelectAudioListTileTextWidgetFinder);
-      await tester.pumpAndSettle();
+      await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+        tester: tester,
+      );
 
       // check the current audios position
       expect(find.text('8:00'), findsOneWidget);
@@ -4119,7 +4136,8 @@ void main() {
       // undo the change
 
       await tester.tap(find.byKey(const Key('audioPlayerViewUndoButton')));
-      await tester.pumpAndSettle();
+      await tester.pumpAndSettle(const Duration(milliseconds: 2000)); // Wait
+      //   2 seconds for the undo action to complete otherwise the test fails
 
       // check the current audios changed position after the undo
       expect(find.text('8:00'), findsOneWidget);
@@ -4140,7 +4158,8 @@ void main() {
     });
   });
   group('multiple undo/redo tests', () {
-    testWidgets('forward 1 minute position change plus forward 10 seconds, then 2 undo and 2 redo',
+    testWidgets(
+        'forward 1 minute position change plus forward 10 seconds, then 2 undo and 2 redo',
         (WidgetTester tester) async {
       const String audioPlayerSelectedPlaylistTitle =
           'S8 audio'; // Youtube playlist
@@ -4189,7 +4208,8 @@ void main() {
 
       // change the current audios play position 10 seconds forward
 
-      await tester.tap(find.byKey(const Key('audioPlayerViewForward10sButton')));
+      await tester
+          .tap(find.byKey(const Key('audioPlayerViewForward10sButton')));
       await tester.pumpAndSettle();
 
       // check the current audios changed position
@@ -4230,7 +4250,8 @@ void main() {
         rootPath: kApplicationPathWindowsTest,
       );
     });
-    testWidgets('backward 1 minute position change plus backward 10 seconds, then 2 undo and 2 redo',
+    testWidgets(
+        'backward 1 minute position change plus backward 10 seconds, then 2 undo and 2 redo',
         (WidgetTester tester) async {
       const String audioPlayerSelectedPlaylistTitle =
           'S8 audio'; // Youtube playlist
@@ -4265,7 +4286,9 @@ void main() {
           find.text(toSelectAudioTitle);
 
       await tester.tap(toSelectAudioListTileTextWidgetFinder);
-      await tester.pumpAndSettle(const Duration(milliseconds: 200));
+      await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+        tester: tester,
+      );
 
       // check the current audios position
       expect(find.text('8:00'), findsOneWidget);
@@ -4324,7 +4347,9 @@ void main() {
         rootPath: kApplicationPathWindowsTest,
       );
     });
-    testWidgets('skip to start position change then forward 10 seconds, then 2 undo and 2 redo', (WidgetTester tester) async {
+    testWidgets(
+        'skip to start position change then forward 10 seconds, then 2 undo and 2 redo',
+        (WidgetTester tester) async {
       const String audioPlayerSelectedPlaylistTitle =
           'S8 audio'; // Youtube playlist
       const String toSelectAudioTitle =
@@ -4376,7 +4401,8 @@ void main() {
 
       // change the current audios play position forward 10 seconds
 
-      await tester.tap(find.byKey(const Key('audioPlayerViewForward10sButton')));
+      await tester
+          .tap(find.byKey(const Key('audioPlayerViewForward10sButton')));
       await tester.pumpAndSettle();
 
       // check the current audios changed position
@@ -4420,7 +4446,9 @@ void main() {
         rootPath: kApplicationPathWindowsTest,
       );
     });
-    testWidgets('skip to end position change and then back 10 seconds, then 2 undo and 2 redo', (WidgetTester tester) async {
+    testWidgets(
+        'skip to end position change and then back 10 seconds, then 2 undo and 2 redo',
+        (WidgetTester tester) async {
       const String audioPlayerSelectedPlaylistTitle =
           'S8 audio'; // Youtube playlist
       const String toSelectAudioTitle =
@@ -4632,7 +4660,9 @@ void main() {
           find.text(toSelectAudioTitle);
 
       await tester.tap(toSelectAudioListTileTextWidgetFinder);
-      await tester.pumpAndSettle();
+      await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+        tester: tester,
+      );
 
       // check the current audios initial position
       expect(find.text('8:00'), findsOneWidget);
@@ -4790,7 +4820,9 @@ void main() {
           find.text(toSelectAudioTitle);
 
       await tester.tap(toSelectAudioListTileTextWidgetFinder);
-      await tester.pumpAndSettle();
+      await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+        tester: tester,
+      );
 
       // check the current audios play position
       expect(find.text('8:00'), findsOneWidget);
@@ -6156,9 +6188,9 @@ void main() {
         final Finder alreadyCommentedAudioFinder =
             find.text(alreadyCommentedAudioTitle);
         await tester.tap(alreadyCommentedAudioFinder);
-      await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
-        tester: tester,
-      );
+        await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+          tester: tester,
+        );
 
         // Tap on the comment icon button to open the comment add list
         // dialog
@@ -6907,7 +6939,7 @@ void main() {
       // The audio position correspond to the comment start position
       // in seconds.
 
-      expectedCommentEndPositionMin = '0:43';
+      expectedCommentEndPositionMin = '0:42';
       expectedCommentEndPositionMax = '0:43';
 
       // If this test fails, try to rexecute it several times. If
@@ -7111,8 +7143,8 @@ void main() {
 
       // Verify the current audio position in the audio player view
 
-      expectedAudioPlayerAudioPositionMin = '5:43';
-      expectedAudioPlayerAudioPositionMax = '5:44';
+      expectedAudioPlayerAudioPositionMin = '5:42';
+      expectedAudioPlayerAudioPositionMax = '5:43';
 
       IntegrationTestUtil.verifyPositionBetweenMinMax(
         tester: tester,

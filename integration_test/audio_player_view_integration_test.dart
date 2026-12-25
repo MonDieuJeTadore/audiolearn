@@ -14565,10 +14565,9 @@ Future<void> _applyRewindExcludedTesting({
       find.text(audioToListenTitle);
 
   await tester.tap(audioToListenTitleTextWidgetFinder);
-  await tester.pumpAndSettle();
-
-  await Future.delayed(const Duration(milliseconds: 100));
-  await tester.pumpAndSettle();
+  await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+    tester: tester,
+  );
 
   switch (audioPositionModification) {
     case AudioPositionModification.backward10sec:

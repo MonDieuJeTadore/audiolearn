@@ -8258,7 +8258,9 @@ void playlistDownloadViewSortFilterIntegrationTest() {
             // Type on the audio player view icon button to go to the audio player view
             await tester
                 .tap(find.byKey(const Key('audioPlayerViewIconButton')));
-            await tester.pumpAndSettle();
+            await IntegrationTestUtil.pumpAndSettleDueToAudioPlayers(
+              tester: tester,
+            );
 
             // Now open the audio popup menu
             await tester.tap(find.byKey(const Key('audio_popup_menu_button')));

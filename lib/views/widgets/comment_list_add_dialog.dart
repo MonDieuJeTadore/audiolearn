@@ -771,81 +771,89 @@ class _CommentListAddDialogContentState
               valueListenable:
                   audioPlayerVMlistenFalse.currentAudioPlayPauseNotifier,
               builder: (context, isPaused, child) {
-                return Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      AppLocalizations.of(context)!.commentsPlayAll,
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                    const SizedBox(width: 5.0),
-                    SizedBox(
-                      width: 45,
-                      child: TextField(
-                        key: const Key('commentsPlayAllFromTextField'),
-                        controller: _playAllFromController,
-                        style: kDialogTextFieldBoldStyle,
-                        textAlign: TextAlign.center,
-                        keyboardType: TextInputType.number,
-                        inputFormatters: [
-                          FilteringTextInputFormatter.digitsOnly
+                return (loadedAudioComments.length > 1) // if no comments or
+                //      only one comment, don't show the "Play all from" row
+                    ? Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            AppLocalizations.of(context)!.commentsPlayAll,
+                            style: Theme.of(context).textTheme.titleMedium,
+                          ),
+                          const SizedBox(width: 5.0),
+                          SizedBox(
+                            width: 45,
+                            child: TextField(
+                              key: const Key('commentsPlayAllFromTextField'),
+                              controller: _playAllFromController,
+                              style: kDialogTextFieldBoldStyle,
+                              textAlign: TextAlign.center,
+                              keyboardType: TextInputType.number,
+                              inputFormatters: [
+                                FilteringTextInputFormatter.digitsOnly
+                              ],
+                              decoration: getDialogTextFieldInputDecoration(),
+                              focusNode: _playAllFromFocusNode,
+                              onTapOutside: (_) =>
+                                  _focusNodeDialog.requestFocus(),
+                              onSubmitted: (value) {
+                                // TODO: lancer la lecture de tous les commentaires
+                                _focusNodeDialog
+                                    .requestFocus(); // tapping a second time on
+                                //                      Enter closes the dialog
+                              },
+                            ),
+                          ),
+                          IconButton(
+                            key: const Key('play_all_play_pause_button_key'),
+                            iconSize: 45,
+                            onPressed: () async {
+                              if (_isPlayingAll ||
+                                  audioPlayerVMlistenFalse.isPlaying) {
+                                // Pause button: stops the "play all" sequence (if any) and the
+                                // audio, whether it was started by "play all" or by a single
+                                // comment play button.
+                                _stopPlayAll();
+
+                                if (audioPlayerVMlistenFalse.isPlaying) {
+                                  await audioPlayerVMlistenFalse.pause();
+                                }
+
+                                return;
+                              }
+
+                              if (loadedAudioComments.isEmpty) {
+                                return; // no comment to play
+                              }
+
+                              final int startIndex = _getPlayAllFromIndex(
+                                commentsNumber: loadedAudioComments.length,
+                              );
+
+                              await _playAllCommentsFromCommentPosition(
+                                audioPlayerVMlistenFalse:
+                                    audioPlayerVMlistenFalse,
+                                currentAudio: currentAudio,
+                                loadedAudioComments: loadedAudioComments,
+                                startIndex: startIndex,
+                              );
+                            },
+                            style: ButtonStyle(
+                              padding:
+                                  WidgetStateProperty.all<EdgeInsetsGeometry>(
+                                const EdgeInsets.symmetric(
+                                    horizontal: kSmallButtonInsidePadding,
+                                    vertical: 0),
+                              ),
+                              overlayColor: iconButtonTapModification,
+                            ),
+                            icon:
+                                Icon(isPaused ? Icons.pause : Icons.play_arrow),
+                          ),
                         ],
-                        decoration: getDialogTextFieldInputDecoration(),
-                        focusNode: _playAllFromFocusNode,
-                        onTapOutside: (_) => _focusNodeDialog.requestFocus(),
-                        onSubmitted: (value) {
-                          // TODO: lancer la lecture de tous les commentaires
-                          _focusNodeDialog
-                              .requestFocus(); // tapping a second time on
-                          //                      Enter closes the dialog
-                        },
-                      ),
-                    ),
-                    IconButton(
-                      key: const Key('play_all_play_pause_button_key'),
-                      iconSize: 45,
-                      onPressed: () async {
-                        if (_isPlayingAll ||
-                            audioPlayerVMlistenFalse.isPlaying) {
-                          // Pause button: stops the "play all" sequence (if any) and the
-                          // audio, whether it was started by "play all" or by a single
-                          // comment play button.
-                          _stopPlayAll();
-
-                          if (audioPlayerVMlistenFalse.isPlaying) {
-                            await audioPlayerVMlistenFalse.pause();
-                          }
-
-                          return;
-                        }
-
-                        if (loadedAudioComments.isEmpty) {
-                          return; // no comment to play
-                        }
-
-                        final int startIndex = _getPlayAllFromIndex(
-                          commentsNumber: loadedAudioComments.length,
-                        );
-
-                        await _playAllCommentsFromCommentPosition(
-                          audioPlayerVMlistenFalse: audioPlayerVMlistenFalse,
-                          currentAudio: currentAudio,
-                          loadedAudioComments: loadedAudioComments,
-                          startIndex: startIndex,
-                        );
-                      },
-                      style: ButtonStyle(
-                        padding: WidgetStateProperty.all<EdgeInsetsGeometry>(
-                          const EdgeInsets.symmetric(
-                              horizontal: kSmallButtonInsidePadding,
-                              vertical: 0),
-                        ),
-                        overlayColor: iconButtonTapModification,
-                      ),
-                      icon: Icon(isPaused ? Icons.pause : Icons.play_arrow),
-                    ),
-                  ],
-                );
+                      )
+                    : // empty
+                    Container();
               },
             ),
             // Only the comments list is scrollable.

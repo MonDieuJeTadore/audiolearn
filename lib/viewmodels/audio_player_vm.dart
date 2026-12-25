@@ -237,7 +237,7 @@ class AudioPlayerVM extends ChangeNotifier {
 
     _currentAudio!.audioPlayVolume =
         newAudioPlayVolume; // Increase and clamp to max 1.0
-    await _audioPlayer.setVolume(newAudioPlayVolume);
+    await audioPlayerSetVolume(newAudioPlayVolume);
 
     // Enables the modified audio volume icon button appearance
     // to be updated in the audio player view if the volune was
@@ -431,9 +431,7 @@ class AudioPlayerVM extends ChangeNotifier {
       // on the audio slider.
       _wasAudioPlayersStopped = false;
 
-      await _audioPlayer.setVolume(
-        audio.audioPlayVolume,
-      );
+      await audioPlayerSetVolume(audio.audioPlayVolume);
       // end Main version
 
       await modifyAudioPlayerPosition(
@@ -447,6 +445,12 @@ class AudioPlayerVM extends ChangeNotifier {
   Future<void> audioPlayerSetSource(String audioFilePathName) async {
     await _audioPlayer.setSource(DeviceFileSource(audioFilePathName));
   } // on main project
+
+  /// Method defined as public since it is redefined in the mock subclass
+  /// AudioPlayerVMTestVersion which does not access to audioplayers plugin.
+  Future<void> audioPlayerSetVolume(double volume) async {
+    await _audioPlayer.setVolume(volume);
+  }
 
   /// Adjusts the playback start position of the current audio based on the elapsed
   /// time since it was last paused.
@@ -809,7 +813,7 @@ class AudioPlayerVM extends ChangeNotifier {
       print('***** AudioPlayerVM.releaseAudioFileHandle() error: $e');
     }
   }
-  
+
   /// Method called when the user clicks on the audio play icon
   /// of the AudioListItemWidget displayed in the PlaylistDownloadView
   /// or on the audio play icon in the AudioPlayerView or on the play

@@ -901,6 +901,10 @@ class AudioPlayerVM extends ChangeNotifier {
           true;
       _currentAudio!.isPaused = false;
 
+      // This causes the audioPausedDateTime to be updated when the audio is played.
+      // So, the listened on date is correctly updated when the audio starts playing.
+      _currentAudio!.audioPausedDateTime = DateTime.now();
+
       updateAndSaveCurrentAudio();
 
       // Prevent Windows sleep during playback

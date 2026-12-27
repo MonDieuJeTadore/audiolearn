@@ -172,6 +172,12 @@ class AudioPlayerVM extends ChangeNotifier {
   // current audio.
   bool _isCurrentAudioChanging = false;
 
+  // This notifier is used to update the listened on date time
+  // displayed in the audio list items of the playlist download
+  // view when the current audio is played or paused.
+  final ValueNotifier<DateTime?> currentAudioPausedDateTimeNotifier =
+      ValueNotifier<DateTime?>(null);
+
   AudioPlayerVM({
     required SettingsDataService settingsDataService,
     required PlaylistListVM playlistListVM,
@@ -198,9 +204,8 @@ class AudioPlayerVM extends ChangeNotifier {
     currentAudioTitleNotifier.dispose();
     currentAudioPlaySpeedNotifier.dispose();
     currentAudioPlayVolumeNotifier.dispose();
-
-    // **NEW**: Dispose the new notifier
     currentAudioChangedNotifier.dispose();
+    currentAudioPausedDateTimeNotifier.dispose();
 
     super.dispose();
   }
@@ -907,6 +912,9 @@ class AudioPlayerVM extends ChangeNotifier {
 
       updateAndSaveCurrentAudio();
 
+      currentAudioPausedDateTimeNotifier.value =
+          _currentAudio!.audioPausedDateTime;
+
       // Prevent Windows sleep during playback
       WindowsSleepPreventionService.preventSleep();
 
@@ -984,6 +992,11 @@ class AudioPlayerVM extends ChangeNotifier {
     // clicking on it
     currentAudioPlayPauseNotifier.value = false; // false means the play/pause
     //                                              button will be set to play
+
+    // Necessary so that the listened on date time displayed in the
+    // playlist download view is updated after clicking on pause
+    currentAudioPausedDateTimeNotifier.value =
+        _currentAudio?.audioPausedDateTime;
   }
 
   /// This method is useful when the playing comment reach its end and the application

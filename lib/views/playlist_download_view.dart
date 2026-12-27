@@ -405,13 +405,25 @@ class _PlaylistDownloadViewState extends State<PlaylistDownloadView>
             return const SizedBox.shrink();
           }
           final audio = _selectedPlaylistPlayableAudioLst[index];
-          return AudioListItem(
-            settingsDataService: widget.settingsDataService,
-            audio: audio,
-            isAudioCurrent:
-                (currentAudio != null) ? audio == currentAudio : false,
-            warningMessageVM: warningMessageVMlistenFalse,
-            onPageChangedFunction: widget.onPageChangedFunction,
+
+          // Rebuilds only the displayed audio items when the current
+          // audio is played or paused, without rebuilding the list,
+          // which would scroll it to the current audio.
+          return ValueListenableBuilder<DateTime?>(
+            valueListenable: Provider.of<AudioPlayerVM>(
+              context,
+              listen: false,
+            ).currentAudioPausedDateTimeNotifier,
+            builder: (context, _, child) {
+              return AudioListItem(
+                settingsDataService: widget.settingsDataService,
+                audio: audio,
+                isAudioCurrent:
+                    (currentAudio != null) ? audio == currentAudio : false,
+                warningMessageVM: warningMessageVMlistenFalse,
+                onPageChangedFunction: widget.onPageChangedFunction,
+              );
+            },
           );
         },
       ),
@@ -1574,7 +1586,8 @@ class _PlaylistDownloadViewState extends State<PlaylistDownloadView>
           );
 
     final String audiosNumber = AppLocalizations.of(context)!.audiosNumber;
-    final String totalRemainingDuration = AppLocalizations.of(context)!.totalRemainingDuration;
+    final String totalRemainingDuration =
+        AppLocalizations.of(context)!.totalRemainingDuration;
 
     final String dropdownTooltipMessage = (dropdownValue == null)
         ? '$sortFilterDefaultMenuItemNameCorrespondingToLanguage\n$audiosNumber ${playlistListVMlistenFalse.getSelectedPlaylistPlayableAudioNumber()}, $totalRemainingDuration ${playlistListVMlistenFalse.getSelectedPlaylistPlayableAudioLstTotalRemainingDuration()}'

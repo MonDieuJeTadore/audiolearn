@@ -1062,12 +1062,17 @@ class AudioPlayerVM extends ChangeNotifier {
       _commentEndTimer = null;
     }
 
-    // Usefull in order to ensure that in this situation,
+    // Useful in order to ensure that in this situation,
     // the audio position is correctly displayed as ended
-    // in the in the PlaylistDownloadView screen.
-    if (_currentAudio != null &&
+    // in the PlaylistDownloadView screen.
+    //
+    // Must be done only if a comment is playing. Otherwise, clicking on
+    // pause in the last 2 seconds of an audio does not stop the audio
+    // since pause() returns if _wasAudioPlayersStopped is true.
+    if (_commentEndPositionInTenthOfSeconds != -1 &&
+        _currentAudio != null &&
         _currentAudioPosition >=
-            _currentAudioTotalDuration - Duration(seconds: 2)) {
+            _currentAudioTotalDuration - const Duration(seconds: 2)) {
       // The next line solves the bug which caused a comment whose end position
       // was equal to the audio duration to not play till its end but was
       // stopped 2 seconds before its end.
@@ -1076,7 +1081,7 @@ class AudioPlayerVM extends ChangeNotifier {
       _setCurrentAudioToEndPosition();
     }
   }
-
+  
   /// Method called when the user clicks on the '<<' or '>>'
   /// 10 seconds or 1 minute buttons.
   ///

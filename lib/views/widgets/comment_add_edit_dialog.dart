@@ -224,10 +224,12 @@ class _CommentAddEditDialogState extends State<CommentAddEditDialog>
                           key: const Key('playPauseIconButton'),
                           onPressed: () async {
                             if (audioPlayerVMlistenFalse.isPlaying) {
-                              await audioPlayerVMlistenFalse.pause(
-                                resetCommentEndPositionInTenthOfSeconds: false,
-                              );
-
+                              // The user clicked on pause. So, contrary to the
+                              // automatic pause executed when the comment end
+                              // is reached, the audio must be stopped even in
+                              // its last 2 seconds.
+                              await audioPlayerVMlistenFalse.pause();
+                              
                               // Modify the comment end position if the end position is before the current audio position.
                               if (commentVMlistenFalse
                                       .currentCommentEndPosition <

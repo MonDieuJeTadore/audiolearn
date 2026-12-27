@@ -945,13 +945,22 @@ class AudioPlayerVM extends ChangeNotifier {
     bool resetCommentEndPositionInTenthOfSeconds = true,
   }) async {
     // Cancel comment timer when pausing
-    _cancelCommentEndTimer();
+    _cancelCommentEndTimer(
+      letAudioPlayTillItsEnd: !resetCommentEndPositionInTenthOfSeconds,
+    );
 
     if (resetCommentEndPositionInTenthOfSeconds) {
       _commentEndPositionInTenthOfSeconds = -1;
     }
 
-    if (_wasAudioPlayersStopped) {
+    // True if the user clicked on pause while the audio is still playing
+    // till its end after the automatic end of a comment. In this case,
+    // _wasAudioPlayersStopped is already true although the audio player
+    // was not stopped.
+    final bool mustStopPlayingAudio =
+        resetCommentEndPositionInTenthOfSeconds && isPlaying;
+
+    if (_wasAudioPlayersStopped && !mustStopPlayingAudio) {
       // Avoid executing _audioPlayer.stop() several times, which
       // causes an error due to an audioplayers is disposed exception
       // in the integration tests.
@@ -1056,7 +1065,11 @@ class AudioPlayerVM extends ChangeNotifier {
     }
   }
 
-  void _cancelCommentEndTimer() {
+  /// [letAudioPlayTillItsEnd] is true only if the playing comment reached
+  /// its end by itself, and not if the user clicked on a pause button.
+  void _cancelCommentEndTimer({
+    bool letAudioPlayTillItsEnd = false,
+  }) {
     if (_commentEndTimer != null) {
       _commentEndTimer!.cancel();
       _commentEndTimer = null;
@@ -1065,11 +1078,8 @@ class AudioPlayerVM extends ChangeNotifier {
     // Useful in order to ensure that in this situation,
     // the audio position is correctly displayed as ended
     // in the PlaylistDownloadView screen.
-    //
-    // Must be done only if a comment is playing. Otherwise, clicking on
-    // pause in the last 2 seconds of an audio does not stop the audio
-    // since pause() returns if _wasAudioPlayersStopped is true.
-    if (_commentEndPositionInTenthOfSeconds != -1 &&
+    if (letAudioPlayTillItsEnd &&
+        _commentEndPositionInTenthOfSeconds != -1 &&
         _currentAudio != null &&
         _currentAudioPosition >=
             _currentAudioTotalDuration - const Duration(seconds: 2)) {
@@ -1081,7 +1091,7 @@ class AudioPlayerVM extends ChangeNotifier {
       _setCurrentAudioToEndPosition();
     }
   }
-  
+
   /// Method called when the user clicks on the '<<' or '>>'
   /// 10 seconds or 1 minute buttons.
   ///

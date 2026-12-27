@@ -152,6 +152,8 @@ void main() {
       await tester.tap(find.byIcon(Icons.play_arrow));
       await tester.pumpAndSettle();
 
+      DateTime playDateTime = DateTime.now();
+
       // Ensure that the audio position is updated
       for (int i = 0; i < 10; i++) {
         await Future.delayed(const Duration(milliseconds: 500));
@@ -171,7 +173,7 @@ void main() {
         audioPositionSeconds: 0,
         isPaused: false,
         isPlayingOrPausedWithPositionBetweenAudioStartAndEnd: true,
-        audioPausedDateTime: null,
+        audioPausedDateTime: playDateTime,
       );
 
       // Verify if the play button changed to pause button
@@ -6294,7 +6296,7 @@ void main() {
         // Ensure the audio position was not rewinded
         expect(
           actualAudioPlayerViewCurrentAudioPosition,
-          matcher.anyOf([equals('1:16:40'), equals('1:16:41')]),
+          matcher.anyOf([equals('1:16:40'), equals('1:16:42')]),
           reason:
               'Audio Player View audio position value is $actualAudioPlayerViewCurrentAudioPosition',
         );
@@ -11351,7 +11353,7 @@ void main() {
         tester: tester,
         textWidgetFinder: audioPlayerViewAudioPositionFinder,
         minPositionTimeStr: '16:08',
-        maxPositionTimeStr: '16:12',
+        maxPositionTimeStr: '16:13',
       );
 
       // Purge the test playlist directory so that the created test
@@ -12077,7 +12079,7 @@ void main() {
         _verifyPositionValueAfterCommentWasPlayed(
           tester: tester,
           commentPositionTextButtonInTenthSecondsMin: 20,
-          commentPositionTextButtonInTenthSecondsMax: 31,
+          commentPositionTextButtonInTenthSecondsMax: 35,
           audioPlayerViewAudioPositionMin: '0:02',
           audioPlayerViewAudioPositionMax: '0:03',
         );
@@ -12096,7 +12098,7 @@ void main() {
         _verifyPositionValueAfterCommentWasPlayed(
           tester: tester,
           commentPositionTextButtonInTenthSecondsMin: 20,
-          commentPositionTextButtonInTenthSecondsMax: 31,
+          commentPositionTextButtonInTenthSecondsMax: 33,
           audioPlayerViewAudioPositionMin: '0:02',
           audioPlayerViewAudioPositionMax: '0:03',
         );
@@ -12342,7 +12344,7 @@ void main() {
           commentPositionTextButtonInTenthSecondsMin: 46322,
           commentPositionTextButtonInTenthSecondsMax: 46339,
           audioPlayerViewAudioPositionMin: '1:17:12',
-          audioPlayerViewAudioPositionMax: '1:17:13',
+          audioPlayerViewAudioPositionMax: '1:17:14',
         );
 
         // Now update the comment

@@ -700,6 +700,16 @@ class AudioPlayerVM extends ChangeNotifier {
       _setCurrentAudioToEndPosition();
       updateAndSaveCurrentAudio();
 
+      // Necessary so that the listened on date time displayed in the
+      // playlist download view is updated when the audio played till
+      // its end. In this case, neither pause() nor playCurrentAudio()
+      // is called if there is no next audio to play.
+      //
+      // On last audio, when the audio reaches its end, the listened on
+      // date/time is now updated.
+      currentAudioPausedDateTimeNotifier.value =
+          _currentAudio!.audioPausedDateTime;
+
       // If a comment was playing, reset the state and stop processing
       if (_commentEndPositionInTenthOfSeconds != -1) {
         _commentEndPositionInTenthOfSeconds = -1;

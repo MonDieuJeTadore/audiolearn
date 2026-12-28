@@ -8,6 +8,7 @@ import '../models/playlist.dart';
 import '../models/comment.dart';
 import '../models/picture.dart';
 import '../models/sort_filter_parameters.dart';
+import '../models/play_all_from_number.dart';
 import '../utils/dir_util.dart';
 import 'settings_data_service.dart';
 
@@ -96,6 +97,7 @@ class JsonDataService {
     Picture: (jsonDataMap) => Picture.fromJson(jsonDataMap),
     MultiAudioComments: (jsonDataMap) =>
         MultiAudioComments.fromJson(jsonDataMap),
+    PlayAllFromNumber: (jsonDataMap) => PlayAllFromNumber.fromJson(jsonDataMap),
   };
 
   // typedef ToJsonFunction<T> = Map<String, dynamic> Function(T model);
@@ -108,6 +110,7 @@ class JsonDataService {
     Comment: (model) => model.toJson(),
     Picture: (model) => model.toJson(),
     MultiAudioComments: (model) => model.toJson(),
+    PlayAllFromNumber: (model) => model.toJson(),
   };
 
   static void saveToFile({

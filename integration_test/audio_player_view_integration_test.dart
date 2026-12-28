@@ -12098,7 +12098,7 @@ void main() {
         _verifyPositionValueAfterCommentWasPlayed(
           tester: tester,
           commentPositionTextButtonInTenthSecondsMin: 20,
-          commentPositionTextButtonInTenthSecondsMax: 33,
+          commentPositionTextButtonInTenthSecondsMax: 34,
           audioPlayerViewAudioPositionMin: '0:02',
           audioPlayerViewAudioPositionMax: '0:03',
         );

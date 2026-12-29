@@ -1175,7 +1175,7 @@ class _CommentListAddDialogContentState
                 // comment title Text
                 child: Text(
                   key: const Key('commentTitleKey'),
-                  "$commentNumber comment.title",
+                  "$commentNumber ${comment.title}",
                   style: commentTitleTextStyle,
                 ),
               ),

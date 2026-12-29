@@ -4,7 +4,7 @@ import 'package:intl/intl.dart';
 const String kApplicationName = "AudioLearn";
 const String kApplicationNameForAboutView =
     "Audio Learn"; // Enables better readability
-const String kApplicationVersion = "3.6.91";
+const String kApplicationVersion = "3.6.93";
 
 enum PopupMenuButtonType {
   openSortFilterAudioDialog,
@@ -72,6 +72,7 @@ const String kCommentDirName = 'comments';
 const String kPictureDirName = 'pictures';
 const String kSavedPlaylistsDirName = 'saved';
 const String kPictureAudioMapFileName = 'pictureAudioMap.json';
+const String kPlayAllFromNumberFileSuffix = '.playAllFrom.json';
 
 const int kWindowsSystemVolume = 55;
 
@@ -92,6 +93,7 @@ const double kSmallestButtonWidth = 35.0; // 40.0; fails the app on S20 !
 const double kSmallIconButtonWidth = 30.0;
 const double kNormalButtonHeight = 25.0;
 const double kSmallButtonInsidePadding = 3.0;
+const double kPlayAllRowButtonSize = 51.0;
 const double kDefaultMargin = 5.0;
 const double kRoundedButtonBorderRadius = 11.0;
 const Color kDarkAndLightEnabledIconColor =

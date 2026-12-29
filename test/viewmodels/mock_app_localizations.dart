@@ -3492,4 +3492,7 @@ class MockAppLocalizations extends AppLocalizations {
 
   @override
   String get commentsPlayAll => "Play all";
+
+  @override
+  String get savePlayAllFromNumberTooltip => "Save the Play all from number";
 }

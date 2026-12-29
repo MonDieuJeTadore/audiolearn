@@ -1839,5 +1839,6 @@
   "totalRemainingDuration": "durée restante totale",
   "backButtonTooltip": "Retour",
   "uniquePlaylistIsRestoredLabel": "Restoration des MP3's\nd'une playlist unique",
-  "commentsPlayAll": "Jouer tout depuis"
+  "commentsPlayAll": "Jouer tout depuis",
+  "savePlayAllFromNumberTooltip": "Sauver le numéro actuel défini dans \"Jouer tout depuis\". Ce numéro sera restauré lors de la réouverture de cet écran."
 }

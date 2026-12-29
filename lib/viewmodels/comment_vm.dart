@@ -7,6 +7,7 @@ import 'package:path/path.dart' as path;
 
 import '../models/audio.dart';
 import '../models/comment.dart';
+import '../models/play_all_from_number.dart';
 import '../models/playlist.dart';
 import '../services/json_data_service.dart';
 import '../utils/date_time_util.dart';
@@ -345,7 +346,7 @@ class CommentVM extends ChangeNotifier {
               updatedComment.soundReductionPosition;
           existingComment.soundReductionDuration =
               updatedComment.soundReductionDuration;
-              existingComment.volume = updatedComment.volume;
+          existingComment.volume = updatedComment.volume;
           existingComment.deleted = updatedComment.deleted;
           existingComment.lastUpdateDateTime =
               updatedComment.lastUpdateDateTime;
@@ -430,6 +431,41 @@ class CommentVM extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Returns the path name of the file containing the "play all from"
+  /// number of the passed audio, e.g. comments/one.playAllFrom.json.
+  static String _buildPlayAllFromNumberFilePathName({
+    required Audio audio,
+  }) {
+    return buildCommentFilePathName(
+      playlistDownloadPath: audio.enclosingPlaylist!.downloadPath,
+      audioFileName: audio.audioFileName,
+    ).replaceFirst(RegExp(r'\.json$'), kPlayAllFromNumberFileSuffix);
+  }
+
+  void savePlayAllFromNumber({
+    required int playAllFromNumber,
+    required Audio commentedAudio,
+  }) {
+    JsonDataService.saveToFile(
+      model: PlayAllFromNumber(playAllFromNumber: playAllFromNumber),
+      path: _buildPlayAllFromNumberFilePathName(audio: commentedAudio),
+    );
+
+    notifyListeners();
+  }
+
+  PlayAllFromNumber? loadPlayAllFromNumber({
+    required Audio commentedAudio,
+  }) {
+    // loadFromFile() returns null if the file does not exist
+    return JsonDataService.loadFromFile(
+      jsonPathFileName:
+          _buildPlayAllFromNumberFilePathName(audio: commentedAudio),
+      type: PlayAllFromNumber,
+      isTest: _isTest,
+    );
+  }
+
   /// If the passed audio has a comment file, it is moved to the target playlist
   /// and true is returned. If the audio has no comment file, false is returned.
   bool moveAudioCommentFileToTargetPlaylist({
@@ -512,7 +548,8 @@ class CommentVM extends ChangeNotifier {
     );
 
     for (String commentFileName in commentFileNamesLst) {
-      if (commentFileName.endsWith('.multi.json')) {
+      if (commentFileName.endsWith('.multi.json') ||
+          commentFileName.endsWith(kPlayAllFromNumberFileSuffix)) {
         continue;
       }
 
@@ -537,10 +574,17 @@ class CommentVM extends ChangeNotifier {
     String playlistCommentPath =
         "${playlist.downloadPath}${path.separator}$kCommentDirName";
 
-    return DirUtil.countFilesInDir(
+    final int jsonFilesNumber = DirUtil.countFilesInDir(
       directoryPath: playlistCommentPath,
       fileExtension: 'json',
     );
+
+    final int playAllFromNumberJsonFilesNumber = DirUtil.countFilesInDir(
+      directoryPath: playlistCommentPath,
+      fileExtension: kPlayAllFromNumberFileSuffix,
+    );
+
+    return jsonFilesNumber - playAllFromNumberJsonFilesNumber;
   }
 
   int getPlaylistAudioCommentNumber({

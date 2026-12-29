@@ -3343,4 +3343,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commentsPlayAll => 'Play all from';
+
+  @override
+  String get savePlayAllFromNumberTooltip =>
+      'Save the current number defined in \"Play all from\". This number will be restored when this screen is reopened.';
 }

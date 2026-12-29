@@ -1405,5 +1405,6 @@
   "totalRemainingDuration": "total remaining duration",
   "backButtonTooltip": "Back",
   "uniquePlaylistIsRestoredLabel": "Unique playlist MP3's\nare restored",
-  "commentsPlayAll": "Play all from"
+  "commentsPlayAll": "Play all from",
+  "savePlayAllFromNumberTooltip": "Save the current number defined in \"Play all from\". This number will be restored when this screen is reopened."
 }

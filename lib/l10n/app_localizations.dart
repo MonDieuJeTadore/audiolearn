@@ -5354,6 +5354,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Play all from'**
   String get commentsPlayAll;
+
+  /// No description provided for @savePlayAllFromNumberTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the current number defined in \"Play all from\". This number will be restored when this screen is reopened.'**
+  String get savePlayAllFromNumberTooltip;
 }
 
 class _AppLocalizationsDelegate

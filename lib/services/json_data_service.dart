@@ -191,15 +191,18 @@ class JsonDataService {
     if (data is List) {
       throw Exception(
           "encodeJson() does not support encoding list's. Use encodeJsonList() instead.");
-    } else {
-      final type = data.runtimeType;
-      final toJsonFunction = _toJsonFunctionsMap[type];
-      if (toJsonFunction != null) {
-        return jsonEncode(toJsonFunction(data));
-      }
     }
 
-    return '';
+    final type = data.runtimeType;
+    final toJsonFunction = _toJsonFunctionsMap[type];
+
+    if (toJsonFunction == null) {
+      throw ClassNotSupportedByToJsonDataServiceException(
+        className: type.toString(),
+      );
+    }
+
+    return jsonEncode(toJsonFunction(data));
   }
 
   static dynamic decodeJson(

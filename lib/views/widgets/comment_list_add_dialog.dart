@@ -507,8 +507,6 @@ class _CommentListAddDialogContentState
     // Set up position monitoring when the widget is created
     _setupPositionMonitoring();
 
-    _playAllFromController.text = '1';
-
     // Selects the whole number each time the field gets the focus, so
     // that typing a new number replaces the existing one.
     _playAllFromFocusNode.addListener(_selectAllPlayAllFromText);
@@ -631,6 +629,17 @@ class _CommentListAddDialogContentState
     );
     final bool isDarkTheme = themeProviderVM.currentTheme == AppTheme.dark;
     final Audio currentAudio = widget.currentAudio;
+
+    if (_playAllFromController.text.isEmpty) {
+      _playAllFromController.text = String.fromCharCodes(
+        commentVMlistenTrue
+                .loadPlayAllFromNumber(commentedAudio: currentAudio)
+                ?.playAllFromNumber
+                .toString()
+                .codeUnits ??
+            '1'.codeUnits,
+      );
+    }
 
     if (_isMinimized) {
       return Stack(
@@ -772,7 +781,7 @@ class _CommentListAddDialogContentState
                   audioPlayerVMlistenFalse.currentAudioPlayPauseNotifier,
               builder: (context, isPaused, child) {
                 return (loadedAudioComments.length > 1) // if no comments or
-                //      only one comment, don't show the "Play all from" row
+                    //      only one comment, don't show the "Play all from" row
                     ? Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
@@ -839,6 +848,9 @@ class _CommentListAddDialogContentState
                               );
                             },
                             style: ButtonStyle(
+                              fixedSize: WidgetStateProperty.all<Size>(
+                                const Size.square(kPlayAllRowButtonSize),
+                              ),
                               padding:
                                   WidgetStateProperty.all<EdgeInsetsGeometry>(
                                 const EdgeInsets.symmetric(
@@ -849,6 +861,37 @@ class _CommentListAddDialogContentState
                             ),
                             icon:
                                 Icon(isPaused ? Icons.pause : Icons.play_arrow),
+                          ),
+                          Tooltip(
+                            message: AppLocalizations.of(context)!
+                                .savePlayAllFromNumberTooltip,
+                            child: IconButton(
+                              key: const Key('save_button_key'),
+                              iconSize: 27,
+                              onPressed: () async {
+                                final int enteredNumberToSave = int.tryParse(
+                                        _playAllFromController.text.trim()) ??
+                                    1;
+                            
+                                commentVMlistenTrue.savePlayAllFromNumber(
+                                  playAllFromNumber: enteredNumberToSave,
+                                  commentedAudio: currentAudio,
+                                );
+                              },
+                              style: ButtonStyle(
+                                fixedSize: WidgetStateProperty.all<Size>(
+                                  const Size.square(kPlayAllRowButtonSize),
+                                ),
+                                padding:
+                                    WidgetStateProperty.all<EdgeInsetsGeometry>(
+                                  const EdgeInsets.symmetric(
+                                      horizontal: kSmallButtonInsidePadding,
+                                      vertical: 0),
+                                ),
+                                overlayColor: iconButtonTapModification,
+                              ),
+                              icon: const Icon(Icons.save),
+                            ),
                           ),
                         ],
                       )
@@ -1127,7 +1170,7 @@ class _CommentListAddDialogContentState
                 // comment title Text
                 child: Text(
                   key: const Key('commentTitleKey'),
-                  comment.title,
+                  "$commentNumber comment.title",
                   style: commentTitleTextStyle,
                 ),
               ),

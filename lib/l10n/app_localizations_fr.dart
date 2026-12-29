@@ -3381,4 +3381,8 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get commentsPlayAll => 'Jouer tout depuis';
+
+  @override
+  String get savePlayAllFromNumberTooltip =>
+      'Sauver le numéro actuel défini dans \"Jouer tout depuis\". Ce numéro sera restauré lors de la réouverture de cet écran.';
 }

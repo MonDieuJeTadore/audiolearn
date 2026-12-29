@@ -794,7 +794,7 @@ class _CommentListAddDialogContentState
                               ),
                             ),
                           ),
-                          const SizedBox(width: 3.0),
+                          const SizedBox(width: 8.0),
                           SizedBox(
                             width: 45,
                             child: TextField(

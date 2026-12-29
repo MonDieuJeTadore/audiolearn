@@ -1071,6 +1071,7 @@ class _CommentListAddDialogContentState
     // List of widgets corresponding to the audio comments
     List<Widget> widgetsLst = [];
     int commentNumber = 1;
+    int commentsNumber = commentsLst.length;
 
     for (Comment comment in commentsLst) {
       // Adding the calculated lines number occupied by the comment
@@ -1113,6 +1114,7 @@ class _CommentListAddDialogContentState
                   commentTitleTextStyle: commentTitleTextStyle,
                   isDarkTheme: isDarkTheme,
                   commentNumber: commentNumber,
+                  commentsNumber: commentsNumber,
                 ),
               ),
               if (comment.content.isNotEmpty)
@@ -1162,6 +1164,8 @@ class _CommentListAddDialogContentState
     required TextStyle commentTitleTextStyle,
     required bool isDarkTheme,
     required int commentNumber,
+    required int
+        commentsNumber, // Total number of comments for the current audio
   }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.end,
@@ -1175,7 +1179,10 @@ class _CommentListAddDialogContentState
                 // comment title Text
                 child: Text(
                   key: const Key('commentTitleKey'),
-                  "$commentNumber ${comment.title}",
+                  (commentsNumber > 1)
+                      ? "$commentNumber ${comment.title}"
+                      : comment.title, // if only 1 comment exist, no number
+                      //                  is added to its title
                   style: commentTitleTextStyle,
                 ),
               ),

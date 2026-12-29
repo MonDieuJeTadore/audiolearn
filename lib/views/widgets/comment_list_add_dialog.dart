@@ -785,11 +785,16 @@ class _CommentListAddDialogContentState
                     ? Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text(
-                            AppLocalizations.of(context)!.commentsPlayAll,
-                            style: Theme.of(context).textTheme.titleMedium,
+                          Flexible(
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                AppLocalizations.of(context)!.commentsPlayAll,
+                                style: Theme.of(context).textTheme.titleMedium,
+                              ),
+                            ),
                           ),
-                          const SizedBox(width: 5.0),
+                          const SizedBox(width: 3.0),
                           SizedBox(
                             width: 45,
                             child: TextField(
@@ -872,7 +877,7 @@ class _CommentListAddDialogContentState
                                 final int enteredNumberToSave = int.tryParse(
                                         _playAllFromController.text.trim()) ??
                                     1;
-                            
+
                                 commentVMlistenTrue.savePlayAllFromNumber(
                                   playAllFromNumber: enteredNumberToSave,
                                   commentedAudio: currentAudio,

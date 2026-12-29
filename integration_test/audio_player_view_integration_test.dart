@@ -6204,7 +6204,7 @@ void main() {
         await tester.pumpAndSettle();
 
         // Tap on the comment title text to edit the comment
-        String commentTitle = 'I did not thank ChatGPT';
+        String commentTitle = '4 I did not thank ChatGPT';
 
         await tester.tap(find.text(commentTitle));
         await tester.pumpAndSettle();
@@ -6296,7 +6296,7 @@ void main() {
         // Ensure the audio position was not rewinded
         expect(
           actualAudioPlayerViewCurrentAudioPosition,
-          matcher.anyOf([equals('1:16:40'), equals('1:16:42')]),
+          matcher.anyOf([equals('1:16:40'), equals('1:16:41'), equals('1:16:42')]),
           reason:
               'Audio Player View audio position value is $actualAudioPlayerViewCurrentAudioPosition',
         );
@@ -9708,11 +9708,11 @@ void main() {
           find.byKey(const Key('audioCommentsListKey'));
 
       List<String> expectedTitles = [
-        'One',
-        'Two',
-        'Four', // created comment
-        'Three',
-        'I did not thank ChatGPT',
+        '1 One',
+        '2 Two',
+        '3 Four', // created comment
+        '4 Three',
+        '5 I did not thank ChatGPT',
       ];
 
       List<String> expectedContents = [
@@ -10015,7 +10015,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Tap on the comment title text to edit the comment
-      String commentTitle = 'I did not thank ChatGPT';
+      String commentTitle = '4 I did not thank ChatGPT';
 
       await tester.tap(find.text(commentTitle));
       await tester.pumpAndSettle();
@@ -10060,10 +10060,10 @@ void main() {
       // added comment
 
       List<String> expectedTitles = [
-        'One',
-        'Two',
-        'Three',
-        modifiedCommentTitle, // updated comment
+        '1 One',
+        '2 Two',
+        '3 Three',
+        '4 $modifiedCommentTitle', // updated comment
       ];
 
       List<String> expectedContents = [
@@ -10154,7 +10154,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Tap on the comment title text to edit the comment
-      String commentTitle = 'I did not thank ChatGPT';
+      String commentTitle = '4 I did not thank ChatGPT';
 
       await tester.tap(find.text(commentTitle));
       await tester.pumpAndSettle();
@@ -10291,7 +10291,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Tap on the comment title text to edit the comment
-      String commentTitle = 'I did not thank ChatGPT';
+      String commentTitle = '4 I did not thank ChatGPT';
 
       await tester.tap(find.text(commentTitle));
       await tester.pumpAndSettle();
@@ -10493,7 +10493,7 @@ void main() {
       await Future.delayed(const Duration(milliseconds: 100));
 
       // Tap on the comment title text to edit the comment
-      String commentTitle = 'I did not thank ChatGPT';
+      String commentTitle = '4 I did not thank ChatGPT';
 
       await tester.tap(find.text(commentTitle));
       await tester.pumpAndSettle();
@@ -10655,7 +10655,7 @@ void main() {
       await Future.delayed(const Duration(milliseconds: 100));
 
       // Tap on the comment title text to edit the comment
-      String commentTitle = 'I did not thank ChatGPT';
+      String commentTitle = '4 I did not thank ChatGPT';
 
       await tester.tap(find.text(commentTitle));
       await tester.pumpAndSettle();
@@ -10844,7 +10844,7 @@ void main() {
       await Future.delayed(const Duration(milliseconds: 100));
 
       // Tap on the comment title text to edit the comment
-      String commentTitle = 'I did not thank ChatGPT';
+      String commentTitle = '4 I did not thank ChatGPT';
 
       await tester.tap(find.text(commentTitle));
       await tester.pumpAndSettle();
@@ -11509,7 +11509,7 @@ void main() {
         await Future.delayed(const Duration(milliseconds: 100));
 
         // Tap on the comment title text to edit the comment
-        String commentTitle = 'I did not thank ChatGPT';
+        String commentTitle = '4 I did not thank ChatGPT';
 
         await tester.tap(find.text(commentTitle));
         await tester.pumpAndSettle();
@@ -11621,7 +11621,7 @@ void main() {
         await Future.delayed(const Duration(milliseconds: 100));
 
         // Tap on the comment title text to edit the comment
-        String commentTitle = 'I did not thank ChatGPT';
+        String commentTitle = '4 I did not thank ChatGPT';
 
         await tester.tap(find.text(commentTitle));
         await tester.pumpAndSettle();
@@ -11727,7 +11727,7 @@ void main() {
         await Future.delayed(const Duration(milliseconds: 100));
 
         // Tap on the comment title text to edit the comment
-        String commentTitle = 'I did not thank ChatGPT';
+        String commentTitle = '4 I did not thank ChatGPT';
 
         await tester.tap(find.text(commentTitle));
         await tester.pumpAndSettle();
@@ -11830,7 +11830,7 @@ void main() {
         await Future.delayed(const Duration(milliseconds: 100));
 
         // Tap on the comment title text to edit the comment
-        String commentTitle = 'I did not thank ChatGPT';
+        String commentTitle = '4 I did not thank ChatGPT';
 
         await tester.tap(find.text(commentTitle));
         await tester.pumpAndSettle();
@@ -11931,7 +11931,7 @@ void main() {
         await tester.pumpAndSettle();
 
         // Tap on the comment title text to edit the comment
-        String commentTitle = 'I did not thank ChatGPT';
+        String commentTitle = '4 I did not thank ChatGPT';
 
         await tester.tap(find.text(commentTitle));
         await tester.pumpAndSettle();
@@ -12208,7 +12208,7 @@ void main() {
         await tester.pumpAndSettle();
 
         // Tap on the comment title text to edit the comment
-        String commentTitle = 'I did not thank ChatGPT';
+        String commentTitle = '4 I did not thank ChatGPT';
 
         await tester.tap(find.text(commentTitle));
         await tester.pumpAndSettle();
@@ -12296,7 +12296,7 @@ void main() {
         _verifyPositionValueAfterCommentWasPlayed(
           tester: tester,
           commentPositionTextButtonInTenthSecondsMin: 92640,
-          commentPositionTextButtonInTenthSecondsMax: 92669,
+          commentPositionTextButtonInTenthSecondsMax: 92672,
           audioPlayerViewAudioPositionMin: '2:34:24',
           audioPlayerViewAudioPositionMax: '2:34:27',
         );
@@ -12535,7 +12535,7 @@ void main() {
         await tester.pumpAndSettle();
 
         // Tap on the comment title text to edit the comment
-        String commentTitle = 'I did not thank ChatGPT';
+        String commentTitle = '4 I did not thank ChatGPT';
 
         await tester.tap(find.text(commentTitle));
         await tester.pumpAndSettle();

@@ -28211,9 +28211,9 @@ void main() {
           find.byKey(const Key('audioCommentsListKey'));
 
       List<String> expectedTitles = [
-        'New comment',
-        '7ème leçon: rempli ton coeur de gratitude pour éteindre la colère',
-        'Till end', // created comment
+        '1 New comment',
+        '2 7ème leçon: rempli ton coeur de gratitude pour éteindre la colère',
+        '3 Till end', // created comment
       ];
 
       List<String> expectedContents = [
@@ -29444,8 +29444,8 @@ void main() {
         );
 
         expectedTitles = [
-          'Paroles',
-          'Paroles',
+          '1 Paroles',
+          '2 Paroles',
         ];
 
         expectedContents = [
@@ -30147,8 +30147,8 @@ void main() {
         );
 
         expectedTitles = [
-          'Paroles',
-          'Paroles',
+          '1 Paroles',
+          '2 Paroles',
         ];
 
         expectedContents = [
@@ -30882,14 +30882,14 @@ void main() {
         // Verify the text was entered
         expect(find.text(enteredFileNameNoExt), findsOneWidget);
 
+        DateTime dateTimeNow = DateTime.now();
+
         // Tap on the 'Create MP3' button
         Finder saveMP3FileButton =
             find.byKey(const Key('create_mp3_button_key'));
         await tester.tap(saveMP3FileButton);
         await Future.delayed(const Duration(seconds: 2));
         await tester.pumpAndSettle();
-
-        DateTime dateTimeNow = DateTime.now();
 
         await IntegrationTestUtil.verifyAndCloseWarningDialog(
           tester: tester,
@@ -31217,8 +31217,8 @@ void main() {
         );
 
         expectedTitles = [
-          'Text',
-          'Text',
+          '1 Text',
+          '2 Text',
         ];
 
         expectedContents = [
@@ -31598,14 +31598,14 @@ void main() {
         // Verify the text was entered
         expect(find.text(enteredFileNameNoExt), findsOneWidget);
 
+        DateTime dateTimeNow = DateTime.now();
+
         // Tap on the 'Create MP3' button
         Finder saveMP3FileButton =
             find.byKey(const Key('create_mp3_button_key'));
         await tester.tap(saveMP3FileButton);
         await Future.delayed(const Duration(seconds: 2));
         await tester.pumpAndSettle();
-
-        DateTime dateTimeNow = DateTime.now();
 
         await IntegrationTestUtil.verifyAndCloseWarningDialog(
           tester: tester,
@@ -31908,8 +31908,8 @@ void main() {
         );
 
         expectedTitles = [
-          'Text',
-          'Text',
+          '1 Text',
+          '2 Text',
         ];
 
         expectedContents = [

@@ -330,11 +330,9 @@ class Audio {
   bool wasFullyListened() {
     return (audioDuration == Duration.zero)
         ? false
-        : (audioPositionSeconds >=
-            // Makes impossible to click twice on the go to end button in the
-            // audio player screen.
-            // durationImpactedByPlaySpeed().inSeconds - kFullyListenedBufferSeconds);
-            audioDuration.inSeconds - kFullyListenedBufferSeconds);
+        : (Duration(seconds: audioPositionSeconds) >=
+            audioDuration -
+                const Duration(seconds: kFullyListenedBufferSeconds));
   }
 
   bool isPartiallyListened() {

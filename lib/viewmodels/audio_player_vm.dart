@@ -1188,8 +1188,11 @@ class AudioPlayerVM extends ChangeNotifier {
   void _modifyCurrentAudioPlayingOrPausedWithPositionBetweenAudioStartAndEnd({
     required Duration newAudioPosition,
   }) {
+    // The position is compared in whole seconds since it is stored this
+    // way in Audio.audioPositionSeconds. This guarantees that the play
+    // icon color is coherent with Audio.wasFullyListened().
     if (newAudioPosition > Duration.zero &&
-        newAudioPosition <
+        Duration(seconds: newAudioPosition.inSeconds) <
             (_currentAudio!.audioDuration -
                 Duration(seconds: kFullyListenedBufferSeconds))) {
       _currentAudio!.isPlayingOrPausedWithPositionBetweenAudioStartAndEnd =

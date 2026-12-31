@@ -501,6 +501,9 @@ class _CommentListAddDialogContentState
   // that an older sequence still waiting in its loop stops by itself.
   int _playAllSessionId = 0;
 
+  // Stored since the context can not be used in dispose()
+  AudioPlayerVM? _audioPlayerVM;
+
   @override
   void initState() {
     super.initState();
@@ -518,6 +521,13 @@ class _CommentListAddDialogContentState
     });
   }
 
+  /// Stops the current "play all" sequence, if any.
+  void _stopPlayAll() {
+    _isPlayingAll = false;
+    _playAllSessionId++;
+    _audioPlayerVM?.endCommentSequence();
+  }
+
   void _selectAllPlayAllFromText() {
     if (_playAllFromFocusNode.hasFocus) {
       _playAllFromController.selection = TextSelection(
@@ -530,15 +540,24 @@ class _CommentListAddDialogContentState
   @override
   void didUpdateWidget(_CommentListAddDialogContent oldWidget) {
     super.didUpdateWidget(oldWidget);
-    // **NEW**: Reset playing comment when audio changes
+
     if (oldWidget.currentAudio != widget.currentAudio) {
+      _stopPlayAll(); // the running sequence belongs to the old audio
       _playingComment = null;
-      _setupPositionMonitoring(); // Re-setup monitoring for new audio
+
+      // Emptying the field causes build() to reload the "play all from"
+      // number saved for the new audio.
+      _playAllFromController.clear();
+
+      // Avoids registering the listener twice
+      _positionNotifier?.removeListener(_checkCommentEndPosition);
+      _setupPositionMonitoring();
     }
   }
 
   void _setupPositionMonitoring() {
     final audioPlayerVM = Provider.of<AudioPlayerVM>(context, listen: false);
+    _audioPlayerVM = audioPlayerVM;
 
     // Store a reference to the position notifier
     _positionNotifier = audioPlayerVM.currentAudioPositionNotifier;
@@ -578,16 +597,14 @@ class _CommentListAddDialogContentState
             currentAudioPosition >=
                 currentAudio.audioDuration -
                     const Duration(milliseconds: 1400))) {
-      // You can not await here, but you can trigger an
-      // action which will not block the widget tree rendering.
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        audioPlayerVMlistenFalse.pause(
-          resetCommentEndPositionInTenthOfSeconds:
-              false, // if the comment end position whose end position
-          //            equals the audio duration is reached, the
-          //            next audio does not start playing.
-        );
-      });
+      // Must not be called in addPostFrameCallback(): on Android, no
+      // frame is drawn when the screen is turned off, so the callback
+      // would not be executed and the comment would not be stopped.
+      unawaited(audioPlayerVMlistenFalse.pause(
+        resetCommentEndPositionInTenthOfSeconds:
+            false, // if the comment end position equals the audio
+        //            duration, the next audio does not start playing.
+      ));
     }
   }
 
@@ -1182,7 +1199,7 @@ class _CommentListAddDialogContentState
                   (commentsNumber > 1)
                       ? "$commentNumber ${comment.title}"
                       : comment.title, // if only 1 comment exist, no number
-                      //                  is added to its title
+                  //                  is added to its title
                   style: commentTitleTextStyle,
                 ),
               ),
@@ -1553,10 +1570,10 @@ class _CommentListAddDialogContentState
 
     await audioPlayerVMlistenFalse.playCurrentAudio(
       rewindAudioPositionBasedOnPauseDuration: false,
+      // Raw audio position: the play speed is taken into account
+      // in AudioPlayerVM._startCommentEndTimer().
       commentEndPositionInTenthOfSeconds:
-          (comment.commentEndPositionInTenthOfSeconds /
-                  currentAudio.audioPlaySpeed)
-              .round(),
+          comment.commentEndPositionInTenthOfSeconds,
     );
   }
 
@@ -1568,6 +1585,7 @@ class _CommentListAddDialogContentState
   }) async {
     final int sessionId = ++_playAllSessionId;
     _isPlayingAll = true;
+    audioPlayerVMlistenFalse.startCommentSequence();
 
     for (int i = startIndex; i < loadedAudioComments.length; i++) {
       if (!mounted || !_isPlayingAll || sessionId != _playAllSessionId) {
@@ -1594,6 +1612,7 @@ class _CommentListAddDialogContentState
 
     if (sessionId == _playAllSessionId) {
       _isPlayingAll = false;
+      audioPlayerVMlistenFalse.endCommentSequence();
     }
   }
 
@@ -1617,12 +1636,6 @@ class _CommentListAddDialogContentState
     notifier.addListener(listener);
 
     return completer.future;
-  }
-
-  /// Stops the current "play all" sequence, if any.
-  void _stopPlayAll() {
-    _isPlayingAll = false;
-    _playAllSessionId++;
   }
 
   void _scrollToCurrentAudioItem() {

@@ -178,6 +178,11 @@ class AudioPlayerVM extends ChangeNotifier {
   final ValueNotifier<DateTime?> currentAudioPausedDateTimeNotifier =
       ValueNotifier<DateTime?>(null);
 
+  // True while several comments are played one after the other. Avoids
+  // stopping the Android foreground service between two comments, since
+  // restarting it may be refused when the screen is turned off.
+  bool _isCommentSequencePlaying = false;
+
   AudioPlayerVM({
     required SettingsDataService settingsDataService,
     required PlaylistListVM playlistListVM,
@@ -968,8 +973,10 @@ class AudioPlayerVM extends ChangeNotifier {
     }
 
     _wasAudioPlayersStopped = true;
-    AndroidBatteryOptimizationService.stopForegroundService();
-
+    
+    if (!_isCommentSequencePlaying) {
+      AndroidBatteryOptimizationService.stopForegroundService();
+    }
     // Restore normal sleep behavior when paused
     WindowsSleepPreventionService.allowSleep();
 
@@ -1629,4 +1636,20 @@ class AudioPlayerVM extends ChangeNotifier {
   bool isRedoListEmpty() {
     return _redoList.isEmpty;
   }
+
+  void startCommentSequence() {
+    _isCommentSequencePlaying = true;
+  }
+
+  void endCommentSequence() {
+    if (!_isCommentSequencePlaying) {
+      return;
+    }
+
+    _isCommentSequencePlaying = false;
+
+    if (!isPlaying) {
+      AndroidBatteryOptimizationService.stopForegroundService();
+    }
+  }  
 }

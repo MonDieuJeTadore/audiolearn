@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:audiolearn/services/logging_service.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'dart:io';
 import 'package:audioplayers/audioplayers.dart';
 

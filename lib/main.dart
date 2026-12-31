@@ -4,7 +4,7 @@ import 'package:audiolearn/viewmodels/audio_extractor_vm.dart';
 import 'package:audiolearn/viewmodels/comment_vm.dart';
 import 'package:audiolearn/viewmodels/date_format_vm.dart';
 import 'package:audiolearn/viewmodels/extract_mp3_audio_player_vm.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'l10n/app_localizations.dart';
 import 'package:window_size/window_size.dart';

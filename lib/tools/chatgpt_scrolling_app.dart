@@ -1,6 +1,6 @@
 import 'dart:io';
 import 'dart:math';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:window_size/window_size.dart';
 
 // https://chatgpt.com/share/67304f80-ce4c-8004-85d2-4d090d195a31

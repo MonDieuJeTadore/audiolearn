@@ -1,6 +1,6 @@
 // lib/views/help_sections_screen.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../viewmodels/help_guide_viewmodel.dart';
 import '../../models/help_section.dart';

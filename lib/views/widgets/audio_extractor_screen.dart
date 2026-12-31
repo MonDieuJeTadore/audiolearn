@@ -9,7 +9,7 @@ import 'package:audiolearn/viewmodels/audio_extractor_vm.dart';
 import 'package:audiolearn/viewmodels/comment_vm.dart';
 import 'package:audiolearn/viewmodels/extract_mp3_audio_player_vm.dart';
 import 'package:audiolearn/views/widgets/add_segment_dialog.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:logger/logger.dart';
 import 'package:path/path.dart' as path;

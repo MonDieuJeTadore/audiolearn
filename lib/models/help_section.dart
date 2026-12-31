@@ -1,6 +1,6 @@
 // lib/models/help_section.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class HelpSection {
   final String id;

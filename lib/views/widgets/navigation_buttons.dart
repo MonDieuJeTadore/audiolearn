@@ -1,6 +1,6 @@
 // lib/widgets/navigation_buttons.dart
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class NavigationButtons extends StatelessWidget {
   final bool isFirstPage;

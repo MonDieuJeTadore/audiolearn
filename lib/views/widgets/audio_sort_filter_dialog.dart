@@ -1,7 +1,7 @@
 import 'package:audiolearn/utils/duration_expansion.dart';
 import 'package:audiolearn/viewmodels/date_format_vm.dart';
 import 'package:audiolearn/viewmodels/language_provider_vm.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 

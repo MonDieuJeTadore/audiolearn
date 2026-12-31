@@ -1,6 +1,6 @@
 // ignore_for_file: unnecessary_string_interpolations
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
 import '../services/settings_data_service.dart';

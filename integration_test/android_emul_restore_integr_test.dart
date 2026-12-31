@@ -2,7 +2,7 @@ import 'package:audiolearn/models/audio.dart';
 import 'package:audiolearn/services/settings_data_service.dart';
 import 'package:audiolearn/views/widgets/convert_text_to_audio_dialog.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:intl/intl.dart';

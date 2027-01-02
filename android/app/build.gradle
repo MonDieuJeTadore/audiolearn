@@ -1,5 +1,4 @@
 buildscript {
-    ext.kotlin_version = '2.4.10'
 }
 
 plugins {

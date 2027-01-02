@@ -1309,10 +1309,10 @@ packages:
     dependency: "direct main"
     description:
       name: volume_controller
-      sha256: a77534cf64fab42c47b7fc7a9fdc85fb8566c9477790bd1de53e3ed7991f0c94
+      sha256: a482f7327777f2df72005eacba5c2a3c8109edd18cb3d48a73beb9164768b476
       url: "https://pub.dev"
     source: hosted
-    version: "3.7.1"
+    version: "3.7.2"
   watcher:
     dependency: transitive
     description:

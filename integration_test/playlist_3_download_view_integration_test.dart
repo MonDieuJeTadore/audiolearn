@@ -9212,7 +9212,11 @@ void main() {
         tester: tester,
         audioListTileWidgetFinder: audioListTileWidgetFinder,
         expectedCommentTitle: expectedCommentTitle,
+        expectedCommentTitleNumber: 2,
+        audioTitleTwoToVerifyInCommentAddEditDialog: 'morning _ cinematic accessible after renaming. Second.',
         isAutoRefreshCommentDialogExpected: true,
+        doFindNwidgets: 1,
+        doFindNwidgetsForSecondComment: 1,
       );
 
       // Now we want to tap the popup menu of the audio ListTile
@@ -9330,7 +9334,7 @@ void main() {
       await _checkAudioCommentInAudioPlayerView(
         tester: tester,
         audioListTileWidgetFinder: audioListTileWidgetFinder,
-        expectedCommentTitle: expectedCommentTitle,
+        expectedCommentTitle:'1 $expectedCommentTitle',
       );
 
       // Purge the test playlist directory so that the created test
@@ -9909,7 +9913,11 @@ void main() {
         tester: tester,
         audioListTileWidgetFinder: audioListTileWidgetFinder,
         expectedCommentTitle: anAudioCommentTitle,
+        expectedCommentTitleNumber: 2,
+        audioTitleTwoToVerifyInCommentAddEditDialog: anAudioCommentTitle,
         isAutoRefreshCommentDialogExpected: true,
+        doFindNwidgets: 1,
+        doFindNwidgetsForSecondComment: 1,
       );
 
       // Now we want to tap the popup menu of the audio ListTile
@@ -11458,8 +11466,12 @@ void main() {
         tester: tester,
         audioListTileWidgetFinder: audioListTileWidgetFinder,
         expectedCommentTitle: 'morning _ cinematic accessible after renaming',
-        audioTitleToVerifyInCommentAddEditDialog: newTitle,
+        expectedCommentTitleNumber: 2,
+        audioTitleOneToVerifyInCommentAddEditDialog: 'morning _ cinematic accessible after renaming',
+        audioTitleTwoToVerifyInCommentAddEditDialog: 'morning _ cinematic accessible after renaming. Second.',
         isAutoRefreshCommentDialogExpected: true,
+        doFindNwidgets: 1,
+        doFindNwidgetsForSecondComment: 1,
       );
 
       // Purge the test playlist directory so that the created test
@@ -11609,7 +11621,6 @@ void main() {
         tester: tester,
         audioListTileWidgetFinder: audioListTileWidgetFinder,
         expectedCommentTitle: 'Really short video accessible after renaming',
-        audioTitleToVerifyInCommentAddEditDialog: newTitle,
         isAutoRefreshCommentDialogExpected: true,
       );
 
@@ -11760,8 +11771,12 @@ void main() {
         tester: tester,
         audioListTileWidgetFinder: audioListTileWidgetFinder,
         expectedCommentTitle: 'morning _ cinematic accessible after renaming',
-        audioTitleToVerifyInCommentAddEditDialog: newTitle,
+        expectedCommentTitleNumber: 2,
+        audioTitleOneToVerifyInCommentAddEditDialog: 'morning _ cinematic accessible after renaming',
+        audioTitleTwoToVerifyInCommentAddEditDialog: 'morning _ cinematic accessible after renaming. Second.',
         isAutoRefreshCommentDialogExpected: true,
+        doFindNwidgets: 1,
+        doFindNwidgetsForSecondComment: 1,
       );
 
       // Purge the test playlist directory so that the created test
@@ -11821,10 +11836,11 @@ void main() {
       final Finder textFieldFinder =
           find.byKey(const Key('audioModificationTextField'));
 
-      const String newTitle = "MODIFIED morning _ cinematic video";
+      const String newTitleOne = "morning _ cinematic accessible after renaming";
+      const String newTitleTwo = "morning _ cinematic accessible after renaming. Second.";
       await tester.enterText(
         textFieldFinder,
-        newTitle,
+        newTitleOne,
       );
       await tester.pumpAndSettle();
 
@@ -11839,7 +11855,7 @@ void main() {
 
       List<String>
           audioTitlesSortedDownloadDateDescendingDefaultSortFilterParms = [
-        "MODIFIED morning _ cinematic video",
+        "morning _ cinematic accessible after renaming",
         "Really short video",
       ];
 
@@ -11854,7 +11870,7 @@ void main() {
 
       // First, find the audio sublist ListTile Text widget
       // using the new title
-      audioListTileTextWidgetFinder = find.text(newTitle);
+      audioListTileTextWidgetFinder = find.text(newTitleOne);
 
       audioListTileWidgetFinder = find.ancestor(
         of: audioListTileTextWidgetFinder,
@@ -11865,8 +11881,11 @@ void main() {
         tester: tester,
         audioListTileWidgetFinder: audioListTileWidgetFinder,
         expectedCommentTitle: 'morning _ cinematic accessible after renaming',
-        audioTitleToVerifyInCommentAddEditDialog: newTitle,
+        expectedCommentTitleNumber: 2,
+        audioTitleOneToVerifyInCommentAddEditDialog: newTitleOne,
+        audioTitleTwoToVerifyInCommentAddEditDialog: newTitleTwo,
         isAutoRefreshCommentDialogExpected: true,
+        doFindNwidgetsForSecondComment: 1,
       );
 
       // Then obtain the audio ListTile widget enclosing the Text widget
@@ -11898,7 +11917,7 @@ void main() {
       final Text audioTitleTextWidget =
           tester.widget<Text>(find.byKey(const Key('validVideoTitleKey')));
 
-      expect(audioTitleTextWidget.data, newTitle);
+      expect(audioTitleTextWidget.data, newTitleOne);
 
       // Verify the presence of Original video title label (this label
       // is only present for a downloaded audio)
@@ -11917,8 +11936,11 @@ void main() {
         tester: tester,
         audioListTileWidgetFinder: audioListTileWidgetFinder,
         expectedCommentTitle: 'morning _ cinematic accessible after renaming',
-        audioTitleToVerifyInCommentAddEditDialog: newTitle,
+        expectedCommentTitleNumber: 2,
+        audioTitleOneToVerifyInCommentAddEditDialog: newTitleOne,
+        audioTitleTwoToVerifyInCommentAddEditDialog: newTitleTwo,
         isAutoRefreshCommentDialogExpected: true,
+        doFindNwidgetsForSecondComment: 1,
       );
 
       // Purge the test playlist directory so that the created test
@@ -36567,8 +36589,11 @@ Future<void> _checkAudioCommentUsingAudioItemMenu({
   required String expectedCommentTitle,
   int expectedCommentTitleNumber = 1,
   String? notAccessibleCommentTitle,
-  String? audioTitleToVerifyInCommentAddEditDialog,
+  String? audioTitleOneToVerifyInCommentAddEditDialog,
+  String? audioTitleTwoToVerifyInCommentAddEditDialog,
   bool isAutoRefreshCommentDialogExpected = false,
+  int doFindNwidgets = 2,
+  int doFindNwidgetsForSecondComment = 2,
 }) async {
   // Find the leading menu icon button of the audio ListTile
   // and tap on it
@@ -36606,11 +36631,29 @@ Future<void> _checkAudioCommentUsingAudioItemMenu({
     commentListDialogFinder = find.byType(CommentListAddDialog);
   }
 
+  String expectedNumberedCommentTitle;
+
+  if (expectedCommentTitleNumber == 1) {
+    if (audioTitleOneToVerifyInCommentAddEditDialog != null) {
+      expectedNumberedCommentTitle = audioTitleOneToVerifyInCommentAddEditDialog;
+    } else {
+      expectedNumberedCommentTitle = expectedCommentTitle;
+    }
+  } else {
+    if (audioTitleTwoToVerifyInCommentAddEditDialog != null) {
+      expectedNumberedCommentTitle =
+          "2 $audioTitleTwoToVerifyInCommentAddEditDialog";
+    } else {
+      expectedNumberedCommentTitle =
+          "$expectedCommentTitleNumber $expectedCommentTitle";
+    }
+  }
+
   expect(
       find.descendant(
           of: commentListDialogFinder,
-          matching: find.text(expectedCommentTitle)),
-      findsNWidgets(expectedCommentTitleNumber));
+          matching: find.text(expectedNumberedCommentTitle)),
+      findsOneWidget);
 
   // If the notAccessibleCommentTitle is not null, verify that it is
   // not listed
@@ -36622,9 +36665,9 @@ Future<void> _checkAudioCommentUsingAudioItemMenu({
         findsNothing);
   }
 
-  if (audioTitleToVerifyInCommentAddEditDialog != null) {
+  if (audioTitleOneToVerifyInCommentAddEditDialog != null) {
     // Tap on the comment title to open the comment add/edit dialog
-    await tester.tap(find.text(expectedCommentTitle));
+    await tester.tap(find.text("1 $audioTitleOneToVerifyInCommentAddEditDialog"));
     await tester.pumpAndSettle();
 
     final Finder commentAddEditDialogFinder = find.byType(CommentAddEditDialog);
@@ -36633,8 +36676,28 @@ Future<void> _checkAudioCommentUsingAudioItemMenu({
     expect(
       find.descendant(
           of: commentAddEditDialogFinder,
-          matching: find.text(audioTitleToVerifyInCommentAddEditDialog)),
-      findsOneWidget,
+          matching: find.text(audioTitleOneToVerifyInCommentAddEditDialog)),
+      findsNWidgets(doFindNwidgets),
+    );
+
+    // Tap on the cancel button to close the comment add/edit dialog
+    await tester.tap(find.byKey(const Key('cancelTextButton')));
+    await tester.pumpAndSettle();
+  }
+
+  if (audioTitleTwoToVerifyInCommentAddEditDialog != null) {
+    // Tap on the comment title to open the comment add/edit dialog
+    await tester.tap(find.text("2 $audioTitleTwoToVerifyInCommentAddEditDialog"));
+    await tester.pumpAndSettle();
+
+    final Finder commentAddEditDialogFinder = find.byType(CommentAddEditDialog);
+
+    // Verify audio title displayed in the comment add/edit dialog
+    expect(
+      find.descendant(
+          of: commentAddEditDialogFinder,
+          matching: find.text(audioTitleTwoToVerifyInCommentAddEditDialog)),
+      findsNWidgets(doFindNwidgetsForSecondComment),
     );
 
     // Tap on the cancel button to close the comment add/edit dialog

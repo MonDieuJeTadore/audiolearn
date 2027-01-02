@@ -2478,8 +2478,8 @@ void main() {
         );
 
         expectedTitles = [
-          'Paroles',
-          'Paroles',
+          '1 Paroles',
+          '2 Paroles',
         ];
 
         expectedContents = [
@@ -3019,8 +3019,8 @@ void main() {
         );
 
         expectedTitles = [
-          'Paroles',
-          'Paroles',
+          '1 Paroles',
+          '2 Paroles',
         ];
 
         expectedContents = [
